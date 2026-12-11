@@ -9,7 +9,7 @@
   <style id="dynamic-print-page-style">
     @page {
       size: A4 portrait;
-      margin: 7mm 9mm;
+      margin: 6mm 8mm;
     }
   </style>
   <style>
@@ -1270,7 +1270,7 @@
     }
 
     /* =========================================================================
-       4. DOKUMEN CETAK RAPOR 3 HALAMAN PENUH & PROPORSIONAL (ANTI TERPOTONG)
+       4. DOKUMEN CETAK RAPOR 2 HALAMAN PENUH & PROPORSIONAL (ANTI TERPOTONG)
        ========================================================================= */
     .rapor-document,
     .rapor-document * {
@@ -1284,7 +1284,7 @@
       min-height: 297mm;
       margin: 0 auto 24px auto;
       background: #ffffff;
-      padding: 10mm 12mm;
+      padding: 9mm 11mm;
       box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
       display: flex;
       flex-direction: column;
@@ -1319,19 +1319,19 @@
     }
 
     .r-title-13 {
-      font-size: 13pt !important;
+      font-size: 12.5pt !important;
       font-weight: 700 !important;
-      line-height: 1.25;
+      line-height: 1.2;
     }
 
     .r-body-115 {
-      font-size: 10.5pt !important;
-      line-height: 1.35;
+      font-size: 9.8pt !important;
+      line-height: 1.28;
     }
 
     .r-table-11 {
-      font-size: 9pt !important;
-      line-height: 1.24;
+      font-size: 8.4pt !important;
+      line-height: 1.18;
     }
 
     table.meta-grid {
@@ -1340,7 +1340,7 @@
     }
 
     table.meta-grid td {
-      padding: 1.5px 3px;
+      padding: 1px 3px;
       vertical-align: top;
       border: none !important;
     }
@@ -1353,7 +1353,7 @@
     table.rapor-grid th,
     table.rapor-grid td {
       border: 1px solid #000000 !important;
-      padding: 4.5px 6px;
+      padding: 3.2px 5px;
       vertical-align: top;
     }
 
@@ -1370,7 +1370,7 @@
       background-color: #fafafa !important;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
-      padding: 4.5px 6px;
+      padding: 3.2px 5px;
     }
 
     table.leger-compact-grid {
@@ -1403,17 +1403,17 @@
 
     .box-outline {
       border: 1px solid #000000;
-      padding: 6px 8px;
+      padding: 4.5px 7px;
     }
 
     .rapor-page-footer {
       border-top: 1px solid #000000;
-      padding-top: 4px;
-      margin-top: 8px;
+      padding-top: 3px;
+      margin-top: 6px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 8.5pt !important;
+      font-size: 8pt !important;
       color: #374151 !important;
       flex-shrink: 0;
     }
@@ -1421,13 +1421,13 @@
     .ttd-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 32px;
-      margin-top: 24px;
+      gap: 28px;
+      margin-top: 10px;
     }
 
     .ttd-center {
       width: 280px;
-      margin: 34px auto 0 auto;
+      margin: 12px auto 0 auto;
     }
 
     @media (max-width: 960px) {
@@ -1470,11 +1470,11 @@
       }
       .a4-page {
         width: 100% !important;
-        height: 281mm !important;
-        min-height: 281mm !important;
-        max-height: 281mm !important;
+        height: 283mm !important;
+        min-height: 283mm !important;
+        max-height: 283mm !important;
         margin: 0 !important;
-        padding: 3mm 4mm !important;
+        padding: 2mm 3mm !important;
         box-shadow: none !important;
         overflow: hidden !important;
         display: flex !important;
@@ -1484,9 +1484,9 @@
         break-after: page;
       }
       body.paper-f4 .a4-page {
-        height: 314mm !important;
-        min-height: 314mm !important;
-        max-height: 314mm !important;
+        height: 316mm !important;
+        min-height: 316mm !important;
+        max-height: 316mm !important;
       }
       .a4-page:last-child {
         page-break-after: auto;
@@ -1739,7 +1739,7 @@
 
           <div class="nav-section-title">Pengolahan &amp; Cetak</div>
           <button type="button" class="nav-btn" data-tab="nilai" onclick="switchTab('nilai')">📝 Input Nilai Rapor &amp; TP</button>
-          <button type="button" class="nav-btn" data-tab="cetak" onclick="switchTab('cetak')">🖨️ Cetak &amp; Susun Rapor Resmi</button>
+          <button type="button" class="nav-btn" data-tab="cetak" onclick="switchTab('cetak')">🖨️ Cetak &amp; Susun Rapor (2 Hal.)</button>
           <button type="button" class="nav-btn" data-tab="leger" onclick="switchTab('leger')">📑 Cetak Leger Nilai (A4 1 Lembar)</button>
 
           <div class="nav-section-title">Arsip &amp; Lisensi</div>
@@ -1786,7 +1786,7 @@
   <div id="protected-pdf-overlay" class="hidden" style="position:fixed; inset:0; background:#1e1b24; z-index:90; overflow-y:auto; padding:18px;">
     <div class="no-print" style="max-width:210mm; margin:0 auto 14px auto; background:#7b262f; color:#ffffff; padding:12px 18px; border-radius:10px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; box-shadow:0 8px 24px rgba(0,0,0,0.35);">
       <div>
-        <div id="protected-pdf-title" style="font-size:13.5px; font-weight:800;">🔒 Mode PDF Terproteksi Anti-Edit (Dokumen Resmi)</div>
+        <div id="protected-pdf-title" style="font-size:13.5px; font-weight:800;">🔒 Mode PDF Terproteksi Anti-Edit (Dokumen Resmi 2 Halaman)</div>
         <div style="font-size:11px; color:#fecdd3;">Klik tombol "Simpan sebagai PDF / Cetak" dan pilih tujuan <strong>Save as PDF</strong> pada dialog browser.</div>
       </div>
       <div style="display:flex; gap:8px;">
@@ -1801,11 +1801,11 @@
        3. LOGIKA JAVASCRIPT LENGKAP
        ========================================================================= -->
   <script>
-    const STORAGE_KEY = 'ERAPOR_SD_2025_1_MULTI_ACCOUNT_DB_V6';
-    const SESSION_KEY = 'ERAPOR_SD_2025_1_ACTIVE_SESSION_V6';
+    const STORAGE_KEY = 'ERAPOR_SD_2025_1_MULTI_ACCOUNT_DB_V7';
+    const SESSION_KEY = 'ERAPOR_SD_2025_1_ACTIVE_SESSION_V7';
     const DEV_NAME_FULL = 'Abdul Patah Haris, S.Pd.I, Gr';
 
-    // 9 Mata Pelajaran Umum (1-7 pada Halaman 1, 8-9 pada Halaman 2)
+    // 9 Mata Pelajaran Umum (Semua tampil pada Halaman 1)
     const SUBJECT_LIST = [
       { id: 'pai', nama: 'Pendidikan Agama Islam dan Budi Pekerti', singkat: 'PABP' },
       { id: 'pancasila', nama: 'Pendidikan Pancasila dan Kewarganegaraan', singkat: 'PPKn' },
@@ -1857,8 +1857,8 @@
     let selectedSingleMapelId = 'pai';
     let selectedPrintStudentId = '';
 
-    // Pengaturan Susunan & Kertas Print
-    let printDocSection = 'isi';      // 'isi' (Hal 1-3), 'hal1', 'hal2', 'hal3', 'cover'
+    // Pengaturan Susunan & Kertas Print (2 Halaman)
+    let printDocSection = 'isi';      // 'isi' (Hal 1 & 2), 'hal1', 'hal2', 'cover'
     let printPaperSize = 'A4';        // 'A4' atau 'F4'
     let printContentScale = 100;      // 90, 95, 100, 105
 
@@ -2370,7 +2370,6 @@
         return;
       }
 
-      // Nama sekolah dikunci sesuai profil akun terdaftar (tidak bisa ditimpa dari form login)
       loginSuccess(found);
       if (found.role === 'developer') {
         switchTab('devroom');
@@ -2464,7 +2463,7 @@
         murid: ['Data Murid & Excel (.xlsx)', 'Kelola biodata murid, nama ayah (orang tua murid), kokurikuler, ekskul, dan unggah Excel'],
         tp: ['Tujuan Pembelajaran (TP)', 'Kelola capaian tujuan pembelajaran per mata pelajaran atau unggah Excel keseluruhan'],
         nilai: ['Input Nilai Rapor & TP', 'Pengisian satu kolom Nilai Rapor (0–100) keseluruhan mapel atau per mata pelajaran'],
-        cetak: ['Cetak & Susun Rapor Resmi (3 Halaman Penuh)', 'Pengaturan ukuran kertas (A4/F4), skala cetak, serta susunan cetak per halaman atau keseluruhan'],
+        cetak: ['Cetak & Susun Rapor Resmi (2 Halaman Penuh)', 'Halaman 1 (Semua Mapel 1–9) & Halaman 2 (Kokurikuler, Ekskul, Absensi, Catatan & TTD Lengkap)'],
         leger: ['Cetak Leger Nilai (A4 1 Lembar)', 'Rekapitulasi nilai seluruh murid dalam 1 lembar A4 Landscape presisi'],
         arsip: ['Backup & Restore Data', 'Cadangkan database JSON akun Anda dan pulihkan kapan saja'],
         panduan: ['Panduan & Hak Cipta', 'Petunjuk penggunaan aplikasi e-Rapor SD Kurikulum Merdeka Versi 2025.1'],
@@ -2561,7 +2560,7 @@
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" class="btn btn-slate" onclick="switchTab('sekolah')">🔒 Data Sekolah &amp; Guru</button>
             <button type="button" class="btn btn-amber" onclick="switchTab('nilai')">📝 Input Nilai Rapor</button>
-            <button type="button" class="btn btn-green" onclick="switchTab('cetak')">🖨️ Cetak &amp; Susun Rapor</button>
+            <button type="button" class="btn btn-green" onclick="switchTab('cetak')">🖨️ Cetak Rapor (2 Halaman)</button>
           </div>
         </div>
 
@@ -2582,9 +2581,9 @@
             <div class="s-sub">${terisiCount} dari ${totalSlot} entri nilai terisi</div>
           </div>
           <div class="stat-box">
-            <div class="s-label">Status Identitas Utama</div>
-            <div class="s-val" style="font-size:15px; margin-top:8px;">🔒 Terkunci Resmi</div>
-            <div class="s-sub">Hanya Pengembang yang dapat mengubah</div>
+            <div class="s-label">Format Cetak Rapor</div>
+            <div class="s-val" style="font-size:15px; margin-top:8px;">📄 2 Halaman Penuh</div>
+            <div class="s-sub">Mudah dicetak bolak-balik (1 lembar)</div>
           </div>
         </div>
 
@@ -2600,7 +2599,7 @@
             </div>
             <div style="border:1px solid #e5e7eb; border-radius:9px; padding:14px;">
               <div style="font-weight:800; color:#7b262f; margin-bottom:4px;">2. Data Murid, Nama Ayah &amp; Excel (.xlsx)</div>
-              <p style="font-size:12px; color:#4b5563; margin-bottom:10px;">Isi Nama Ayah (tampil di bagian Orang Tua Murid pada Rapor), Kokurikuler, Ekskul, atau unggah Excel.</p>
+              <p style="font-size:12px; color:#4b5563; margin-bottom:10px;">Isi Nama Ayah (tampil di bagian Orang Tua Murid pada Halaman 2 Rapor), Kokurikuler, Ekskul, atau unggah Excel.</p>
               <button type="button" class="btn btn-slate btn-sm" onclick="switchTab('murid')">Buka Data Murid →</button>
             </div>
             <div style="border:1px solid #e5e7eb; border-radius:9px; padding:14px;">
@@ -2609,8 +2608,8 @@
               <button type="button" class="btn btn-slate btn-sm" onclick="switchTab('nilai')">Input Nilai →</button>
             </div>
             <div style="border:1px solid #e5e7eb; border-radius:9px; padding:14px;">
-              <div style="font-weight:800; color:#7b262f; margin-bottom:4px;">4. Atur Kertas &amp; Susunan Cetak Rapor</div>
-              <p style="font-size:12px; color:#4b5563; margin-bottom:10px;">Pilih A4/F4, skala cetak, cetak per halaman (Hal. 1, Hal. 2, Hal. 3), atau cetak semua rapor tanpa cover.</p>
+              <div style="font-weight:800; color:#7b262f; margin-bottom:4px;">4. Cetak Rapor Resmi 2 Halaman Penuh</div>
+              <p style="font-size:12px; color:#4b5563; margin-bottom:10px;">Halaman 1 memuat semua 9 Mapel, Halaman 2 memuat Kokurikuler, Ekskul, Absensi, Catatan &amp; TTD lengkap.</p>
               <button type="button" class="btn btn-slate btn-sm" onclick="switchTab('cetak')">Cetak Rapor →</button>
             </div>
           </div>
@@ -2657,7 +2656,7 @@
               </div>
               <div class="form-group">
                 <label>NIP Kepala Sekolah ${isDev ? '' : '🔒 (Terkunci)'}</label>
-                <input type="text" id="meta-nipkepsek" class="form-control" value="${prof.nipKepsek || ''}" ${isDev ? '' : 'disabled readonly'} />
+                <input type="text" id="meta-nipkepsek" class="form-control" value="${prof.nipKepsek || ''}" ${isDev ? 'required' : 'disabled readonly'} />
               </div>
               <div class="form-group">
                 <label>Nama Guru / Wali Kelas ${isDev ? '' : '🔒 (Terkunci)'}</label>
@@ -2665,7 +2664,7 @@
               </div>
               <div class="form-group">
                 <label>NIP Guru / Wali Kelas ${isDev ? '' : '🔒 (Terkunci)'}</label>
-                <input type="text" id="meta-nipguru" class="form-control" value="${prof.nipGuru || ''}" ${isDev ? '' : 'disabled readonly'} />
+                <input type="text" id="meta-nipguru" class="form-control" value="${prof.nipGuru || ''}" ${isDev ? 'required' : 'disabled readonly'} />
               </div>
               <div class="form-group">
                 <label>Kelas / Rombel (Dapat Diatur Wali Kelas)</label>
@@ -2778,7 +2777,7 @@
           <div class="card-header">
             <div>
               <h3>👨‍🎓 Data Murid • ${prof.namaSekolah} (${prof.kelas})</h3>
-              <div style="font-size:11.5px; color:#6b7280; margin-top:2px;">Total: <strong>${students.length} Murid</strong> • Nama Ayah otomatis ditampilkan pada kolom tanda tangan Orang Tua Murid di Halaman 3 Rapor.</div>
+              <div style="font-size:11.5px; color:#6b7280; margin-top:2px;">Total: <strong>${students.length} Murid</strong> • Nama Ayah otomatis ditampilkan pada kolom tanda tangan Orang Tua Murid di Halaman 2 Rapor.</div>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:8px;">
               <button type="button" class="btn btn-maroon btn-sm" onclick="openAddStudentModal()">+ Tambah Murid</button>
@@ -3654,16 +3653,16 @@
     }
 
     // =========================================================================
-    // TAB 6: CETAK RAPOR 3 HALAMAN PENUH & PENGATURAN SUSUNAN PRINT
+    // TAB 6: CETAK RAPOR 2 HALAMAN PENUH & PENGATURAN SUSUNAN PRINT
     // =========================================================================
     function applyPrintPaperAndScale() {
       const styleTag = document.getElementById('dynamic-print-page-style');
       if (styleTag) {
         if (printPaperSize === 'F4') {
-          styleTag.textContent = `@page { size: 215mm 330mm; margin: 7mm 9mm; }`;
+          styleTag.textContent = `@page { size: 215mm 330mm; margin: 6mm 8mm; }`;
           document.body.classList.add('paper-f4');
         } else {
-          styleTag.textContent = `@page { size: A4 portrait; margin: 7mm 9mm; }`;
+          styleTag.textContent = `@page { size: A4 portrait; margin: 6mm 8mm; }`;
           document.body.classList.remove('paper-f4');
         }
       }
@@ -3676,7 +3675,7 @@
 
       if (includeFase) {
         return `
-          <table class="meta-grid r-table-11" style="margin-bottom:8px;">
+          <table class="meta-grid r-table-11" style="margin-bottom:6px;">
             <tr>
               <td style="width:16%;">Nama Murid</td><td style="width:2%;">:</td><td style="width:42%; font-weight:700;">${student.nama}</td>
               <td style="width:16%;">Kelas</td><td style="width:2%;">:</td><td style="width:22%;">${prof.kelas}</td>
@@ -3698,7 +3697,7 @@
       }
 
       return `
-        <table class="meta-grid r-table-11" style="margin-bottom:14px;">
+        <table class="meta-grid r-table-11" style="margin-bottom:8px;">
           <tr>
             <td style="width:16%;">Nama Murid</td><td style="width:2%;">:</td><td style="width:42%; font-weight:700;">${student.nama}</td>
             <td style="width:16%;">Kelas</td><td style="width:2%;">:</td><td style="width:22%;">${prof.kelas}</td>
@@ -3780,26 +3779,23 @@
       `;
     }
 
-    // Membangun 3 Halaman Pelaporan Hasil Belajar Penuh (Tidak Terpotong Separuh)
-    // Parameter pageFilter: 'all' (Hal 1-3), 'hal1', 'hal2', 'hal3'
+    // Membangun 2 Halaman Pelaporan Hasil Belajar Penuh (Halaman 1: Mapel 1-9, Halaman 2: Kokurikuler s.d. TTD Lengkap)
+    // Parameter pageFilter: 'all' (Hal 1 & 2), 'hal1', 'hal2'
     function buildStudentBodyRaporHtml(student, prof, pageFilter = 'all') {
       const bucket = getCurrentBucket();
       const periodParts = appState.activePeriod.split(' ');
       const semesterNumber = periodParts[periodParts.length - 1] || '2';
       const pageHeightPreview = printPaperSize === 'F4' ? '330mm' : '297mm';
 
-      const page1Subjects = SUBJECT_LIST.slice(0, 7);
-      const page2Subjects = SUBJECT_LIST.slice(7);
-
-      const renderSubjectRows = (subSlice, startIndex) => subSlice.map((sub, idx) => {
+      const renderAllSubjectsRows = () => SUBJECT_LIST.map((sub, idx) => {
         const entry = bucket.grades[student.id]?.[sub.id] || {};
         const nilaiTampil = (entry.nilai !== '' && entry.nilai !== undefined && entry.nilai !== null) ? entry.nilai : '-';
         const descHtml = getStudentFinalDescription(student, sub.id).replace(/\n/g, '<br/>');
         return `
           <tr>
-            <td style="text-align:center; width:28px;">${startIndex + idx + 1}</td>
-            <td style="width:25%;">${sub.nama}</td>
-            <td style="text-align:center; width:64px;">${nilaiTampil}</td>
+            <td style="text-align:center; width:26px;">${idx + 1}</td>
+            <td style="width:24%;">${sub.nama}</td>
+            <td style="text-align:center; width:58px;">${nilaiTampil}</td>
             <td style="text-align:left;">${descHtml}</td>
           </tr>
         `;
@@ -3807,13 +3803,13 @@
 
       const kokurikulerHtml = (student.kokurikuler || DEFAULT_KOKURIKULER_TEXT)
         .split('\n')
-        .map(line => `<div style="margin-bottom:2px;">${line}</div>`)
+        .map(line => `<div style="margin-bottom:1.5px;">${line}</div>`)
         .join('');
 
       const kenaikanSection = semesterNumber === '2'
         ? `
-          <div class="no-break-block r-table-11" style="margin-bottom:10px;">
-            <div style="font-weight:700; margin-bottom:3px;">Keterangan Kenaikan Kelas: <span style="font-weight:400;">${student.statusKenaikan || 'Naik ke kelas V'}</span></div>
+          <div class="no-break-block r-table-11" style="margin-bottom:6px;">
+            <div style="font-weight:700;">Keterangan Kenaikan Kelas: <span style="font-weight:400;">${student.statusKenaikan || 'Naik ke kelas V'}</span></div>
           </div>
         `
         : '';
@@ -3822,21 +3818,21 @@
         ? `<div style="font-weight:700; text-decoration:underline; text-transform:uppercase;">${student.namaAyah.trim()}</div>`
         : `<div>( ........................................ )</div>`;
 
-      // HALAMAN 1: Identitas + Judul LAPORAN HASIL BELAJAR + Mapel Umum 1 s.d. 7 (Penuh 1 Lembar)
+      // HALAMAN 1: Identitas + Judul LAPORAN HASIL BELAJAR + Seluruh 9 Mata Pelajaran Umum (Penuh 1 Lembar)
       const page1Html = `
         <div class="a4-page" style="min-height:${pageHeightPreview}; zoom:${printContentScale}%;">
           <div class="a4-page-body">
             ${buildRaporIdentityHeaderHtml(student, prof, true)}
-            <div style="text-align:center; margin:4px 0 8px 0;">
+            <div style="text-align:center; margin:2px 0 6px 0;">
               <div class="r-title-13">LAPORAN HASIL BELAJAR</div>
             </div>
 
             <table class="rapor-grid r-table-11" style="flex:1;">
               <thead>
                 <tr>
-                  <th style="width:28px;">No</th>
-                  <th style="width:25%;">Mata Pelajaran</th>
-                  <th style="width:64px;">Nilai Akhir</th>
+                  <th style="width:26px;">No</th>
+                  <th style="width:24%;">Mata Pelajaran</th>
+                  <th style="width:58px;">Nilai Akhir</th>
                   <th>Capaian Kompetensi</th>
                 </tr>
               </thead>
@@ -3844,7 +3840,7 @@
                 <tr class="subhead-row">
                   <td colspan="4">Mata Pelajaran Umum</td>
                 </tr>
-                ${renderSubjectRows(page1Subjects, 0)}
+                ${renderAllSubjectsRows()}
               </tbody>
             </table>
           </div>
@@ -3852,139 +3848,116 @@
         </div>
       `;
 
-      // HALAMAN 2: Identitas + Mapel 8 & 9 + Kokurikuler + Ekskul + Ketidakhadiran + Catatan + Kenaikan Kelas + Tanggapan Ortu (Penuh 1 Lembar)
+      // HALAMAN 2: Identitas + Kokurikuler + Ekskul + Ketidakhadiran + Catatan + Kenaikan Kelas + Tanggapan Ortu + Tanda Tangan Lengkap (Penuh 1 Lembar)
       const page2Html = `
         <div class="a4-page" style="min-height:${pageHeightPreview}; zoom:${printContentScale}%;">
           <div class="a4-page-body" style="justify-content:space-between;">
             <div>
-              ${buildRaporIdentityHeaderHtml(student, prof, true)}
+              ${buildRaporIdentityHeaderHtml(student, prof, false)}
 
-              <table class="rapor-grid r-table-11" style="margin-bottom:9px;">
-                <thead>
-                  <tr>
-                    <th style="width:28px;">No</th>
-                    <th style="width:25%;">Mata Pelajaran</th>
-                    <th style="width:64px;">Nilai Akhir</th>
-                    <th>Capaian Kompetensi</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  ${renderSubjectRows(page2Subjects, 7)}
-                </tbody>
-              </table>
-
-              <div class="no-break-block r-table-11" style="margin-bottom:9px;">
-                <div style="font-weight:700; margin-bottom:3px;">Kokurikuler</div>
+              <div class="no-break-block r-table-11" style="margin-bottom:7px;">
+                <div style="font-weight:700; margin-bottom:2px;">Kokurikuler</div>
                 <div class="box-outline" style="text-align:justify;">
                   ${kokurikulerHtml}
                 </div>
               </div>
 
-              <table class="rapor-grid r-table-11" style="margin-bottom:9px;">
-                <thead>
-                  <tr>
-                    <th style="width:28px;">No</th>
-                    <th style="width:35%;">Ekstrakurikuler</th>
-                    <th>Keterangan</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td style="text-align:center;">1</td>
-                    <td>${student.ekskul1Nama || '&nbsp;'}</td>
-                    <td>${student.ekskul1Ket || '&nbsp;'}</td>
-                  </tr>
-                  <tr>
-                    <td style="text-align:center;">2</td>
-                    <td>${student.ekskul2Nama || '&nbsp;'}</td>
-                    <td>${student.ekskul2Ket || '&nbsp;'}</td>
-                  </tr>
-                </tbody>
-              </table>
+              <div style="display:grid; grid-template-columns: 1.45fr 1fr; gap:10px; margin-bottom:7px; align-items:start;">
+                <table class="rapor-grid r-table-11">
+                  <thead>
+                    <tr>
+                      <th style="width:24px;">No</th>
+                      <th style="width:42%;">Ekstrakurikuler</th>
+                      <th>Keterangan</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td style="text-align:center;">1</td>
+                      <td>${student.ekskul1Nama || '&nbsp;'}</td>
+                      <td>${student.ekskul1Ket || '&nbsp;'}</td>
+                    </tr>
+                    <tr>
+                      <td style="text-align:center;">2</td>
+                      <td>${student.ekskul2Nama || '&nbsp;'}</td>
+                      <td>${student.ekskul2Ket || '&nbsp;'}</td>
+                    </tr>
+                  </tbody>
+                </table>
 
-              <table class="rapor-grid r-table-11" style="width:48%; margin-bottom:9px;">
-                <thead>
-                  <tr>
-                    <th colspan="3" style="text-align:left;">Ketidakhadiran</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td style="width:58%;">Sakit</td>
-                    <td style="width:10%; text-align:center;">:</td>
-                    <td>${student.sakit || 0} hari</td>
-                  </tr>
-                  <tr>
-                    <td>Izin</td>
-                    <td style="text-align:center;">:</td>
-                    <td>${student.izin || 0} hari</td>
-                  </tr>
-                  <tr>
-                    <td>Tanpa Keterangan</td>
-                    <td style="text-align:center;">:</td>
-                    <td>${student.alpa || 0} hari</td>
-                  </tr>
-                </tbody>
-              </table>
+                <table class="rapor-grid r-table-11">
+                  <thead>
+                    <tr>
+                      <th colspan="3" style="text-align:left;">Ketidakhadiran</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td style="width:62%;">Sakit</td>
+                      <td style="width:8%; text-align:center;">:</td>
+                      <td>${student.sakit || 0} hari</td>
+                    </tr>
+                    <tr>
+                      <td>Izin</td>
+                      <td style="text-align:center;">:</td>
+                      <td>${student.izin || 0} hari</td>
+                    </tr>
+                    <tr>
+                      <td>Tanpa Keterangan</td>
+                      <td style="text-align:center;">:</td>
+                      <td>${student.alpa || 0} hari</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
 
-              <div class="no-break-block r-table-11" style="margin-bottom:9px;">
-                <div style="font-weight:700; margin-bottom:3px;">Catatan Wali Kelas</div>
-                <div class="box-outline" style="min-height:42px;">
+              <div class="no-break-block r-table-11" style="margin-bottom:7px;">
+                <div style="font-weight:700; margin-bottom:2px;">Catatan Wali Kelas</div>
+                <div class="box-outline" style="min-height:34px;">
                   ${student.catatanWali || ''}
                 </div>
               </div>
 
               ${kenaikanSection}
+
+              <div class="no-break-block r-table-11" style="margin-bottom:6px;">
+                <div style="font-weight:700; margin-bottom:2px;">Tanggapan Orang Tua/Wali Murid</div>
+                <div class="box-outline" style="min-height:42px;"></div>
+              </div>
             </div>
 
-            <div class="no-break-block r-table-11" style="margin-bottom:4px;">
-              <div style="font-weight:700; margin-bottom:3px;">Tanggapan Orang Tua/Wali Murid</div>
-              <div class="box-outline" style="min-height:54px;"></div>
+            <div class="no-break-block r-body-115" style="margin-top:4px;">
+              <div class="ttd-grid">
+                <div style="text-align:center;">
+                  <div>&nbsp;</div>
+                  <div>Orang Tua Murid</div>
+                  <div style="height:48px;"></div>
+                  ${namaOrangTuaAyah}
+                </div>
+                <div style="text-align:center;">
+                  <div>${prof.kabKota}, ${prof.tanggalRapor}</div>
+                  <div>Wali Kelas</div>
+                  <div style="height:48px;"></div>
+                  <div style="font-weight:700; text-decoration:underline;">${prof.namaGuru}</div>
+                  <div>NIP. ${prof.nipGuru}</div>
+                </div>
+              </div>
+
+              <div class="ttd-center" style="text-align:center;">
+                <div>Kepala Sekolah</div>
+                <div style="height:48px;"></div>
+                <div style="font-weight:700; text-decoration:underline;">${prof.namaKepsek}</div>
+                <div>NIP. ${prof.nipKepsek}</div>
+              </div>
             </div>
           </div>
           ${buildRaporPageFooterHtml(student, prof, 2)}
         </div>
       `;
 
-      // HALAMAN 3: Identitas + Tanda Tangan Orang Tua Murid (Nama Ayah), Wali Kelas & Kepala Sekolah (Penuh 1 Lembar)
-      const page3Html = `
-        <div class="a4-page" style="min-height:${pageHeightPreview}; zoom:${printContentScale}%;">
-          <div class="a4-page-body">
-            ${buildRaporIdentityHeaderHtml(student, prof, false)}
-
-            <div class="no-break-block r-body-115" style="margin-top:34px;">
-              <div class="ttd-grid">
-                <div style="text-align:center;">
-                  <div>&nbsp;</div>
-                  <div>Orang Tua Murid</div>
-                  <div style="height:68px;"></div>
-                  ${namaOrangTuaAyah}
-                </div>
-                <div style="text-align:center;">
-                  <div>${prof.kabKota}, ${prof.tanggalRapor}</div>
-                  <div>Wali Kelas</div>
-                  <div style="height:68px;"></div>
-                  <div style="font-weight:700; text-decoration:underline;">${prof.namaGuru}</div>
-                  <div>NIP. ${prof.nipGuru}</div>
-                </div>
-              </div>
-
-              <div class="ttd-center" style="text-align:center; margin-top:52px;">
-                <div>Kepala Sekolah</div>
-                <div style="height:70px;"></div>
-                <div style="font-weight:700; text-decoration:underline;">${prof.namaKepsek}</div>
-                <div>NIP. ${prof.nipKepsek}</div>
-              </div>
-            </div>
-          </div>
-          ${buildRaporPageFooterHtml(student, prof, 3)}
-        </div>
-      `;
-
       if (pageFilter === 'hal1') return page1Html;
       if (pageFilter === 'hal2') return page2Html;
-      if (pageFilter === 'hal3') return page3Html;
-      return page1Html + page2Html + page3Html;
+      return page1Html + page2Html;
     }
 
     function renderCetakTab() {
@@ -4016,8 +3989,8 @@
         <div class="card no-print">
           <div class="card-header">
             <div>
-              <h3>🖨️ Pengaturan Print &amp; Susunan Dokumen Rapor Resmi</h3>
-              <div style="font-size:11.5px; color:#6b7280;">Setiap halaman dikunci penuh 1 lembar (tidak terpotong separuh) dan dapat dicetak per halaman maupun sekaligus agar mudah disusun.</div>
+              <h3>🖨️ Pengaturan Print &amp; Susunan Dokumen Rapor Resmi (2 Halaman Penuh)</h3>
+              <div style="font-size:11.5px; color:#6b7280;">Rapor dirancang padat 2 halaman penuh (Halaman 1: Mapel 1–9, Halaman 2: Kokurikuler, Ekskul, Absensi, Catatan &amp; TTD Lengkap).</div>
             </div>
           </div>
 
@@ -4032,10 +4005,9 @@
             <div class="form-group">
               <label>2. Susunan Halaman yang Ditampilkan</label>
               <select class="form-control" onchange="printDocSection=this.value; switchTab('cetak');">
-                <option value="isi" ${printDocSection === 'isi' ? 'selected' : ''}>📄 Lengkap 3 Halaman Isi Rapor (Hal. 1, 2 &amp; 3)</option>
-                <option value="hal1" ${printDocSection === 'hal1' ? 'selected' : ''}>📃 Hanya Halaman 1 (Identitas &amp; Mapel 1–7)</option>
-                <option value="hal2" ${printDocSection === 'hal2' ? 'selected' : ''}>📃 Hanya Halaman 2 (Mapel 8–9, Kokurikuler &amp; Catatan)</option>
-                <option value="hal3" ${printDocSection === 'hal3' ? 'selected' : ''}>📃 Hanya Halaman 3 (Tanda Tangan Ortu, Wali &amp; Kepsek)</option>
+                <option value="isi" ${printDocSection === 'isi' ? 'selected' : ''}>📄 Lengkap 2 Halaman Isi Rapor (Hal. 1 &amp; Hal. 2)</option>
+                <option value="hal1" ${printDocSection === 'hal1' ? 'selected' : ''}>📃 Hanya Halaman 1 (Identitas &amp; Semua 9 Mapel)</option>
+                <option value="hal2" ${printDocSection === 'hal2' ? 'selected' : ''}>📃 Hanya Halaman 2 (Kokurikuler, Ekskul, Catatan &amp; TTD)</option>
                 <option value="cover" ${printDocSection === 'cover' ? 'selected' : ''}>📘 Hanya Cover &amp; Biodata Rapor (Terpisah)</option>
               </select>
             </div>
@@ -4060,7 +4032,7 @@
           </div>
 
           <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:10px 12px; font-size:11.5px; color:#92400e; margin-bottom:14px;">
-            <strong>💡 Tips Susun Print:</strong> Pada jendela print browser, pastikan <strong>Margins: Default / Minimum</strong> dan matikan opsi <em>Headers and footers</em> bawaan browser agar hasil cetak bersih dan pas 1 halaman penuh per lembar.
+            <strong>💡 Tips Susun Print 2 Halaman (Bolak-Balik):</strong> Pada jendela print browser, gunakan <strong>Margins: Default / Minimum</strong> dan matikan opsi <em>Headers and footers</em> bawaan browser. Karena rapor terdiri atas 2 halaman penuh, Anda bisa langsung mencetak bolak-balik (1 lembar kertas per murid).
           </div>
 
           <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:12px;">
@@ -4070,8 +4042,7 @@
                 <button type="button" class="btn btn-blue btn-sm" onclick="printSeparatedDocument('cover', false)">🖨️ Cover Saja</button>
                 <button type="button" class="btn btn-slate btn-sm" onclick="printSeparatedDocument('hal1', false)">🖨️ Hal. 1 Saja</button>
                 <button type="button" class="btn btn-slate btn-sm" onclick="printSeparatedDocument('hal2', false)">🖨️ Hal. 2 Saja</button>
-                <button type="button" class="btn btn-slate btn-sm" onclick="printSeparatedDocument('hal3', false)">🖨️ Hal. 3 Saja</button>
-                <button type="button" class="btn btn-green btn-sm" onclick="printSeparatedDocument('isi', false)">🖨️ Hal. 1–3 Lengkap</button>
+                <button type="button" class="btn btn-green btn-sm" onclick="printSeparatedDocument('isi', false)">🖨️ Hal. 1 &amp; 2 Lengkap</button>
               </div>
             </div>
 
@@ -4079,7 +4050,7 @@
               <div style="font-size:12px; font-weight:800; color:#166534; margin-bottom:8px;">📚 CETAK MASSAL SELURUH KELAS (${students.length} MURID)</div>
               <div style="display:flex; flex-wrap:wrap; gap:6px;">
                 <button type="button" class="btn btn-blue btn-sm" onclick="printSeparatedDocument('cover', true)">📚 Semua Cover</button>
-                <button type="button" class="btn btn-maroon btn-sm" onclick="printSeparatedDocument('isi', true)">📚 Semua Isi Rapor Tanpa Cover</button>
+                <button type="button" class="btn btn-maroon btn-sm" onclick="printSeparatedDocument('isi', true)">📚 Semua Isi Rapor (2 Hal./Murid)</button>
                 <button type="button" class="btn btn-purple btn-sm" onclick="openProtectedPdfForStudent(true)">🔒 Simpan PDF Semua Rapor</button>
               </div>
             </div>
@@ -4110,7 +4081,7 @@
         ).join('');
         showToast(sectionType === 'cover'
           ? `Menyiapkan ${students.length} Cover Rapor (${printPaperSize})...`
-          : `Menyiapkan ${students.length} Pelaporan Penilaian Tanpa Cover (${printPaperSize})...`);
+          : `Menyiapkan ${students.length} Rapor 2 Halaman Tanpa Cover (${printPaperSize})...`);
       } else {
         const activeStudent = students.find(s => s.id === selectedPrintStudentId) || students[0];
         container.innerHTML = sectionType === 'cover'
@@ -4135,13 +4106,13 @@
       const titleEl = document.getElementById('protected-pdf-title');
 
       if (allStudents) {
-        titleEl.textContent = `🔒 Mode PDF Terproteksi — Semua Pelaporan Penilaian Tanpa Cover (${students.length} Murid • ${printPaperSize})`;
+        titleEl.textContent = `🔒 Mode PDF Terproteksi — Semua Rapor 2 Halaman Tanpa Cover (${students.length} Murid • ${printPaperSize})`;
         document.getElementById('protected-pdf-body').innerHTML = students
           .map(st => buildStudentBodyRaporHtml(st, prof, 'all'))
           .join('');
       } else {
         const activeStudent = students.find(s => s.id === selectedPrintStudentId) || students[0];
-        titleEl.textContent = `🔒 Mode PDF Terproteksi — ${activeStudent.nama} (${printPaperSize})`;
+        titleEl.textContent = `🔒 Mode PDF Terproteksi — ${activeStudent.nama} (2 Halaman • ${printPaperSize})`;
         document.getElementById('protected-pdf-body').innerHTML = buildStudentBodyRaporHtml(activeStudent, prof, 'all');
       }
 
@@ -4412,8 +4383,8 @@
           <div style="font-size:13px; color:#374151; line-height:1.65;">
             <p style="margin-bottom:10px;"><strong>1. Proteksi Identitas Satuan Pendidikan:</strong> Nama Sekolah, NPSN, Nama Kepala Sekolah, NIP Kepala Sekolah, Nama Guru, dan NIP Guru dikunci penuh dan hanya dapat diatur oleh Pengembang Utama (<strong>${DEV_NAME_FULL}</strong>).</p>
             <p style="margin-bottom:10px;"><strong>2. Impor &amp; Ekspor Excel (.xlsx / .xls):</strong> Unduh templat Excel pada menu Data Murid, Tujuan Pembelajaran (TP), maupun Input Nilai Keseluruhan Mapel, isi data di Microsoft Excel, lalu unggah kembali ke aplikasi.</p>
-            <p style="margin-bottom:10px;"><strong>3. Hasil Rapor Resmi 3 Halaman Penuh &amp; Nama Ayah:</strong> Setiap halaman rapor dirancang proporsional penuh 1 lembar (Halaman 1 Mapel 1–7, Halaman 2 Mapel 8–9 + Kokurikuler + Ekskul + Ketidakhadiran + Catatan + Kenaikan Kelas + Tanggapan Orang Tua, Halaman 3 Tanda Tangan Orang Tua Murid [Nama Ayah], Wali Kelas, dan Kepala Sekolah).</p>
-            <p style="margin-bottom:10px;"><strong>4. Pengaturan Print &amp; Susunan Halaman:</strong> Pilih ukuran kertas (A4 atau F4), skala konten, serta cetak terpisah per halaman (Cover, Halaman 1, Halaman 2, Halaman 3) atau cetak seluruh rapor kelas sekaligus.</p>
+            <p style="margin-bottom:10px;"><strong>3. Hasil Rapor Resmi 2 Halaman Penuh &amp; Nama Ayah:</strong> Rapor dicetak padat dalam 2 halaman penuh (Halaman 1 memuat seluruh 9 Mata Pelajaran Umum, Halaman 2 memuat Kokurikuler, Ekstrakurikuler, Ketidakhadiran, Catatan Wali Kelas, Kenaikan Kelas, Tanggapan Orang Tua, serta Tanda Tangan Orang Tua Murid [Nama Ayah], Wali Kelas, dan Kepala Sekolah).</p>
+            <p style="margin-bottom:10px;"><strong>4. Pengaturan Print &amp; Susunan Halaman:</strong> Pilih ukuran kertas (A4 atau F4), skala konten, serta cetak terpisah per halaman (Cover, Halaman 1, Halaman 2) atau cetak seluruh rapor kelas sekaligus.</p>
           </div>
         </div>
       `;
@@ -4426,7 +4397,7 @@
           <ul style="padding-left:18px; margin-bottom:10px;">
             <li>Masuk menggunakan username, password, nama sekolah, dan semester aktif Anda.</li>
             <li>Identitas sekolah, kepala sekolah, dan nama guru dikunci resmi oleh pengembang.</li>
-            <li>Unduh templat Excel (<code>.xlsx</code>) dan unggah data murid maupun nilai rapor dengan mudah.</li>
+            <li>Hasil rapor tercetak ringkas dan penuh dalam <strong>2 halaman</strong> per murid.</li>
           </ul>
         </div>
       `);
