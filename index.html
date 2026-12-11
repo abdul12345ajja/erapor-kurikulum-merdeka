@@ -6,6 +6,12 @@
   <title>e-Rapor SD Versi 2025.1 - Aplikasi Laporan Hasil Belajar Jenjang SD</title>
   <!-- Pustaka SheetJS untuk Pembuatan & Pembacaan File Microsoft Excel (.xlsx / .xls) -->
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <style id="dynamic-print-page-style">
+    @page {
+      size: A4 portrait;
+      margin: 7mm 9mm;
+    }
+  </style>
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -45,7 +51,7 @@
     }
 
     /* =========================================================================
-       1. HALAMAN LOGIN - BERSIH TANPA TOMBOL PENGEMBANG & NAMA SEKOLAH JELAS
+       1. HALAMAN LOGIN - BERSIH TANPA TOMBOL PENGEMBANG
        ========================================================================= */
     #login-screen {
       display: flex;
@@ -1125,6 +1131,15 @@
       box-shadow: 0 0 0 2px rgba(123, 38, 47, 0.14);
     }
 
+    .form-control:disabled,
+    .form-control[readonly] {
+      background-color: #f3f4f6;
+      color: #4b5563;
+      border-color: #d1d5db;
+      cursor: not-allowed;
+      font-weight: 700;
+    }
+
     .table-wrap {
       width: 100%;
       overflow-x: auto;
@@ -1155,14 +1170,14 @@
       vertical-align: top;
     }
 
-    .info-banner-green {
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      color: #065f46;
-      padding: 11px 14px;
+    .info-banner-lock {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      padding: 12px 14px;
       border-radius: 8px;
       font-size: 12px;
-      line-height: 1.5;
+      line-height: 1.55;
       margin-bottom: 16px;
       display: flex;
       align-items: flex-start;
@@ -1200,7 +1215,7 @@
     .modal-panel {
       background: #ffffff;
       border-radius: 12px;
-      max-width: 640px;
+      max-width: 660px;
       width: 100%;
       padding: 22px;
       box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
@@ -1255,7 +1270,7 @@
     }
 
     /* =========================================================================
-       4. DOKUMEN CETAK RAPOR 3 HALAMAN RESMI (SESUAI e rapot _3.pdf)
+       4. DOKUMEN CETAK RAPOR 3 HALAMAN PENUH & PROPORSIONAL (ANTI TERPOTONG)
        ========================================================================= */
     .rapor-document,
     .rapor-document * {
@@ -1269,7 +1284,7 @@
       min-height: 297mm;
       margin: 0 auto 24px auto;
       background: #ffffff;
-      padding: 11mm 13mm;
+      padding: 10mm 12mm;
       box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
       display: flex;
       flex-direction: column;
@@ -1277,9 +1292,16 @@
       position: relative;
     }
 
+    .a4-page-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
     .a4-cover {
       border: 4px double #000000;
-      padding: 15mm 14mm;
+      padding: 14mm 13mm;
     }
 
     .a4-landscape {
@@ -1308,8 +1330,8 @@
     }
 
     .r-table-11 {
-      font-size: 9.2pt !important;
-      line-height: 1.26;
+      font-size: 9pt !important;
+      line-height: 1.24;
     }
 
     table.meta-grid {
@@ -1331,7 +1353,7 @@
     table.rapor-grid th,
     table.rapor-grid td {
       border: 1px solid #000000 !important;
-      padding: 4px 6px;
+      padding: 4.5px 6px;
       vertical-align: top;
     }
 
@@ -1348,7 +1370,7 @@
       background-color: #fafafa !important;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
-      padding: 4px 6px;
+      padding: 4.5px 6px;
     }
 
     table.leger-compact-grid {
@@ -1393,18 +1415,19 @@
       align-items: center;
       font-size: 8.5pt !important;
       color: #374151 !important;
+      flex-shrink: 0;
     }
 
     .ttd-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 32px;
-      margin-top: 22px;
+      margin-top: 24px;
     }
 
     .ttd-center {
       width: 280px;
-      margin: 26px auto 0 auto;
+      margin: 34px auto 0 auto;
     }
 
     @media (max-width: 960px) {
@@ -1424,16 +1447,10 @@
     }
 
     @media print {
-      @page {
-        size: A4 portrait;
-        margin: 8mm 10mm;
-      }
-      body.print-landscape-mode @page {
-        size: A4 landscape;
-        margin: 5mm 7mm;
-      }
       body {
         background: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
       .no-print, .sidebar, .topbar, #login-screen, #toast-container, .modal-backdrop {
         display: none !important;
@@ -1453,12 +1470,31 @@
       }
       .a4-page {
         width: 100% !important;
-        min-height: 278mm !important;
+        height: 281mm !important;
+        min-height: 281mm !important;
+        max-height: 281mm !important;
         margin: 0 !important;
-        padding: 4mm 6mm !important;
+        padding: 3mm 4mm !important;
         box-shadow: none !important;
+        overflow: hidden !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
         page-break-after: always;
         break-after: page;
+      }
+      body.paper-f4 .a4-page {
+        height: 314mm !important;
+        min-height: 314mm !important;
+        max-height: 314mm !important;
+      }
+      .a4-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .a4-cover {
+        border: 4px double #000000 !important;
+        padding: 12mm 10mm !important;
       }
       .a4-landscape {
         width: 100% !important;
@@ -1470,15 +1506,6 @@
         overflow: hidden !important;
         page-break-after: avoid !important;
         break-after: avoid !important;
-      }
-      .a4-page:last-child {
-        page-break-after: auto;
-        break-after: auto;
-      }
-      .a4-cover {
-        border: 4px double #000000 !important;
-        min-height: 276mm !important;
-        padding: 12mm 10mm !important;
       }
     }
   </style>
@@ -1674,7 +1701,7 @@
               <span>Masuk ke Aplikasi</span>
             </button>
 
-            <div class="below-btn-hint">Setiap guru memiliki akun &amp; ruang kerja mandiri</div>
+            <div class="below-btn-hint">Identitas Sekolah, Kepsek &amp; Guru Terkunci Resmi oleh Pengembang</div>
             <div id="login-error-box" class="login-error-alert hidden"></div>
           </form>
         </div>
@@ -1706,13 +1733,13 @@
           <button type="button" class="nav-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">📊 Dashboard Utama</button>
 
           <div class="nav-section-title">Master Satuan Pendidikan</div>
-          <button type="button" class="nav-btn" data-tab="sekolah" onclick="switchTab('sekolah')">🏫 Data Sekolah &amp; Guru</button>
+          <button type="button" class="nav-btn" data-tab="sekolah" onclick="switchTab('sekolah')">🔒 Data Sekolah &amp; Guru</button>
           <button type="button" class="nav-btn" data-tab="murid" onclick="switchTab('murid')">👨‍🎓 Data Murid &amp; Excel</button>
           <button type="button" class="nav-btn" data-tab="tp" onclick="switchTab('tp')">🎯 Tujuan Pembelajaran (TP)</button>
 
           <div class="nav-section-title">Pengolahan &amp; Cetak</div>
           <button type="button" class="nav-btn" data-tab="nilai" onclick="switchTab('nilai')">📝 Input Nilai Rapor &amp; TP</button>
-          <button type="button" class="nav-btn" data-tab="cetak" onclick="switchTab('cetak')">🖨️ Cetak Cover &amp; Pelaporan Rapor</button>
+          <button type="button" class="nav-btn" data-tab="cetak" onclick="switchTab('cetak')">🖨️ Cetak &amp; Susun Rapor Resmi</button>
           <button type="button" class="nav-btn" data-tab="leger" onclick="switchTab('leger')">📑 Cetak Leger Nilai (A4 1 Lembar)</button>
 
           <div class="nav-section-title">Arsip &amp; Lisensi</div>
@@ -1727,7 +1754,7 @@
       </div>
 
       <div class="sidebar-dev-foot">
-        <div style="color:#fda4af; font-weight:700;">Satu Guru Satu Akun Mandiri:</div>
+        <div style="color:#fda4af; font-weight:700;">Otoritas Pengembang Utama:</div>
         <div style="font-weight:800; color:#ffffff; margin-top:2px;">Abdul Patah Haris, S.Pd.I, Gr</div>
       </div>
     </aside>
@@ -1774,8 +1801,8 @@
        3. LOGIKA JAVASCRIPT LENGKAP
        ========================================================================= -->
   <script>
-    const STORAGE_KEY = 'ERAPOR_SD_2025_1_MULTI_ACCOUNT_DB_V5';
-    const SESSION_KEY = 'ERAPOR_SD_2025_1_ACTIVE_SESSION_V5';
+    const STORAGE_KEY = 'ERAPOR_SD_2025_1_MULTI_ACCOUNT_DB_V6';
+    const SESSION_KEY = 'ERAPOR_SD_2025_1_ACTIVE_SESSION_V6';
     const DEV_NAME_FULL = 'Abdul Patah Haris, S.Pd.I, Gr';
 
     // 9 Mata Pelajaran Umum (1-7 pada Halaman 1, 8-9 pada Halaman 2)
@@ -1829,8 +1856,11 @@
     let activeNilaiSubTab = 'matriks';
     let selectedSingleMapelId = 'pai';
     let selectedPrintStudentId = '';
-    // 'isi' = Pelaporan Penilaian (Tanpa Cover), 'cover' = Hanya Cover Rapor
-    let printDocSection = 'isi';
+
+    // Pengaturan Susunan & Kertas Print
+    let printDocSection = 'isi';      // 'isi' (Hal 1-3), 'hal1', 'hal2', 'hal3', 'cover'
+    let printPaperSize = 'A4';        // 'A4' atau 'F4'
+    let printContentScale = 100;      // 90, 95, 100, 105
 
     function createSampleBucket() {
       return {
@@ -2170,13 +2200,12 @@
       const rightCard = document.getElementById('login-right-school-card');
       if (rightCard) {
         rightCard.innerHTML = `
-          <div class="s-label">Satuan Pendidikan Aktif</div>
+          <div class="s-label">Satuan Pendidikan Terdaftar</div>
           <div class="s-name">🏫 ${namaSekolahTampil}</div>
           <div class="s-meta">NPSN: ${npsnTampil} • Tahun Pelajaran ${tahunPel} (${semText})</div>
         `;
       }
 
-      // Isi pilihan Nama Sekolah sebelum Semester pada form login
       const loginSchoolSel = document.getElementById('login-school-select');
       if (loginSchoolSel) {
         const uniqueSchools = [...new Set(appState.accounts.map(a => a.namaSekolah).filter(Boolean))];
@@ -2316,7 +2345,6 @@
       e.preventDefault();
       const uname = (document.getElementById('login-username').value || '').trim();
       const pass = (document.getElementById('login-password').value || '').trim();
-      const chosenSchool = document.getElementById('login-school-select').value;
       const errBox = document.getElementById('login-error-box');
       errBox.classList.add('hidden');
 
@@ -2342,11 +2370,7 @@
         return;
       }
 
-      if (chosenSchool) {
-        found.namaSekolah = chosenSchool;
-        appState.selectedLoginSchoolName = chosenSchool;
-      }
-
+      // Nama sekolah dikunci sesuai profil akun terdaftar (tidak bisa ditimpa dari form login)
       loginSuccess(found);
       if (found.role === 'developer') {
         switchTab('devroom');
@@ -2399,7 +2423,7 @@
       document.getElementById('sb-user-name').textContent = prof.namaGuru;
       document.getElementById('sb-user-role').textContent = prof.role === 'developer'
         ? `Pengembang Utama • ${prof.kelas}`
-        : `Akun Guru Mandiri (${prof.username}) • ${prof.kelas}`;
+        : `Akun Guru (${prof.username}) • ${prof.kelas}`;
 
       const devSection = document.getElementById('nav-dev-section');
       if (prof.role === 'developer') {
@@ -2436,15 +2460,15 @@
 
       const titles = {
         dashboard: ['Dashboard Utama', 'Ringkasan kelengkapan data dan status pengolahan rapor semester berjalan'],
-        sekolah: ['Data Sekolah & Guru (Mandiri)', 'Kelola identitas satuan pendidikan, kepala sekolah, dan profil wali kelas pada akun Anda'],
+        sekolah: ['Data Sekolah & Guru (Terkunci Pengembang)', 'Identitas resmi sekolah, kepala sekolah, dan guru dikunci oleh pengembang sistem'],
         murid: ['Data Murid & Excel (.xlsx)', 'Kelola biodata murid, nama ayah (orang tua murid), kokurikuler, ekskul, dan unggah Excel'],
         tp: ['Tujuan Pembelajaran (TP)', 'Kelola capaian tujuan pembelajaran per mata pelajaran atau unggah Excel keseluruhan'],
         nilai: ['Input Nilai Rapor & TP', 'Pengisian satu kolom Nilai Rapor (0–100) keseluruhan mapel atau per mata pelajaran'],
-        cetak: ['Cetak Cover & Pelaporan Rapor (3 Halaman Resmi)', 'Pencetakan terpisah Cover Rapor dan Pelaporan Penilaian (Isi Rapor), serta Cetak Semua Rapor Tanpa Cover'],
+        cetak: ['Cetak & Susun Rapor Resmi (3 Halaman Penuh)', 'Pengaturan ukuran kertas (A4/F4), skala cetak, serta susunan cetak per halaman atau keseluruhan'],
         leger: ['Cetak Leger Nilai (A4 1 Lembar)', 'Rekapitulasi nilai seluruh murid dalam 1 lembar A4 Landscape presisi'],
         arsip: ['Backup & Restore Data', 'Cadangkan database JSON akun Anda dan pulihkan kapan saja'],
         panduan: ['Panduan & Hak Cipta', 'Petunjuk penggunaan aplikasi e-Rapor SD Kurikulum Merdeka Versi 2025.1'],
-        devroom: ['Ruang Rahasia Pengembang', `Pusat kendali akun guru & pengembang ${DEV_NAME_FULL}`]
+        devroom: ['Ruang Rahasia Pengembang', `Pusat kendali akun guru, identitas sekolah terkunci & pengembang ${DEV_NAME_FULL}`]
       };
 
       const pair = titles[tabName] || ['e-Rapor SD', ''];
@@ -2535,9 +2559,9 @@
             <p>Wali Kelas: <strong>${prof.namaGuru}</strong> • ${prof.kelas} (Fase ${prof.fase}) • Periode ${appState.activePeriod}</p>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-slate" onclick="switchTab('sekolah')">🏫 Edit Data Sekolah &amp; Guru</button>
+            <button type="button" class="btn btn-slate" onclick="switchTab('sekolah')">🔒 Data Sekolah &amp; Guru</button>
             <button type="button" class="btn btn-amber" onclick="switchTab('nilai')">📝 Input Nilai Rapor</button>
-            <button type="button" class="btn btn-green" onclick="switchTab('cetak')">🖨️ Cetak Rapor Resmi</button>
+            <button type="button" class="btn btn-green" onclick="switchTab('cetak')">🖨️ Cetak &amp; Susun Rapor</button>
           </div>
         </div>
 
@@ -2558,9 +2582,9 @@
             <div class="s-sub">${terisiCount} dari ${totalSlot} entri nilai terisi</div>
           </div>
           <div class="stat-box">
-            <div class="s-label">Format Cetak Rapor</div>
-            <div class="s-val" style="font-size:15px; margin-top:8px;">📄 3 Halaman Resmi</div>
-            <div class="s-sub">Cover &amp; Isi Rapor Terpisah</div>
+            <div class="s-label">Status Identitas Utama</div>
+            <div class="s-val" style="font-size:15px; margin-top:8px;">🔒 Terkunci Resmi</div>
+            <div class="s-sub">Hanya Pengembang yang dapat mengubah</div>
           </div>
         </div>
 
@@ -2570,8 +2594,8 @@
           </div>
           <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px;">
             <div style="border:1px solid #e5e7eb; border-radius:9px; padding:14px;">
-              <div style="font-weight:800; color:#7b262f; margin-bottom:4px;">1. Lengkapi Identitas Sekolah &amp; Guru</div>
-              <p style="font-size:12px; color:#4b5563; margin-bottom:10px;">Sesuaikan Nama Sekolah, NPSN, Kepala Sekolah, Nama Guru, Kelas (misal: Kelas 4 A), dan Tanggal Rapor.</p>
+              <div style="font-weight:800; color:#7b262f; margin-bottom:4px;">1. Cek Identitas Sekolah &amp; Guru</div>
+              <p style="font-size:12px; color:#4b5563; margin-bottom:10px;">Nama Sekolah, NPSN, Kepala Sekolah, dan Guru dikunci oleh Pengembang. Anda dapat mengatur Kelas dan Tanggal Rapor.</p>
               <button type="button" class="btn btn-slate btn-sm" onclick="switchTab('sekolah')">Buka Data Sekolah →</button>
             </div>
             <div style="border:1px solid #e5e7eb; border-radius:9px; padding:14px;">
@@ -2585,8 +2609,8 @@
               <button type="button" class="btn btn-slate btn-sm" onclick="switchTab('nilai')">Input Nilai →</button>
             </div>
             <div style="border:1px solid #e5e7eb; border-radius:9px; padding:14px;">
-              <div style="font-weight:800; color:#7b262f; margin-bottom:4px;">4. Cetak Cover &amp; Isi Rapor Terpisah</div>
-              <p style="font-size:12px; color:#4b5563; margin-bottom:10px;">Cetak terpisah Cover Rapor dan Pelaporan Penilaian (3 Halaman Resmi) atau cetak semua rapor tanpa cover.</p>
+              <div style="font-weight:800; color:#7b262f; margin-bottom:4px;">4. Atur Kertas &amp; Susunan Cetak Rapor</div>
+              <p style="font-size:12px; color:#4b5563; margin-bottom:10px;">Pilih A4/F4, skala cetak, cetak per halaman (Hal. 1, Hal. 2, Hal. 3), atau cetak semua rapor tanpa cover.</p>
               <button type="button" class="btn btn-slate btn-sm" onclick="switchTab('cetak')">Cetak Rapor →</button>
             </div>
           </div>
@@ -2595,54 +2619,56 @@
     }
 
     // =========================================================================
-    // TAB 2: DATA SEKOLAH & GURU (BEBAS DIEDIT MANDIRI — SATU GURU SATU AKUN)
+    // TAB 2: DATA SEKOLAH & GURU (6 IDENTITAS UTAMA DIKUNCI PENGEMBANG)
     // =========================================================================
     function renderSekolahTab() {
       const prof = getActiveProfile();
+      const isDev = prof.role === 'developer';
 
       return `
-        <div class="info-banner-green">
-          <div style="font-size:18px;">✅</div>
+        <div class="info-banner-lock">
+          <div style="font-size:18px;">🔒</div>
           <div>
-            <strong>Mode Satu Guru Satu Akun Aktif (Akun: <code>${prof.username}</code>):</strong><br/>
-            Seluruh identitas <strong>Nama Sekolah, NPSN, Nama Kepala Sekolah, NIP Kepala Sekolah, Nama Guru/Wali Kelas, NIP Guru, Kelas (Rombel), dan Fase</strong> bebas Anda ubah sesuai kelas ampuan Anda.
+            <strong>Proteksi Identitas Resmi Satuan Pendidikan &amp; Pendidik:</strong><br/>
+            Kolom <strong>Nama Sekolah</strong>, <strong>NPSN</strong>, <strong>Nama Kepala Sekolah</strong>, <strong>NIP Kepala Sekolah</strong>, <strong>Nama Guru / Wali Kelas</strong>, dan <strong>NIP Guru</strong> <u>dikunci penuh</u> dan <strong>hanya dapat diubah oleh Pengembang Utama (${DEV_NAME_FULL})</strong>.
+            ${isDev ? '<br/><span style="color:#15803d; font-weight:800;">✅ Anda sedang login sebagai Pengembang Utama sehingga seluruh kolom terbuka untuk Anda ubah.</span>' : ''}
           </div>
         </div>
 
         <div class="card">
           <div class="card-header">
-            <h3>🏫 Pengaturan Identitas Satuan Pendidikan &amp; Wali Kelas</h3>
-            <span class="badge-pill badge-ok">Bebas Diedit Mandiri</span>
+            <h3>🏫 Data Satuan Pendidikan &amp; Wali Kelas</h3>
+            <span class="badge-pill ${isDev ? 'badge-ok' : 'badge-no'}">${isDev ? '🔓 Mode Pengembang (Terbuka)' : '🔒 6 Identitas Utama Terkunci'}</span>
           </div>
 
           <form onsubmit="saveEditableSchoolAndTeacher(event)">
             <div class="form-grid">
               <div class="form-group">
-                <label>Nama Sekolah</label>
-                <input type="text" id="meta-namasekolah" class="form-control" value="${prof.namaSekolah || ''}" required />
+                <label>Nama Sekolah ${isDev ? '' : '🔒 (Terkunci)'}</label>
+                <input type="text" id="meta-namasekolah" class="form-control" value="${prof.namaSekolah || ''}" ${isDev ? 'required' : 'disabled readonly'} />
               </div>
               <div class="form-group">
-                <label>NPSN</label>
-                <input type="text" id="meta-npsn" class="form-control" value="${prof.npsn || ''}" required />
+                <label>NPSN ${isDev ? '' : '🔒 (Terkunci)'}</label>
+                <input type="text" id="meta-npsn" class="form-control" value="${prof.npsn || ''}" ${isDev ? 'required' : 'disabled readonly'} />
               </div>
               <div class="form-group">
-                <label>Nama Kepala Sekolah</label>
-                <input type="text" id="meta-namakepsek" class="form-control" value="${prof.namaKepsek || ''}" required />
+                <label>Nama Kepala Sekolah ${isDev ? '' : '🔒 (Terkunci)'}</label>
+                <input type="text" id="meta-namakepsek" class="form-control" value="${prof.namaKepsek || ''}" ${isDev ? 'required' : 'disabled readonly'} />
               </div>
               <div class="form-group">
-                <label>NIP Kepala Sekolah</label>
-                <input type="text" id="meta-nipkepsek" class="form-control" value="${prof.nipKepsek || ''}" />
+                <label>NIP Kepala Sekolah ${isDev ? '' : '🔒 (Terkunci)'}</label>
+                <input type="text" id="meta-nipkepsek" class="form-control" value="${prof.nipKepsek || ''}" ${isDev ? '' : 'disabled readonly'} />
               </div>
               <div class="form-group">
-                <label>Nama Guru / Wali Kelas</label>
-                <input type="text" id="meta-namaguru" class="form-control" value="${prof.namaGuru || ''}" required />
+                <label>Nama Guru / Wali Kelas ${isDev ? '' : '🔒 (Terkunci)'}</label>
+                <input type="text" id="meta-namaguru" class="form-control" value="${prof.namaGuru || ''}" ${isDev ? 'required' : 'disabled readonly'} />
               </div>
               <div class="form-group">
-                <label>NIP Guru / Wali Kelas</label>
-                <input type="text" id="meta-nipguru" class="form-control" value="${prof.nipGuru || ''}" />
+                <label>NIP Guru / Wali Kelas ${isDev ? '' : '🔒 (Terkunci)'}</label>
+                <input type="text" id="meta-nipguru" class="form-control" value="${prof.nipGuru || ''}" ${isDev ? '' : 'disabled readonly'} />
               </div>
               <div class="form-group">
-                <label>Kelas / Rombel (Contoh: Kelas 4 A)</label>
+                <label>Kelas / Rombel (Dapat Diatur Wali Kelas)</label>
                 <input type="text" id="meta-kelas" class="form-control" value="${prof.kelas || 'Kelas 4 A'}" required />
               </div>
               <div class="form-group">
@@ -2668,7 +2694,7 @@
             </div>
 
             <div style="margin-top:16px; display:flex; justify-content:flex-end;">
-              <button type="submit" class="btn btn-maroon">💾 Simpan Identitas Sekolah &amp; Guru</button>
+              <button type="submit" class="btn btn-maroon">💾 Simpan Pengaturan Kelas &amp; Tanggal Rapor</button>
             </div>
           </form>
         </div>
@@ -2678,12 +2704,17 @@
     function saveEditableSchoolAndTeacher(e) {
       e.preventDefault();
       const prof = getActiveProfile();
-      prof.namaSekolah = document.getElementById('meta-namasekolah').value.trim();
-      prof.npsn = document.getElementById('meta-npsn').value.trim();
-      prof.namaKepsek = document.getElementById('meta-namakepsek').value.trim();
-      prof.nipKepsek = document.getElementById('meta-nipkepsek').value.trim();
-      prof.namaGuru = document.getElementById('meta-namaguru').value.trim();
-      prof.nipGuru = document.getElementById('meta-nipguru').value.trim();
+
+      // Proteksi keras: Hanya role === 'developer' yang diizinkan mengubah 6 identitas utama
+      if (prof.role === 'developer') {
+        prof.namaSekolah = document.getElementById('meta-namasekolah').value.trim();
+        prof.npsn = document.getElementById('meta-npsn').value.trim();
+        prof.namaKepsek = document.getElementById('meta-namakepsek').value.trim();
+        prof.nipKepsek = document.getElementById('meta-nipkepsek').value.trim();
+        prof.namaGuru = document.getElementById('meta-namaguru').value.trim();
+        prof.nipGuru = document.getElementById('meta-nipguru').value.trim();
+      }
+
       prof.kelas = document.getElementById('meta-kelas').value.trim();
       prof.fase = document.getElementById('meta-fase').value;
       prof.kabKota = document.getElementById('meta-kabkota').value.trim();
@@ -2696,7 +2727,9 @@
       syncSidebarAndTopbar();
       renderLoginSchoolInfo();
       switchTab('sekolah');
-      showToast('Identitas Sekolah, Kepala Sekolah, dan Guru berhasil disimpan!');
+      showToast(prof.role === 'developer'
+        ? 'Seluruh identitas sekolah, kepala sekolah, dan guru berhasil diperbarui!'
+        : 'Pengaturan Kelas, Fase, dan Tanggal Rapor tersimpan (6 Identitas Utama tetap terkunci).');
     }
 
     // =========================================================================
@@ -3621,8 +3654,21 @@
     }
 
     // =========================================================================
-    // TAB 6: CETAK RAPOR 3 HALAMAN RESMI (SESUAI KETENTUAN e rapot _3.pdf)
+    // TAB 6: CETAK RAPOR 3 HALAMAN PENUH & PENGATURAN SUSUNAN PRINT
     // =========================================================================
+    function applyPrintPaperAndScale() {
+      const styleTag = document.getElementById('dynamic-print-page-style');
+      if (styleTag) {
+        if (printPaperSize === 'F4') {
+          styleTag.textContent = `@page { size: 215mm 330mm; margin: 7mm 9mm; }`;
+          document.body.classList.add('paper-f4');
+        } else {
+          styleTag.textContent = `@page { size: A4 portrait; margin: 7mm 9mm; }`;
+          document.body.classList.remove('paper-f4');
+        }
+      }
+    }
+
     function buildRaporIdentityHeaderHtml(student, prof, includeFase = true) {
       const periodParts = appState.activePeriod.split(' ');
       const tahunAjar = periodParts[0] || '2025/2026';
@@ -3687,8 +3733,10 @@
         ? `<img src="${appState.assets.twhLogo}" style="width:76px; height:76px; object-fit:contain;" />`
         : `<div style="width:76px; height:76px; margin:0 auto;">${DEFAULT_TWH_SVG}</div>`;
 
+      const pageHeightPreview = printPaperSize === 'F4' ? '330mm' : '297mm';
+
       return `
-        <div class="a4-page a4-cover">
+        <div class="a4-page a4-cover" style="min-height:${pageHeightPreview}; zoom:${printContentScale}%;">
           <div style="text-align:center;">
             <div style="margin-bottom:10px;">${twhMarkup}</div>
             <div class="r-title-13" style="letter-spacing:0.6px;">RAPOR MURID</div>
@@ -3732,11 +3780,13 @@
       `;
     }
 
-    // Membangun 3 Halaman Pelaporan Hasil Belajar persis sesuai dokumen e rapot _3.pdf
-    function buildStudentBodyRaporHtml(student, prof) {
+    // Membangun 3 Halaman Pelaporan Hasil Belajar Penuh (Tidak Terpotong Separuh)
+    // Parameter pageFilter: 'all' (Hal 1-3), 'hal1', 'hal2', 'hal3'
+    function buildStudentBodyRaporHtml(student, prof, pageFilter = 'all') {
       const bucket = getCurrentBucket();
       const periodParts = appState.activePeriod.split(' ');
       const semesterNumber = periodParts[periodParts.length - 1] || '2';
+      const pageHeightPreview = printPaperSize === 'F4' ? '330mm' : '297mm';
 
       const page1Subjects = SUBJECT_LIST.slice(0, 7);
       const page2Subjects = SUBJECT_LIST.slice(7);
@@ -3768,21 +3818,20 @@
         `
         : '';
 
-      // Nama Ayah ditampilkan pada bagian Orang Tua Murid di Halaman 3
       const namaOrangTuaAyah = (student.namaAyah && student.namaAyah.trim() !== '')
         ? `<div style="font-weight:700; text-decoration:underline; text-transform:uppercase;">${student.namaAyah.trim()}</div>`
         : `<div>( ........................................ )</div>`;
 
-      // HALAMAN 1: Identitas + Judul LAPORAN HASIL BELAJAR + Mapel Umum 1 s.d. 7
+      // HALAMAN 1: Identitas + Judul LAPORAN HASIL BELAJAR + Mapel Umum 1 s.d. 7 (Penuh 1 Lembar)
       const page1Html = `
-        <div class="a4-page">
-          <div>
+        <div class="a4-page" style="min-height:${pageHeightPreview}; zoom:${printContentScale}%;">
+          <div class="a4-page-body">
             ${buildRaporIdentityHeaderHtml(student, prof, true)}
-            <div style="text-align:center; margin:6px 0 8px 0;">
+            <div style="text-align:center; margin:4px 0 8px 0;">
               <div class="r-title-13">LAPORAN HASIL BELAJAR</div>
             </div>
 
-            <table class="rapor-grid r-table-11">
+            <table class="rapor-grid r-table-11" style="flex:1;">
               <thead>
                 <tr>
                   <th style="width:28px;">No</th>
@@ -3803,124 +3852,126 @@
         </div>
       `;
 
-      // HALAMAN 2: Identitas + Mapel 8 & 9 + Kokurikuler + Ekskul + Ketidakhadiran + Catatan + Kenaikan Kelas + Tanggapan Ortu
+      // HALAMAN 2: Identitas + Mapel 8 & 9 + Kokurikuler + Ekskul + Ketidakhadiran + Catatan + Kenaikan Kelas + Tanggapan Ortu (Penuh 1 Lembar)
       const page2Html = `
-        <div class="a4-page">
-          <div>
-            ${buildRaporIdentityHeaderHtml(student, prof, true)}
+        <div class="a4-page" style="min-height:${pageHeightPreview}; zoom:${printContentScale}%;">
+          <div class="a4-page-body" style="justify-content:space-between;">
+            <div>
+              ${buildRaporIdentityHeaderHtml(student, prof, true)}
 
-            <table class="rapor-grid r-table-11" style="margin-bottom:10px;">
-              <thead>
-                <tr>
-                  <th style="width:28px;">No</th>
-                  <th style="width:25%;">Mata Pelajaran</th>
-                  <th style="width:64px;">Nilai Akhir</th>
-                  <th>Capaian Kompetensi</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${renderSubjectRows(page2Subjects, 7)}
-              </tbody>
-            </table>
+              <table class="rapor-grid r-table-11" style="margin-bottom:9px;">
+                <thead>
+                  <tr>
+                    <th style="width:28px;">No</th>
+                    <th style="width:25%;">Mata Pelajaran</th>
+                    <th style="width:64px;">Nilai Akhir</th>
+                    <th>Capaian Kompetensi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${renderSubjectRows(page2Subjects, 7)}
+                </tbody>
+              </table>
 
-            <div class="no-break-block r-table-11" style="margin-bottom:10px;">
-              <div style="font-weight:700; margin-bottom:3px;">Kokurikuler</div>
-              <div class="box-outline" style="text-align:justify;">
-                ${kokurikulerHtml}
+              <div class="no-break-block r-table-11" style="margin-bottom:9px;">
+                <div style="font-weight:700; margin-bottom:3px;">Kokurikuler</div>
+                <div class="box-outline" style="text-align:justify;">
+                  ${kokurikulerHtml}
+                </div>
               </div>
+
+              <table class="rapor-grid r-table-11" style="margin-bottom:9px;">
+                <thead>
+                  <tr>
+                    <th style="width:28px;">No</th>
+                    <th style="width:35%;">Ekstrakurikuler</th>
+                    <th>Keterangan</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="text-align:center;">1</td>
+                    <td>${student.ekskul1Nama || '&nbsp;'}</td>
+                    <td>${student.ekskul1Ket || '&nbsp;'}</td>
+                  </tr>
+                  <tr>
+                    <td style="text-align:center;">2</td>
+                    <td>${student.ekskul2Nama || '&nbsp;'}</td>
+                    <td>${student.ekskul2Ket || '&nbsp;'}</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <table class="rapor-grid r-table-11" style="width:48%; margin-bottom:9px;">
+                <thead>
+                  <tr>
+                    <th colspan="3" style="text-align:left;">Ketidakhadiran</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="width:58%;">Sakit</td>
+                    <td style="width:10%; text-align:center;">:</td>
+                    <td>${student.sakit || 0} hari</td>
+                  </tr>
+                  <tr>
+                    <td>Izin</td>
+                    <td style="text-align:center;">:</td>
+                    <td>${student.izin || 0} hari</td>
+                  </tr>
+                  <tr>
+                    <td>Tanpa Keterangan</td>
+                    <td style="text-align:center;">:</td>
+                    <td>${student.alpa || 0} hari</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="no-break-block r-table-11" style="margin-bottom:9px;">
+                <div style="font-weight:700; margin-bottom:3px;">Catatan Wali Kelas</div>
+                <div class="box-outline" style="min-height:42px;">
+                  ${student.catatanWali || ''}
+                </div>
+              </div>
+
+              ${kenaikanSection}
             </div>
 
-            <table class="rapor-grid r-table-11" style="margin-bottom:10px;">
-              <thead>
-                <tr>
-                  <th style="width:28px;">No</th>
-                  <th style="width:35%;">Ekstrakurikuler</th>
-                  <th>Keterangan</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td style="text-align:center;">1</td>
-                  <td>${student.ekskul1Nama || '&nbsp;'}</td>
-                  <td>${student.ekskul1Ket || '&nbsp;'}</td>
-                </tr>
-                <tr>
-                  <td style="text-align:center;">2</td>
-                  <td>${student.ekskul2Nama || '&nbsp;'}</td>
-                  <td>${student.ekskul2Ket || '&nbsp;'}</td>
-                </tr>
-              </tbody>
-            </table>
-
-            <table class="rapor-grid r-table-11" style="width:48%; margin-bottom:10px;">
-              <thead>
-                <tr>
-                  <th colspan="3" style="text-align:left;">Ketidakhadiran</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td style="width:58%;">Sakit</td>
-                  <td style="width:10%; text-align:center;">:</td>
-                  <td>${student.sakit || 0} hari</td>
-                </tr>
-                <tr>
-                  <td>Izin</td>
-                  <td style="text-align:center;">:</td>
-                  <td>${student.izin || 0} hari</td>
-                </tr>
-                <tr>
-                  <td>Tanpa Keterangan</td>
-                  <td style="text-align:center;">:</td>
-                  <td>${student.alpa || 0} hari</td>
-                </tr>
-              </tbody>
-            </table>
-
-            <div class="no-break-block r-table-11" style="margin-bottom:10px;">
-              <div style="font-weight:700; margin-bottom:3px;">Catatan Wali Kelas</div>
-              <div class="box-outline" style="min-height:38px;">
-                ${student.catatanWali || ''}
-              </div>
-            </div>
-
-            ${kenaikanSection}
-
-            <div class="no-break-block r-table-11">
+            <div class="no-break-block r-table-11" style="margin-bottom:4px;">
               <div style="font-weight:700; margin-bottom:3px;">Tanggapan Orang Tua/Wali Murid</div>
-              <div class="box-outline" style="min-height:46px;"></div>
+              <div class="box-outline" style="min-height:54px;"></div>
             </div>
           </div>
           ${buildRaporPageFooterHtml(student, prof, 2)}
         </div>
       `;
 
-      // HALAMAN 3: Identitas + Tanda Tangan Orang Tua Murid (Nama Ayah), Wali Kelas & Kepala Sekolah
+      // HALAMAN 3: Identitas + Tanda Tangan Orang Tua Murid (Nama Ayah), Wali Kelas & Kepala Sekolah (Penuh 1 Lembar)
       const page3Html = `
-        <div class="a4-page">
-          <div>
+        <div class="a4-page" style="min-height:${pageHeightPreview}; zoom:${printContentScale}%;">
+          <div class="a4-page-body">
             ${buildRaporIdentityHeaderHtml(student, prof, false)}
 
-            <div class="no-break-block r-body-115" style="margin-top:24px;">
+            <div class="no-break-block r-body-115" style="margin-top:34px;">
               <div class="ttd-grid">
                 <div style="text-align:center;">
                   <div>&nbsp;</div>
                   <div>Orang Tua Murid</div>
-                  <div style="height:64px;"></div>
+                  <div style="height:68px;"></div>
                   ${namaOrangTuaAyah}
                 </div>
                 <div style="text-align:center;">
                   <div>${prof.kabKota}, ${prof.tanggalRapor}</div>
                   <div>Wali Kelas</div>
-                  <div style="height:64px;"></div>
+                  <div style="height:68px;"></div>
                   <div style="font-weight:700; text-decoration:underline;">${prof.namaGuru}</div>
                   <div>NIP. ${prof.nipGuru}</div>
                 </div>
               </div>
 
-              <div class="ttd-center" style="text-align:center; margin-top:42px;">
+              <div class="ttd-center" style="text-align:center; margin-top:52px;">
                 <div>Kepala Sekolah</div>
-                <div style="height:66px;"></div>
+                <div style="height:70px;"></div>
                 <div style="font-weight:700; text-decoration:underline;">${prof.namaKepsek}</div>
                 <div>NIP. ${prof.nipKepsek}</div>
               </div>
@@ -3930,6 +3981,9 @@
         </div>
       `;
 
+      if (pageFilter === 'hal1') return page1Html;
+      if (pageFilter === 'hal2') return page2Html;
+      if (pageFilter === 'hal3') return page3Html;
       return page1Html + page2Html + page3Html;
     }
 
@@ -3952,52 +4006,81 @@
         selectedPrintStudentId = students[0].id;
       }
 
+      applyPrintPaperAndScale();
       const activeStudent = students.find(s => s.id === selectedPrintStudentId) || students[0];
       const previewHtml = printDocSection === 'cover'
         ? buildStudentCoverHtml(activeStudent, prof)
-        : buildStudentBodyRaporHtml(activeStudent, prof);
+        : buildStudentBodyRaporHtml(activeStudent, prof, printDocSection === 'isi' ? 'all' : printDocSection);
 
       return `
         <div class="card no-print">
           <div class="card-header">
             <div>
-              <h3>🖨️ Cetak Cover Rapor &amp; Pelaporan Penilaian (Terpisah)</h3>
-              <div style="font-size:11.5px; color:#6b7280;">Cover Rapor dan Pelaporan Penilaian (3 Halaman Resmi) dipisah sepenuhnya agar mudah dicetak.</div>
+              <h3>🖨️ Pengaturan Print &amp; Susunan Dokumen Rapor Resmi</h3>
+              <div style="font-size:11.5px; color:#6b7280;">Setiap halaman dikunci penuh 1 lembar (tidak terpotong separuh) dan dapat dicetak per halaman maupun sekaligus agar mudah disusun.</div>
             </div>
           </div>
 
-          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px; align-items:end; margin-bottom:14px;">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:12px; align-items:end; margin-bottom:14px;">
             <div class="form-group">
-              <label>1. Pilih Murid (Pratinjau Layar)</label>
+              <label>1. Pilih Murid (Pratinjau)</label>
               <select class="form-control" onchange="selectedPrintStudentId=this.value; switchTab('cetak');">
                 ${students.map((s, i) => `<option value="${s.id}" ${s.id === activeStudent.id ? 'selected' : ''}>${i + 1}. ${s.nama} (${s.nis || '-'})</option>`).join('')}
               </select>
             </div>
 
             <div class="form-group">
-              <label>2. Pilih Bagian Pratinjau Dokumen</label>
+              <label>2. Susunan Halaman yang Ditampilkan</label>
               <select class="form-control" onchange="printDocSection=this.value; switchTab('cetak');">
-                <option value="isi" ${printDocSection === 'isi' ? 'selected' : ''}>📄 Pelaporan Penilaian / Isi Rapor (3 Halaman Resmi)</option>
-                <option value="cover" ${printDocSection === 'cover' ? 'selected' : ''}>📘 Cover &amp; Biodata Rapor (Terpisah)</option>
+                <option value="isi" ${printDocSection === 'isi' ? 'selected' : ''}>📄 Lengkap 3 Halaman Isi Rapor (Hal. 1, 2 &amp; 3)</option>
+                <option value="hal1" ${printDocSection === 'hal1' ? 'selected' : ''}>📃 Hanya Halaman 1 (Identitas &amp; Mapel 1–7)</option>
+                <option value="hal2" ${printDocSection === 'hal2' ? 'selected' : ''}>📃 Hanya Halaman 2 (Mapel 8–9, Kokurikuler &amp; Catatan)</option>
+                <option value="hal3" ${printDocSection === 'hal3' ? 'selected' : ''}>📃 Hanya Halaman 3 (Tanda Tangan Ortu, Wali &amp; Kepsek)</option>
+                <option value="cover" ${printDocSection === 'cover' ? 'selected' : ''}>📘 Hanya Cover &amp; Biodata Rapor (Terpisah)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>3. Ukuran Kertas Printer</label>
+              <select class="form-control" onchange="printPaperSize=this.value; applyPrintPaperAndScale(); switchTab('cetak');">
+                <option value="A4" ${printPaperSize === 'A4' ? 'selected' : ''}>Kertas A4 (210 x 297 mm)</option>
+                <option value="F4" ${printPaperSize === 'F4' ? 'selected' : ''}>Kertas F4 / Folio (215 x 330 mm)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>4. Skala Proporsi Halaman</label>
+              <select class="form-control" onchange="printContentScale=Number(this.value); switchTab('cetak');">
+                <option value="90" ${printContentScale === 90 ? 'selected' : ''}>90% (Rapat)</option>
+                <option value="95" ${printContentScale === 95 ? 'selected' : ''}>95% (Sedang)</option>
+                <option value="100" ${printContentScale === 100 ? 'selected' : ''}>100% (Standar Penuh)</option>
+                <option value="105" ${printContentScale === 105 ? 'selected' : ''}>105% (Besar)</option>
               </select>
             </div>
           </div>
 
-          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:12px;">
+          <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:10px 12px; font-size:11.5px; color:#92400e; margin-bottom:14px;">
+            <strong>💡 Tips Susun Print:</strong> Pada jendela print browser, pastikan <strong>Margins: Default / Minimum</strong> dan matikan opsi <em>Headers and footers</em> bawaan browser agar hasil cetak bersih dan pas 1 halaman penuh per lembar.
+          </div>
+
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:12px;">
             <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:9px; padding:12px;">
-              <div style="font-size:12px; font-weight:800; color:#1e3a8a; margin-bottom:8px;">📘 BAGIAN A: COVER RAPOR (TERPISAH)</div>
+              <div style="font-size:12px; font-weight:800; color:#1e3a8a; margin-bottom:8px;">📘 CETAK COVER &amp; SUSUNAN PER HALAMAN (1 MURID)</div>
               <div style="display:flex; flex-wrap:wrap; gap:6px;">
-                <button type="button" class="btn btn-blue btn-sm" onclick="printSeparatedDocument('cover', false)">🖨️ Cetak Cover 1 Murid</button>
-                <button type="button" class="btn btn-slate btn-sm" onclick="printSeparatedDocument('cover', true)">📚 Cetak Semua Cover (${students.length} Murid)</button>
+                <button type="button" class="btn btn-blue btn-sm" onclick="printSeparatedDocument('cover', false)">🖨️ Cover Saja</button>
+                <button type="button" class="btn btn-slate btn-sm" onclick="printSeparatedDocument('hal1', false)">🖨️ Hal. 1 Saja</button>
+                <button type="button" class="btn btn-slate btn-sm" onclick="printSeparatedDocument('hal2', false)">🖨️ Hal. 2 Saja</button>
+                <button type="button" class="btn btn-slate btn-sm" onclick="printSeparatedDocument('hal3', false)">🖨️ Hal. 3 Saja</button>
+                <button type="button" class="btn btn-green btn-sm" onclick="printSeparatedDocument('isi', false)">🖨️ Hal. 1–3 Lengkap</button>
               </div>
             </div>
 
             <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:9px; padding:12px;">
-              <div style="font-size:12px; font-weight:800; color:#166534; margin-bottom:8px;">📄 BAGIAN B: PELAPORAN PENILAIAN (TANPA COVER)</div>
+              <div style="font-size:12px; font-weight:800; color:#166534; margin-bottom:8px;">📚 CETAK MASSAL SELURUH KELAS (${students.length} MURID)</div>
               <div style="display:flex; flex-wrap:wrap; gap:6px;">
-                <button type="button" class="btn btn-green btn-sm" onclick="printSeparatedDocument('isi', false)">🖨️ Cetak Isi Rapor 1 Murid</button>
-                <button type="button" class="btn btn-maroon btn-sm" onclick="printSeparatedDocument('isi', true)">📚 Cetak Semua Isi Rapor Tanpa Cover (${students.length} Murid)</button>
-                <button type="button" class="btn btn-purple btn-sm" onclick="openProtectedPdfForStudent(true)">🔒 PDF Semua Isi Rapor</button>
+                <button type="button" class="btn btn-blue btn-sm" onclick="printSeparatedDocument('cover', true)">📚 Semua Cover</button>
+                <button type="button" class="btn btn-maroon btn-sm" onclick="printSeparatedDocument('isi', true)">📚 Semua Isi Rapor Tanpa Cover</button>
+                <button type="button" class="btn btn-purple btn-sm" onclick="openProtectedPdfForStudent(true)">🔒 Simpan PDF Semua Rapor</button>
               </div>
             </div>
           </div>
@@ -4014,23 +4097,25 @@
       const students = getCurrentBucket().students;
       if (!students.length) return;
 
+      applyPrintPaperAndScale();
       const container = document.getElementById('rapor-print-container');
       const originalHtml = container.innerHTML;
+      const filterArg = sectionType === 'isi' ? 'all' : sectionType;
 
       if (allStudents) {
         container.innerHTML = students.map(st =>
           sectionType === 'cover'
             ? buildStudentCoverHtml(st, prof)
-            : buildStudentBodyRaporHtml(st, prof)
+            : buildStudentBodyRaporHtml(st, prof, filterArg)
         ).join('');
         showToast(sectionType === 'cover'
-          ? `Menyiapkan ${students.length} Cover Rapor untuk dicetak...`
-          : `Menyiapkan ${students.length} Pelaporan Penilaian (Tanpa Cover) untuk dicetak...`);
+          ? `Menyiapkan ${students.length} Cover Rapor (${printPaperSize})...`
+          : `Menyiapkan ${students.length} Pelaporan Penilaian Tanpa Cover (${printPaperSize})...`);
       } else {
         const activeStudent = students.find(s => s.id === selectedPrintStudentId) || students[0];
         container.innerHTML = sectionType === 'cover'
           ? buildStudentCoverHtml(activeStudent, prof)
-          : buildStudentBodyRaporHtml(activeStudent, prof);
+          : buildStudentBodyRaporHtml(activeStudent, prof, filterArg);
       }
 
       document.body.classList.remove('print-landscape-mode');
@@ -4045,18 +4130,19 @@
       const students = getCurrentBucket().students;
       if (!students.length) return;
 
+      applyPrintPaperAndScale();
       document.body.classList.remove('print-landscape-mode');
       const titleEl = document.getElementById('protected-pdf-title');
 
       if (allStudents) {
-        titleEl.textContent = `🔒 Mode PDF Terproteksi — Semua Pelaporan Penilaian Tanpa Cover (${students.length} Murid)`;
+        titleEl.textContent = `🔒 Mode PDF Terproteksi — Semua Pelaporan Penilaian Tanpa Cover (${students.length} Murid • ${printPaperSize})`;
         document.getElementById('protected-pdf-body').innerHTML = students
-          .map(st => buildStudentBodyRaporHtml(st, prof))
+          .map(st => buildStudentBodyRaporHtml(st, prof, 'all'))
           .join('');
       } else {
         const activeStudent = students.find(s => s.id === selectedPrintStudentId) || students[0];
-        titleEl.textContent = `🔒 Mode PDF Terproteksi — ${activeStudent.nama}`;
-        document.getElementById('protected-pdf-body').innerHTML = buildStudentBodyRaporHtml(activeStudent, prof);
+        titleEl.textContent = `🔒 Mode PDF Terproteksi — ${activeStudent.nama} (${printPaperSize})`;
+        document.getElementById('protected-pdf-body').innerHTML = buildStudentBodyRaporHtml(activeStudent, prof, 'all');
       }
 
       document.getElementById('protected-pdf-overlay').classList.remove('hidden');
@@ -4200,8 +4286,13 @@
     }
 
     function printLegerOnePage() {
+      const styleTag = document.getElementById('dynamic-print-page-style');
+      if (styleTag) {
+        styleTag.textContent = `@page { size: A4 landscape; margin: 5mm 7mm; }`;
+      }
       document.body.classList.add('print-landscape-mode');
       window.print();
+      setTimeout(() => applyPrintPaperAndScale(), 300);
     }
 
     function exportLegerToExcel() {
@@ -4229,7 +4320,7 @@
     }
 
     // =========================================================================
-    // TAB 8: BACKUP & RESTORE DATA (MANDIRI PER AKUN GURU)
+    // TAB 8: BACKUP & RESTORE DATA (6 IDENTITAS UTAMA TETAP DIKUNCI PADA GURU)
     // =========================================================================
     function renderArsipTab() {
       const prof = getActiveProfile();
@@ -4239,7 +4330,7 @@
             <h3>📦 Backup &amp; Restore Database Akun (${prof.username})</h3>
           </div>
           <p style="font-size:12.5px; color:#4b5563; margin-bottom:14px;">
-            Simpan cadangan seluruh identitas sekolah, data murid, TP, dan nilai rapor akun <strong>${prof.namaGuru}</strong> ke dalam file <code>.json</code> atau pulihkan kembali pada perangkat lain.
+            Simpan cadangan data murid, TP, dan nilai rapor akun <strong>${prof.namaGuru}</strong> ke dalam file <code>.json</code> atau pulihkan kembali pada perangkat lain. (Identitas sekolah &amp; guru tetap mengikuti otoritas pengembang).
           </p>
           <div style="display:flex; flex-wrap:wrap; gap:10px;">
             <button type="button" class="btn btn-blue" onclick="downloadMyAccountJsonBackup()">💾 Unduh Cadangan Data Akun Saya (.json)</button>
@@ -4280,12 +4371,21 @@
           const parsed = JSON.parse(e.target.result);
           const prof = getActiveProfile();
           if (parsed.periods && parsed.profile) {
-            Object.assign(prof, parsed.profile, { id: prof.id, username: prof.username, password: prof.password, role: prof.role });
+            if (prof.role === 'developer') {
+              Object.assign(prof, parsed.profile, { id: prof.id, username: prof.username, password: prof.password, role: prof.role });
+            } else {
+              // Pada akun guru, 6 identitas utama tetap dikunci dan tidak tertimpa dari file backup
+              prof.kelas = parsed.profile.kelas || prof.kelas;
+              prof.fase = parsed.profile.fase || prof.fase;
+              prof.alamatSekolah = parsed.profile.alamatSekolah || prof.alamatSekolah;
+              prof.kabKota = parsed.profile.kabKota || prof.kabKota;
+              prof.tanggalRapor = parsed.profile.tanggalRapor || prof.tanggalRapor;
+            }
             appState.userData[prof.id] = parsed.periods;
-          } else if (parsed.userData && parsed.accounts) {
+          } else if (parsed.userData && parsed.accounts && prof.role === 'developer') {
             appState = parsed;
           } else {
-            showToast('Struktur file JSON tidak valid.', 'error');
+            showToast('Struktur file JSON tidak valid atau memerlukan otoritas pengembang.', 'error');
             return;
           }
           saveState();
@@ -4310,10 +4410,10 @@
             <h3>📘 Panduan Penggunaan &amp; Lisensi Pengembang</h3>
           </div>
           <div style="font-size:13px; color:#374151; line-height:1.65;">
-            <p style="margin-bottom:10px;"><strong>1. Satu Guru Satu Akun Mandiri:</strong> Setiap akun guru memiliki ruang penyimpanan terpisah dan bebas memperbarui Nama Sekolah, NPSN, Nama Kepala Sekolah, Nama Guru, serta Kelas ampuan secara mandiri melalui menu <em>Data Sekolah &amp; Guru</em>.</p>
+            <p style="margin-bottom:10px;"><strong>1. Proteksi Identitas Satuan Pendidikan:</strong> Nama Sekolah, NPSN, Nama Kepala Sekolah, NIP Kepala Sekolah, Nama Guru, dan NIP Guru dikunci penuh dan hanya dapat diatur oleh Pengembang Utama (<strong>${DEV_NAME_FULL}</strong>).</p>
             <p style="margin-bottom:10px;"><strong>2. Impor &amp; Ekspor Excel (.xlsx / .xls):</strong> Unduh templat Excel pada menu Data Murid, Tujuan Pembelajaran (TP), maupun Input Nilai Keseluruhan Mapel, isi data di Microsoft Excel, lalu unggah kembali ke aplikasi.</p>
-            <p style="margin-bottom:10px;"><strong>3. Hasil Rapor Resmi 3 Halaman &amp; Nama Ayah:</strong> Format rapor terdiri dari 3 halaman resmi (Halaman 1 Mapel 1–7, Halaman 2 Mapel 8–9 + Kokurikuler + Ekskul + Ketidakhadiran + Catatan + Kenaikan Kelas + Tanggapan Orang Tua, Halaman 3 Tanda Tangan Orang Tua Murid [Nama Ayah], Wali Kelas, dan Kepala Sekolah).</p>
-            <p style="margin-bottom:10px;"><strong>4. Cetak Cover &amp; Isi Rapor Terpisah:</strong> Cover Rapor dan Pelaporan Penilaian dicetak secara terpisah, serta tersedia tombol khusus untuk mencetak seluruh rapor kelas tanpa cover.</p>
+            <p style="margin-bottom:10px;"><strong>3. Hasil Rapor Resmi 3 Halaman Penuh &amp; Nama Ayah:</strong> Setiap halaman rapor dirancang proporsional penuh 1 lembar (Halaman 1 Mapel 1–7, Halaman 2 Mapel 8–9 + Kokurikuler + Ekskul + Ketidakhadiran + Catatan + Kenaikan Kelas + Tanggapan Orang Tua, Halaman 3 Tanda Tangan Orang Tua Murid [Nama Ayah], Wali Kelas, dan Kepala Sekolah).</p>
+            <p style="margin-bottom:10px;"><strong>4. Pengaturan Print &amp; Susunan Halaman:</strong> Pilih ukuran kertas (A4 atau F4), skala konten, serta cetak terpisah per halaman (Cover, Halaman 1, Halaman 2, Halaman 3) atau cetak seluruh rapor kelas sekaligus.</p>
           </div>
         </div>
       `;
@@ -4322,21 +4422,20 @@
     function openPanduanModal() {
       openModal('📘 Panduan Aplikasi e-Rapor SD Versi 2025.1', `
         <div style="font-size:12.5px; color:#374151; line-height:1.6;">
-          <p style="margin-bottom:8px;">Aplikasi <strong>e-Rapor SD Kurikulum Merdeka Versi 2025.1</strong> mendukung sistem <strong>Satu Guru Satu Akun Mandiri</strong>.</p>
+          <p style="margin-bottom:8px;">Aplikasi <strong>e-Rapor SD Kurikulum Merdeka Versi 2025.1</strong> dikelola di bawah otoritas Pengembang Utama <strong>${DEV_NAME_FULL}</strong>.</p>
           <ul style="padding-left:18px; margin-bottom:10px;">
             <li>Masuk menggunakan username, password, nama sekolah, dan semester aktif Anda.</li>
-            <li>Lengkapi identitas sekolah, kepala sekolah, dan nama guru pada menu <strong>Data Sekolah &amp; Guru</strong>.</li>
+            <li>Identitas sekolah, kepala sekolah, dan nama guru dikunci resmi oleh pengembang.</li>
             <li>Unduh templat Excel (<code>.xlsx</code>) dan unggah data murid maupun nilai rapor dengan mudah.</li>
           </ul>
-          <div style="font-size:11.5px; color:#6b7280;">Pengembang Sistem: <strong>${DEV_NAME_FULL}</strong></div>
         </div>
       `);
     }
 
     function openResetPasswordModal() {
-      openModal('🔑 Permintaan Reset Password', `
+      openModal('🔑 Permintaan Reset Password & Perubahan Identitas', `
         <div style="font-size:12.5px; color:#374151; line-height:1.6;">
-          <p style="margin-bottom:10px;">Untuk pembuatan akun guru baru atau pengaturan ulang password yang terlupa, hubungi Pengembang Utama:</p>
+          <p style="margin-bottom:10px;">Untuk pembuatan akun guru baru, reset password, atau perubahan identitas sekolah/kepala sekolah/guru yang terkunci, hubungi Pengembang Utama:</p>
           <div style="background:#fff1f2; border:1px solid #fecdd3; padding:10px 12px; border-radius:8px; color:#7b262f; font-weight:700;">
             ${DEV_NAME_FULL}
           </div>
@@ -4345,9 +4444,10 @@
     }
 
     // =========================================================================
-    // TAB 10: RUANG RAHASIA PENGEMBANG (HANYA DAPAT DIAKSES PENGEMBANG)
+    // TAB 10: RUANG RAHASIA PENGEMBANG (HANYA PENGEMBANG YANG BISA MENGUBAH IDENTITAS)
     // =========================================================================
     function renderDevRoomTab() {
+      const sampleBase = appState.accounts[0];
       const accountsRows = appState.accounts.map(acc => `
         <tr>
           <td>
@@ -4356,13 +4456,13 @@
           </td>
           <td>
             <div style="font-weight:700;">${acc.namaSekolah}</div>
-            <div style="font-size:11px; color:#6b7280;">NPSN: ${acc.npsn} • ${acc.kelas}</div>
+            <div style="font-size:11px; color:#6b7280;">NPSN: ${acc.npsn} • Kepsek: ${acc.namaKepsek} (${acc.nipKepsek || '-'}) • ${acc.kelas}</div>
           </td>
           <td><span class="cred-chip">${acc.username}</span></td>
           <td><span class="cred-chip pass">${acc.password}</span></td>
           <td><span class="badge-pill ${acc.active ? 'badge-ok' : 'badge-no'}">${acc.active ? 'Aktif' : 'Nonaktif'}</span></td>
           <td style="white-space:nowrap;">
-            <button type="button" class="btn btn-blue btn-sm" onclick="openEditAccountModal('${acc.id}')">✏️ Edit Akun</button>
+            <button type="button" class="btn btn-blue btn-sm" onclick="openEditAccountModal('${acc.id}')">✏️ Edit Identitas &amp; Akun</button>
             ${acc.role !== 'developer' ? `<button type="button" class="btn btn-outline-red btn-sm" onclick="deleteTeacherAccount('${acc.id}')">Hapus</button>` : ''}
           </td>
         </tr>
@@ -4393,21 +4493,51 @@
         <div class="hero-banner">
           <div>
             <h2>🔐 Ruang Rahasia Pengembang Utama</h2>
-            <p>Otoritas: ${DEV_NAME_FULL} • Kelola Daftar Akun Guru Mandiri (1 Guru = 1 Akun), Keamanan &amp; Aset Visual Halaman Login</p>
+            <p>Otoritas Tunggal: ${DEV_NAME_FULL} • Kendali Penuh Identitas Sekolah, Kepsek, Guru &amp; Akun Pengguna</p>
           </div>
           <button type="button" class="btn btn-amber" onclick="openAddAccountModal()">+ Buat Akun Guru Baru</button>
         </div>
 
         <div class="card">
           <div class="card-header">
-            <h3>👤 Manajemen Akun Guru Mandiri (Satu Guru Satu Akun)</h3>
+            <h3>🏫 Sinkronisasi Massal Identitas Sekolah &amp; Kepala Sekolah (Semua Akun Guru)</h3>
+            <span class="badge-pill badge-warn">Otoritas Eksklusif Pengembang</span>
+          </div>
+          <form onsubmit="syncMasterSchoolToAllAccounts(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Nama Sekolah Resmi</label>
+                <input type="text" id="bulk-sekolah" class="form-control" value="${sampleBase.namaSekolah}" required />
+              </div>
+              <div class="form-group">
+                <label>NPSN</label>
+                <input type="text" id="bulk-npsn" class="form-control" value="${sampleBase.npsn}" required />
+              </div>
+              <div class="form-group">
+                <label>Nama Kepala Sekolah</label>
+                <input type="text" id="bulk-kepsek" class="form-control" value="${sampleBase.namaKepsek}" required />
+              </div>
+              <div class="form-group">
+                <label>NIP Kepala Sekolah</label>
+                <input type="text" id="bulk-nipkepsek" class="form-control" value="${sampleBase.nipKepsek || ''}" />
+              </div>
+            </div>
+            <div style="margin-top:12px; display:flex; justify-content:flex-end;">
+              <button type="submit" class="btn btn-maroon btn-sm">🔄 Terapkan ke Seluruh Akun Guru</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>👤 Manajemen Akun &amp; Identitas Terkunci Per Guru</h3>
           </div>
           <div class="table-wrap">
             <table class="ui-table">
               <thead>
                 <tr>
-                  <th>Nama Guru &amp; NIP</th>
-                  <th>Sekolah, NPSN &amp; Kelas</th>
+                  <th>Nama Guru &amp; NIP (Terkunci)</th>
+                  <th>Sekolah, NPSN &amp; Kepsek (Terkunci)</th>
                   <th>Username</th>
                   <th>Password</th>
                   <th>Status</th>
@@ -4484,6 +4614,28 @@
       `;
     }
 
+    function syncMasterSchoolToAllAccounts(e) {
+      e.preventDefault();
+      const namaSekolah = document.getElementById('bulk-sekolah').value.trim();
+      const npsn = document.getElementById('bulk-npsn').value.trim();
+      const namaKepsek = document.getElementById('bulk-kepsek').value.trim();
+      const nipKepsek = document.getElementById('bulk-nipkepsek').value.trim();
+
+      appState.accounts.forEach(acc => {
+        acc.namaSekolah = namaSekolah;
+        acc.npsn = npsn;
+        acc.namaKepsek = namaKepsek;
+        acc.nipKepsek = nipKepsek;
+      });
+      appState.selectedLoginSchoolName = namaSekolah;
+
+      saveState();
+      syncSidebarAndTopbar();
+      renderLoginSchoolInfo();
+      switchTab('devroom');
+      showToast('Identitas Sekolah, NPSN & Kepala Sekolah berhasil diterapkan ke semua akun!');
+    }
+
     function openAddAccountModal() {
       openModal('+ Buat Akun Guru Mandiri Baru', renderAccountFormHtml(null));
     }
@@ -4491,7 +4643,7 @@
     function openEditAccountModal(id) {
       const acc = appState.accounts.find(a => a.id === id);
       if (!acc) return;
-      openModal('✏️ Edit Profil & Kredensial Akun Guru', renderAccountFormHtml(acc));
+      openModal('✏️ Edit Profil & Identitas Terkunci Akun', renderAccountFormHtml(acc));
     }
 
     function renderAccountFormHtml(acc) {
@@ -4509,27 +4661,27 @@
               <input type="text" id="acc-pass" class="form-control" value="${isEdit ? acc.password : '123456'}" required />
             </div>
             <div class="form-group">
-              <label>Nama Guru / Wali Kelas</label>
+              <label>Nama Guru / Wali Kelas (Terkunci di Akun Guru)</label>
               <input type="text" id="acc-guru" class="form-control" value="${isEdit ? acc.namaGuru : ''}" placeholder="Nama Lengkap & Gelar" required />
             </div>
             <div class="form-group">
-              <label>NIP Guru</label>
+              <label>NIP Guru (Terkunci di Akun Guru)</label>
               <input type="text" id="acc-nipguru" class="form-control" value="${isEdit ? (acc.nipGuru || '') : ''}" />
             </div>
             <div class="form-group">
-              <label>Nama Sekolah</label>
+              <label>Nama Sekolah (Terkunci di Akun Guru)</label>
               <input type="text" id="acc-sekolah" class="form-control" value="${base.namaSekolah}" required />
             </div>
             <div class="form-group">
-              <label>NPSN</label>
+              <label>NPSN (Terkunci di Akun Guru)</label>
               <input type="text" id="acc-npsn" class="form-control" value="${base.npsn}" required />
             </div>
             <div class="form-group">
-              <label>Nama Kepala Sekolah</label>
+              <label>Nama Kepala Sekolah (Terkunci di Akun Guru)</label>
               <input type="text" id="acc-kepsek" class="form-control" value="${base.namaKepsek}" required />
             </div>
             <div class="form-group">
-              <label>NIP Kepala Sekolah</label>
+              <label>NIP Kepala Sekolah (Terkunci di Akun Guru)</label>
               <input type="text" id="acc-nipkepsek" class="form-control" value="${base.nipKepsek || ''}" />
             </div>
             <div class="form-group">
@@ -4554,7 +4706,7 @@
           </div>
           <div style="margin-top:16px; display:flex; justify-content:flex-end; gap:8px;">
             <button type="button" class="btn btn-slate" onclick="closeModal()">Batal</button>
-            <button type="submit" class="btn btn-maroon">💾 Simpan Akun Guru</button>
+            <button type="submit" class="btn btn-maroon">💾 Simpan Akun &amp; Kunci Identitas</button>
           </div>
         </form>
       `;
@@ -4596,7 +4748,7 @@
       renderLoginSchoolInfo();
       closeModal();
       switchTab('devroom');
-      showToast('Akun guru mandiri berhasil disimpan.');
+      showToast('Akun guru dan identitas terkunci berhasil disimpan.');
     }
 
     function deleteTeacherAccount(id) {
@@ -4661,6 +4813,7 @@
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
+      applyPrintPaperAndScale();
       renderLoginVisualAssets();
 
       const savedSessId = sessionStorage.getItem(SESSION_KEY);
