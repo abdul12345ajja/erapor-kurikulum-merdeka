@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>e-Rapor SD Versi 2025.1 - SD NEGERI NO 101929 PERBAUNGAN</title>
+  <title>e-Rapor SD Versi 2025.1 - Aplikasi Laporan Hasil Belajar Jenjang SD</title>
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -54,7 +54,6 @@
       overflow-x: auto;
     }
 
-    /* Bilah Navigasi Atas Marun Tua Penuh (~28px) */
     .top-maroon-bar {
       width: 100%;
       min-width: 980px;
@@ -88,7 +87,6 @@
       text-decoration: underline;
     }
 
-    /* Kontainer Dua Panel Berdampingan (Kiri 62% | Kanan 38%) */
     .login-split-body {
       flex: 1;
       display: flex;
@@ -111,7 +109,6 @@
       border-right: 1px solid #d1d5db;
     }
 
-    /* Header Marun Tua Panel Kiri (#7b262f) */
     .left-maroon-header {
       background-color: var(--maroon-header);
       color: #ffffff;
@@ -135,7 +132,16 @@
       width: 48px;
       height: 48px;
       flex-shrink: 0;
+      position: relative;
+      cursor: pointer;
       filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    }
+
+    .twh-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
 
     .dir-title {
@@ -159,7 +165,6 @@
       flex-shrink: 0;
     }
 
-    /* Lencana #PENDIDIKAN BERMUTU UNTUK SEMUA */
     .badge-bermutu {
       display: inline-flex;
       align-items: center;
@@ -200,7 +205,6 @@
       paint-order: stroke fill;
     }
 
-    /* Lencana KEMENDIKDASMEN RAMAH */
     .badge-ramah {
       display: flex;
       flex-direction: column;
@@ -219,11 +223,7 @@
       margin-bottom: 1px;
     }
 
-    /* =========================================================================
-       AREA UTAMA TENGAH PANEL KIRI:
-       Dua Bidang Warna Bersih dengan Garis Batas Horizontal Tepat pada 58%
-       (0% - 58%: #ecebe9 abu-abu terang bermotif gelombang halus | 58% - 100%: #7b262f)
-       ========================================================================= */
+    /* AREA TENGAH PANEL KIRI: GARIS HORIZONTAL TEGAS DI 58% */
     .left-mid-stage {
       flex: 1;
       position: relative;
@@ -242,7 +242,6 @@
       overflow: hidden;
     }
 
-    /* Motif Gelombang & Lingkaran Halus Tanpa Siluet Jembatan */
     .watermark-layer {
       position: absolute;
       inset: 0;
@@ -252,7 +251,6 @@
       z-index: 1;
     }
 
-    /* Kolom Kiri (~44% dari panel kiri) Diposisikan Akurat terhadap Garis Batas 58% */
     .mid-brand-col {
       width: 44%;
       flex: 0 0 44%;
@@ -262,7 +260,6 @@
       min-height: 365px;
     }
 
-    /* Bagian Atas (0% s.d. 54% -> Sepenuhnya di bidang abu-abu terang #ecebe9) */
     .brand-top-zone {
       position: absolute;
       top: 0;
@@ -319,7 +316,7 @@
       letter-spacing: -0.3px;
     }
 
-    /* TEPAT DI GARIS BATAS 58% (Membelah tepat di tengah-tengah bidang terang & marun) */
+    /* Pita Subjudul Kompak TEPAT DI GARIS BATAS 58% */
     .erapor-sub-ribbon {
       position: absolute;
       top: 58%;
@@ -339,7 +336,7 @@
       text-align: center;
     }
 
-    /* Bagian Bawah (63% s.d. 100% -> Sepenuhnya masuk di bidang warna marun #7b262f) */
+    /* Bagian Bawah (63% - 100%, sepenuhnya masuk di bidang warna marun #7b262f) */
     .brand-bottom-zone {
       position: absolute;
       top: 63%;
@@ -372,7 +369,7 @@
       user-select: none;
     }
 
-    /* Kolom Kanan (~56% dari panel kiri): Lingkaran Foto Sekolah Menempel ke Footer */
+    /* Kolom Kanan Panel Kiri: Bingkai Lingkaran Besar Foto Sekolah */
     .mid-circle-col {
       width: 56%;
       flex: 0 0 56%;
@@ -404,9 +401,14 @@
       height: 100%;
       border-radius: 50%;
       border: 6px solid #ffffff;
-      background-color: #e5e7eb;
+      background: radial-gradient(circle at 35% 28%, #f8fafc 0%, #e2e8f0 62%, #cbd5e1 100%);
       overflow: hidden;
       position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
     }
 
     .school-circle-inner img {
@@ -421,28 +423,25 @@
       bottom: 14px;
       right: 16px;
       z-index: 6;
-      background: rgba(82, 25, 32, 0.9);
+      background: rgba(82, 25, 32, 0.92);
       color: #ffffff;
       border: 1.5px solid #ffffff;
       border-radius: 999px;
-      padding: 4px 11px;
-      font-size: 10px;
+      padding: 5px 12px;
+      font-size: 10.5px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.32);
       cursor: pointer;
-      opacity: 0.9;
-      transition: opacity 0.15s, background 0.15s;
+      transition: background 0.15s;
     }
 
     .btn-change-school-photo:hover {
-      opacity: 1;
       background: #3d1016;
     }
 
-    /* Footer Marun Tua Panel Kiri (6 Tautan Resmi Direktorat Sekolah Dasar) */
     .left-maroon-footer {
       height: 32px;
       background-color: var(--maroon-header);
@@ -466,9 +465,7 @@
       opacity: 0.95;
     }
 
-    /* =========================================================================
-       PANEL KANAN (38%) - BERSIH 100% SESUAI REFERENSI
-       ========================================================================= */
+    /* PANEL KANAN (38%) */
     .login-right-col {
       width: 38%;
       flex: 0 0 38%;
@@ -508,7 +505,6 @@
       margin-bottom: 18px;
     }
 
-    /* 4 Baris Input Menyatu */
     .merged-input-box {
       display: flex;
       align-items: stretch;
@@ -581,14 +577,14 @@
     .forgot-pass-link {
       background: none;
       border: none;
-      color: #60a5fa;
+      color: #3b82f6;
       font-size: 11px;
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .forgot-pass-link:hover {
       text-decoration: underline;
-      color: #2563eb;
+      color: #1d4ed8;
     }
 
     .btn-submit-masuk {
@@ -631,7 +627,6 @@
       font-weight: 600;
     }
 
-    /* Bilah Footer Bawah Marun Tua Penuh */
     .bottom-maroon-bar {
       width: 100%;
       min-width: 980px;
@@ -658,7 +653,7 @@
     }
 
     .sidebar {
-      width: 268px;
+      width: 272px;
       flex-shrink: 0;
       background: #1e1b24;
       color: #f8fafc;
@@ -752,7 +747,7 @@
     }
 
     .nav-btn.dev-special {
-      border: 1px solid rgba(251, 191, 36, 0.38);
+      border: 1px solid rgba(251, 191, 36, 0.45);
       color: #fde68a;
     }
 
@@ -834,7 +829,7 @@
 
     .content-body {
       padding: 22px 24px;
-      max-width: 1280px;
+      max-width: 1320px;
       width: 100%;
       margin: 0 auto;
       flex: 1;
@@ -949,6 +944,26 @@
       border: 1px solid #fde68a;
     }
 
+    .cred-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+    }
+
+    .cred-chip.pass {
+      background: #fef3c7;
+      border-color: #fcd34d;
+      color: #78350f;
+    }
+
     .btn {
       border: none;
       border-radius: 7px;
@@ -980,6 +995,11 @@
       color: #ffffff;
     }
 
+    .btn-blue {
+      background: #1d4ed8;
+      color: #ffffff;
+    }
+
     .btn-slate {
       background: #e5e7eb;
       color: #1f2937;
@@ -998,7 +1018,7 @@
 
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
     }
 
@@ -1081,7 +1101,7 @@
     .modal-panel {
       background: #ffffff;
       border-radius: 12px;
-      max-width: 560px;
+      max-width: 580px;
       width: 100%;
       padding: 22px;
       box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
@@ -1295,7 +1315,7 @@
        1. HALAMAN MASUK (LOGIN) - PRESISI 100% SESUAI REFERENSI
        ========================================================================= -->
   <section id="login-screen" class="no-print">
-    <!-- BILAH ATAS MARUN TUA PENUH (~28px) -->
+    <!-- BILAH ATAS MARUN TUA PENUH -->
     <div class="top-maroon-bar">
       <button type="button" class="top-bar-link" onclick="document.getElementById('login-username').focus()">
         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -1303,13 +1323,13 @@
         </svg>
         <span>Masuk</span>
       </button>
-      <button type="button" class="top-bar-link" onclick="openPanduanModal(false)">
+      <button type="button" class="top-bar-link" onclick="openPanduanModal()">
         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
         </svg>
         <span>Panduan Aplikasi</span>
       </button>
-      <button type="button" class="top-bar-link" onclick="openPanduanModal(true)">
+      <button type="button" class="top-bar-link" onclick="openResetPasswordModal()">
         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
         </svg>
@@ -1321,34 +1341,13 @@
     <div class="login-split-body">
       <!-- PANEL KIRI (62%) -->
       <div class="login-left-col">
-        <!-- HEADER MARUN TUA PANEL KIRI (#7b262f) -->
+        <!-- HEADER MARUN TUA PANEL KIRI -->
         <header class="left-maroon-header">
           <div class="header-left-identity">
-            <div class="twh-box">
-              <svg viewBox="0 0 200 200" width="100%" height="100%">
-                <defs>
-                  <path id="twhTopArc" d="M 32,74 A 72,72 0 0,1 168,74" />
-                </defs>
-                <polygon points="100,6 192,58 164,174 100,194 36,174 8,58" fill="#1F78B4" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round" />
-                <text fill="#000000" font-family="Arial, Helvetica, sans-serif" font-size="14.5" font-weight="900" letter-spacing="0.8">
-                  <textPath href="#twhTopArc" startOffset="50%" text-anchor="middle">TUT WURI HANDAYANI</textPath>
-                </text>
-                <path d="M 80,104 L 68,54 Q 77,56 84,48 L 92,40 L 100,33 L 108,40 L 116,48 Q 123,56 132,54 L 120,104 Z" fill="#ffffff" stroke="#000000" stroke-width="3" stroke-linejoin="round" />
-                <line x1="86" y1="50" x2="91" y2="96" stroke="#000000" stroke-width="2.2" />
-                <line x1="94" y1="42" x2="96" y2="94" stroke="#000000" stroke-width="2.2" />
-                <line x1="106" y1="42" x2="104" y2="94" stroke="#000000" stroke-width="2.2" />
-                <line x1="114" y1="50" x2="109" y2="96" stroke="#000000" stroke-width="2.2" />
-                <circle cx="100" cy="108" r="24" fill="#ffffff" stroke="#000000" stroke-width="3" />
-                <path d="M 93,86 Q 100,68 107,86 L 104,96 L 96,96 Z" fill="#ffffff" stroke="#000000" stroke-width="2.8" stroke-linejoin="round" />
-                <path d="M 83,108 C 68,94 46,96 34,112 C 30,96 34,82 36,76 C 24,94 22,116 32,130 C 26,133 27,140 36,142 C 31,146 33,152 43,153 C 42,158 50,162 66,158 C 76,155 84,148 90,140 Z" fill="#ffffff" stroke="#000000" stroke-width="3" stroke-linejoin="round" />
-                <path d="M 117,108 C 132,94 154,96 166,112 C 170,96 166,82 164,76 C 176,94 178,116 168,130 C 174,133 173,140 164,142 C 169,146 167,152 157,153 C 158,158 150,162 134,158 C 124,155 116,148 110,140 Z" fill="#ffffff" stroke="#000000" stroke-width="3" stroke-linejoin="round" />
-                <path d="M 100,97 C 110,111 114,122 108,133 C 104,138 96,138 92,133 C 86,122 90,111 100,97 Z" fill="#FCD116" stroke="#000000" stroke-width="3" stroke-linejoin="round" />
-                <path d="M 100,108 Q 103,120 98,132" fill="none" stroke="#000000" stroke-width="2.2" stroke-linecap="round" />
-                <ellipse cx="100" cy="145" rx="6" ry="7" fill="#ffffff" stroke="#000000" stroke-width="2.8" />
-                <path d="M 56,162 Q 78,154 100,162 Q 122,154 144,162 L 148,176 Q 124,168 100,176 Q 76,168 52,176 Z" fill="#ffffff" stroke="#000000" stroke-width="3" stroke-linejoin="round" />
-                <line x1="100" y1="162" x2="100" y2="176" stroke="#000000" stroke-width="2.5" />
-              </svg>
-            </div>
+            <label class="twh-box" title="Klik untuk mengganti Logo Tut Wuri Handayani">
+              <div id="login-twh-logo-box" style="width:100%; height:100%;"></div>
+              <input type="file" accept="image/*" class="hidden" onchange="handleDirectTwhLogo(event)" />
+            </label>
             <div>
               <div class="dir-title">Direktorat Sekolah Dasar</div>
               <div class="dir-sub1">Direktorat Jenderal PAUD, Pendidikan Dasar, dan Pendidikan Menengah</div>
@@ -1388,9 +1387,9 @@
           </div>
         </header>
 
-        <!-- AREA UTAMA TENGAH PANEL KIRI: DUA BIDANG WARNA BERSIH DENGAN GARIS BATAS 58% -->
+        <!-- AREA UTAMA TENGAH PANEL KIRI: GARIS HORIZONTAL TEGAS PADA 58% -->
         <div class="left-mid-stage">
-          <!-- Motif Gelombang & Lingkaran Halus (TANPA Siluet Jembatan) -->
+          <!-- Motif Gelombang Halus Bersih (TANPA Siluet Jembatan) -->
           <svg class="watermark-layer" viewBox="0 0 900 500" preserveAspectRatio="xMidYMid slice">
             <circle cx="480" cy="40" r="220" fill="none" stroke="#ffffff" stroke-width="2" stroke-opacity="0.48" />
             <circle cx="720" cy="40" r="190" fill="none" stroke="#ffffff" stroke-width="2" stroke-opacity="0.4" />
@@ -1404,13 +1403,12 @@
             </g>
           </svg>
 
-          <!-- KOLOM KIRI (~44% dari panel kiri): Logo 3D + e-Rapor SD + Pita Tepat di 58% + Versi 2025.1 di Bidang Marun -->
+          <!-- KOLOM KIRI PANEL TENGAH -->
           <div class="mid-brand-col">
-            <!-- Atas (0% - 54%, di bidang abu-abu terang #ecebe9) -->
             <div class="brand-top-zone">
               <div class="logo-3d-wrapper">
                 <div id="login-erapor-logo-box"></div>
-                <label class="hover-logo-btn" title="Unggah Gambar Logo e-Rapor SD dari Komputer">
+                <label class="hover-logo-btn" title="Unggah Gambar Logo e-Rapor SD">
                   🖼️ Ganti Logo
                   <input type="file" accept="image/*" class="hidden" onchange="handleDirectLogoPhoto(event)" />
                 </label>
@@ -1418,37 +1416,35 @@
               <div class="erapor-title-text">e-Rapor SD</div>
             </div>
 
-            <!-- Pita Subjudul TEPAT DI GARIS BATAS 58% -->
+            <!-- Pita Subjudul Kompak TEPAT DI GARIS BATAS 58% -->
             <div class="erapor-sub-ribbon">Aplikasi Laporan Hasil Belajar Jenjang SD</div>
 
-            <!-- Bawah (63% - 100%, masuk sepenuhnya di dalam bidang warna marun #7b262f) -->
+            <!-- Versi 2025.1 di dalam bidang warna marun bawah -->
             <div class="brand-bottom-zone">
-              <div class="erapor-version-text" ondblclick="openSecretDevGate()">Versi 2025.1</div>
+              <div class="erapor-version-text" ondblclick="openSecretDevGate()" title="Klik ganda untuk Gerbang Ruang Rahasia Pengembang">Versi 2025.1</div>
             </div>
           </div>
 
-          <!-- KOLOM KANAN (~56% dari panel kiri): Bingkai Lingkaran Besar Foto Sekolah -->
+          <!-- KOLOM KANAN PANEL TENGAH: BINGKAI LINGKARAN FOTO GEDUNG SEKOLAH -->
           <div class="mid-circle-col">
             <div class="school-circle-frame">
               <div class="school-circle-inner" id="login-school-circle-inner"></div>
 
-              <!-- Dua Busur Garis Lengkung Putih Halus di Kiri-Bawah & Kanan-Bawah -->
               <svg viewBox="0 0 340 340" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible;">
                 <path d="M -22,292 A 58,58 0 0,1 82,334" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" />
                 <path d="M 248,338 A 66,66 0 0,1 362,272" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" />
               </svg>
 
-              <!-- Tombol Ganti Foto Sekolah -->
               <label class="btn-change-school-photo" title="Unggah Foto Gedung Sekolah Asli">
                 <span>📷</span>
-                <span>Ganti Foto Sekolah</span>
+                <span>Unggah Foto Sekolah</span>
                 <input type="file" accept="image/*" class="hidden" onchange="handleDirectSchoolPhoto(event)" />
               </label>
             </div>
           </div>
         </div>
 
-        <!-- FOOTER MARUN TUA PANEL KIRI (6 Tautan Resmi Direktorat Sekolah Dasar) -->
+        <!-- FOOTER MARUN TUA PANEL KIRI -->
         <footer class="left-maroon-footer">
           <span class="soc-chip">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
@@ -1477,7 +1473,7 @@
         </footer>
       </div>
 
-      <!-- PANEL KANAN (38%) - BERSIH 100% SESUAI REFERENSI -->
+      <!-- PANEL KANAN (38%) - BERSIH TANPA TOMBOL SALIN INFO PENGEMBANG -->
       <div class="login-right-col">
         <div class="login-form-container">
           <div class="masuk-header-title">
@@ -1501,17 +1497,15 @@
               <input type="password" id="login-password" class="merged-control" placeholder="Ketikkan Kata Sandi" required autocomplete="current-password" />
               <button type="button" class="merged-eye-btn" onclick="togglePasswordVisibility()" title="Lihat / Sembunyikan Password">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
                 </svg>
               </button>
             </div>
 
-            <!-- 3. Sekolah : -->
+            <!-- 3. Sekolah : (Dinamis dari Daftar Sekolah yang Dikelola Pengembang) -->
             <div class="merged-input-box">
               <label for="login-school" class="merged-label">Sekolah :</label>
-              <select id="login-school" class="merged-control" style="font-weight:600; color:#374151;">
-                <option value="SD NEGERI NO 101929 PERBAUNGAN">SD NEGERI NO 101929 PERBAUNGAN</option>
-              </select>
+              <select id="login-school" class="merged-control" style="font-weight:600; color:#374151;" onchange="handleLoginSchoolChange(this.value)"></select>
             </div>
 
             <!-- 4. Semester -->
@@ -1519,14 +1513,15 @@
               <label for="login-semester" class="merged-label">Semester</label>
               <select id="login-semester" class="merged-control" style="color:#4b5563;">
                 <option value="">Pilih Semester</option>
-                <option value="2024/2025 Genap">2024/2025 Genap</option>
                 <option value="2025/2026 Ganjil">2025/2026 Ganjil</option>
                 <option value="2025/2026 Genap">2025/2026 Genap</option>
+                <option value="2026/2027 Ganjil">2026/2027 Ganjil</option>
+                <option value="2026/2027 Genap">2026/2027 Genap</option>
               </select>
             </div>
 
             <div class="forgot-pass-row">
-              <button type="button" class="forgot-pass-link" onclick="openPanduanModal(true)">Lupa Password ?</button>
+              <button type="button" class="forgot-pass-link" onclick="openResetPasswordModal()">Lupa Password ?</button>
             </div>
 
             <button type="submit" class="btn-submit-masuk">
@@ -1560,7 +1555,7 @@
       <div>
         <div class="sidebar-brand">
           <h2>e-Rapor SD Versi 2025.1</h2>
-          <p id="sb-school-name">SD NEGERI NO 101929 PERBAUNGAN</p>
+          <p id="sb-school-name">Satuan Pendidikan</p>
         </div>
 
         <div class="sidebar-user-card">
@@ -1618,7 +1613,7 @@
           <button type="button" class="btn-hamburger" onclick="toggleSidebar()">☰</button>
           <div class="topbar-title">
             <h1 id="top-heading">Dashboard</h1>
-            <p id="top-sub">SD NEGERI NO 101929 PERBAUNGAN • Kurikulum Merdeka</p>
+            <p id="top-sub">Kurikulum Merdeka • Jenjang Sekolah Dasar</p>
           </div>
         </div>
         <button type="button" class="btn-logout" onclick="logoutApp()">Keluar Sesi</button>
@@ -1629,8 +1624,8 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'erapor_sd101929_official_v6';
-    const SESSION_KEY = 'erapor_sd101929_session_v6';
+    const STORAGE_KEY = 'erapor_sd_kurmer_v2025_1_full';
+    const SESSION_KEY = 'erapor_sd_kurmer_v2025_1_session';
 
     let db = null;
     let currentSession = null;
@@ -1651,36 +1646,45 @@
           fullName: 'Abdul Patah Haris, S.Pd.I, Gr',
           role: 'Pengembang Aplikasi'
         },
-        users: [
+        schoolsList: [
           {
-            id: 'usr-guru-aktif',
-            fullName: 'Siti Rahmah, S.Pd',
-            nip: '19840425 201407 2 004',
-            username: 'guru',
-            password: '123456',
-            role: 'Wali Kelas',
+            id: 'sch-1',
+            nama: 'SD NEGERI NO 101929 PERBAUNGAN',
+            npsn: '10209562',
+            alamat: 'Jl. Kota Galuh, Kel. Simpang Tiga Pekan',
+            desa: 'Simpang Tiga Pekan',
+            kecamatan: 'Perbaungan',
+            kabupaten: 'Serdang Bedagai',
+            provinsi: 'Sumatera Utara',
+            kepsek: 'PAINI WIDDAD, S.Pd',
+            nipKepsek: '19701220 199403 2 005',
+            walikelas: 'Siti Rahmah, S.Pd',
+            nipWalikelas: '19840425 201407 2 004',
             kelas: 'Kelas IV (Empat)',
-            allowed: true
+            fase: 'B',
+            tahunPelajaran: '2025/2026',
+            tanggalRapor: 'Perbaungan, 20 Juni 2026'
           },
           {
-            id: 'usr-tamu',
-            fullName: 'Budi Santoso, S.Pd',
-            nip: '19890812 201903 1 007',
-            username: 'tamu',
-            password: '123456',
-            role: 'Guru Mapel',
+            id: 'sch-2',
+            nama: 'SD HARAPAN BANGSA',
+            npsn: '10209901',
+            alamat: 'Jl. Pendidikan No. 45',
+            desa: 'Melati Kebun',
+            kecamatan: 'Perbaungan',
+            kabupaten: 'Serdang Bedagai',
+            provinsi: 'Sumatera Utara',
+            kepsek: 'Drs. Ahmad Fauzi, M.Pd',
+            nipKepsek: '19680514 199203 1 004',
+            walikelas: 'Rina Marlina, S.Pd',
+            nipWalikelas: '19870910 201504 2 002',
             kelas: 'Kelas IV (Empat)',
-            allowed: false
+            fase: 'B',
+            tahunPelajaran: '2025/2026',
+            tanggalRapor: 'Perbaungan, 20 Juni 2026'
           }
         ],
-        loginLogs: [
-          {
-            time: 'Sistem Aktif • TA 2025/2026',
-            username: 'pengembang',
-            status: 'Otoritas Tunggal Abdul Patah Haris, S.Pd.I, Gr Siap',
-            ok: true
-          }
-        ],
+        activeSchoolId: 'sch-1',
         school: {
           nama: 'SD NEGERI NO 101929 PERBAUNGAN',
           npsn: '10209562',
@@ -1698,10 +1702,43 @@
           semester: '2025/2026 Genap',
           tahunPelajaran: '2025/2026',
           tanggalRapor: 'Perbaungan, 20 Juni 2026',
-          bannerBoardText: 'SD HARAPAN BANGSA',
           customPhoto: '',
-          customLogo: ''
+          customLogo: '',
+          customTwhLogo: ''
         },
+        users: [
+          {
+            id: 'usr-guru-aktif',
+            fullName: 'Siti Rahmah, S.Pd',
+            nip: '19840425 201407 2 004',
+            username: 'guru',
+            password: '123456',
+            role: 'Wali Kelas',
+            kelas: 'Kelas IV (Empat)',
+            schoolName: 'SD NEGERI NO 101929 PERBAUNGAN',
+            allowed: true
+          },
+          {
+            id: 'usr-tamu',
+            fullName: 'Tamu / Guru Pengunjung',
+            nip: '19890812 201903 1 007',
+            username: 'tamu',
+            password: '123456',
+            role: 'Guru / Tamu',
+            kelas: 'Kelas IV (Empat)',
+            schoolName: 'Semua Sekolah Terdaftar',
+            allowed: true
+          }
+        ],
+        resetRequests: [],
+        loginLogs: [
+          {
+            time: 'Sistem Aktif • TA 2025/2026',
+            username: 'pengembang',
+            status: 'Otoritas Tunggal Abdul Patah Haris, S.Pd.I, Gr Siap',
+            ok: true
+          }
+        ],
         students: [
           {
             id: 'stu-1',
@@ -1763,7 +1800,7 @@
             id: 'mapel-2',
             name: 'Pendidikan Pancasila',
             defaultHigh: 'memahami makna sila-sila Pancasila, meneladani sikap para perumus Pancasila, serta menerapkan aturan dan norma di lingkungan sekolah dan keluarga',
-            defaultLow: 'menyajikan hasil identifikasi keragaman budaya daerah di Provinsi Sumatera Utara'
+            defaultLow: 'menyajikan hasil identifikasi keragaman budaya daerah setempat'
           },
           {
             id: 'mapel-3',
@@ -1804,7 +1841,7 @@
           {
             id: 'mapel-9',
             name: 'Muatan Lokal',
-            defaultHigh: 'memahami makna pantun nasihat Melayu Serdang Bedagai serta melafalkan ungkapan sopan santun adat Melayu dalam percakapan sehari-hari',
+            defaultHigh: 'memahami makna pantun nasihat serta melafalkan ungkapan sopan santun adat daerah dalam percakapan sehari-hari',
             defaultLow: 'menulis pantun empat baris bertema pendidikan dan budi pekerti dengan rima tepat'
           }
         ],
@@ -1838,10 +1875,10 @@
           };
         });
         data.studentExtras[stu.id] = {
-          kokurikuler: 'Ananda menunjukkan capaian sangat baik dalam kegiatan Projek Penguatan Profil Pelajar Pancasila (P5) bertema "Gaya Hidup Berkelanjutan & Kearifan Lokal Serdang Bedagai", mampu bekerja sama aktif dalam kelompok serta percaya diri mempresentasikan hasil karya.',
+          kokurikuler: 'Ananda menunjukkan capaian sangat baik dalam kegiatan Projek Penguatan Profil Pelajar Pancasila (P5) bertema "Gaya Hidup Berkelanjutan & Kearifan Lokal", mampu bekerja sama aktif dalam kelompok serta percaya diri mempresentasikan hasil karya.',
           ekskul: [
             { nama: 'Pramuka Siaga / Penggalang', keterangan: 'Baik — Aktif mengikuti latihan kepramukaan dan disiplin dalam barung/regu.' },
-            { nama: 'Seni Tari Melayu', keterangan: 'Sangat Baik — Mampu menampilkan gerak tari kreasi daerah dengan kompak.' }
+            { nama: 'Seni Tari Daerah', keterangan: 'Sangat Baik — Mampu menampilkan gerak tari kreasi daerah dengan kompak.' }
           ],
           sakit: 0,
           izin: 1,
@@ -1870,6 +1907,50 @@
       } catch (e) {}
     }
 
+    function syncActiveSchoolObject(schoolId) {
+      if (!db.schoolsList || !db.schoolsList.length) return;
+      const found = db.schoolsList.find(s => s.id === schoolId) || db.schoolsList[0];
+      db.activeSchoolId = found.id;
+      db.school = {
+        ...db.school,
+        nama: found.nama,
+        npsn: found.npsn,
+        alamat: found.alamat,
+        desa: found.desa,
+        kecamatan: found.kecamatan,
+        kabupaten: found.kabupaten,
+        provinsi: found.provinsi,
+        kepsek: found.kepsek,
+        nipKepsek: found.nipKepsek,
+        walikelas: found.walikelas,
+        nipWalikelas: found.nipWalikelas,
+        kelas: found.kelas,
+        fase: found.fase,
+        tahunPelajaran: found.tahunPelajaran,
+        tanggalRapor: found.tanggalRapor
+      };
+      saveDB();
+    }
+
+    function renderLoginSchoolDropdown() {
+      const sel = document.getElementById('login-school');
+      if (!sel || !db) return;
+      const list = db.schoolsList && db.schoolsList.length ? db.schoolsList : [db.school];
+      sel.innerHTML = list.map(s => {
+        const val = s.id || s.nama;
+        const selected = (s.id && s.id === db.activeSchoolId) || s.nama === db.school.nama ? 'selected' : '';
+        return `<option value="${escapeHTML(val)}" ${selected}>${escapeHTML(s.nama)}</option>`;
+      }).join('');
+    }
+
+    function handleLoginSchoolChange(val) {
+      if (!db.schoolsList) return;
+      const found = db.schoolsList.find(s => s.id === val || s.nama === val);
+      if (found) {
+        syncActiveSchoolObject(found.id);
+      }
+    }
+
     function recordLoginAttempt(username, status, ok) {
       if (!db.loginLogs) db.loginLogs = [];
       const now = new Date();
@@ -1895,6 +1976,33 @@
         .replace(/'/g, '&#039;');
     }
 
+    function copyTextSafe(text, label = 'Teks') {
+      const str = String(text || '');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(str).then(() => {
+          showToast(`${label} berhasil disalin ke clipboard!`);
+        }).catch(() => fallbackCopyText(str, label));
+      } else {
+        fallbackCopyText(str, label);
+      }
+    }
+
+    function fallbackCopyText(str, label) {
+      const ta = document.createElement('textarea');
+      ta.value = str;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(`${label} berhasil disalin ke clipboard!`);
+      } catch (e) {
+        showToast('Gagal menyalin otomatis, silakan salin manual.', 'warn');
+      }
+      ta.remove();
+    }
+
     function showToast(msg, type = 'ok') {
       const box = document.getElementById('toast-container');
       const item = document.createElement('div');
@@ -1910,8 +2018,44 @@
     }
 
     // =========================================================================
-    // LOGO 3D E-RAPOR SD & FOTO SEKOLAH DI HALAMAN LOGIN
+    // LOGO TUT WURI HANDAYANI, LOGO E-RAPOR SD & FOTO SEKOLAH DI HALAMAN LOGIN
     // =========================================================================
+    function renderTwhLogo() {
+      const box = document.getElementById('login-twh-logo-box');
+      if (!box || !db) return;
+
+      if (db.school.customTwhLogo) {
+        box.innerHTML = `<img src="${escapeHTML(db.school.customTwhLogo)}" alt="Logo Tut Wuri Handayani" />`;
+        return;
+      }
+
+      box.innerHTML = `
+        <svg viewBox="0 0 200 200" width="100%" height="100%">
+          <defs>
+            <path id="twhTopArc" d="M 32,74 A 72,72 0 0,1 168,74" />
+          </defs>
+          <polygon points="100,6 192,58 164,174 100,194 36,174 8,58" fill="#1F78B4" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round" />
+          <text fill="#000000" font-family="Arial, Helvetica, sans-serif" font-size="14.5" font-weight="900" letter-spacing="0.8">
+            <textPath href="#twhTopArc" startOffset="50%" text-anchor="middle">TUT WURI HANDAYANI</textPath>
+          </text>
+          <path d="M 80,104 L 68,54 Q 77,56 84,48 L 92,40 L 100,33 L 108,40 L 116,48 Q 123,56 132,54 L 120,104 Z" fill="#ffffff" stroke="#000000" stroke-width="3" stroke-linejoin="round" />
+          <line x1="86" y1="50" x2="91" y2="96" stroke="#000000" stroke-width="2.2" />
+          <line x1="94" y1="42" x2="96" y2="94" stroke="#000000" stroke-width="2.2" />
+          <line x1="106" y1="42" x2="104" y2="94" stroke="#000000" stroke-width="2.2" />
+          <line x1="114" y1="50" x2="109" y2="96" stroke="#000000" stroke-width="2.2" />
+          <circle cx="100" cy="108" r="24" fill="#ffffff" stroke="#000000" stroke-width="3" />
+          <path d="M 93,86 Q 100,68 107,86 L 104,96 L 96,96 Z" fill="#ffffff" stroke="#000000" stroke-width="2.8" stroke-linejoin="round" />
+          <path d="M 83,108 C 68,94 46,96 34,112 C 30,96 34,82 36,76 C 24,94 22,116 32,130 C 26,133 27,140 36,142 C 31,146 33,152 43,153 C 42,158 50,162 66,158 C 76,155 84,148 90,140 Z" fill="#ffffff" stroke="#000000" stroke-width="3" stroke-linejoin="round" />
+          <path d="M 117,108 C 132,94 154,96 166,112 C 170,96 166,82 164,76 C 176,94 178,116 168,130 C 174,133 173,140 164,142 C 169,146 167,152 157,153 C 158,158 150,162 134,158 C 124,155 116,148 110,140 Z" fill="#ffffff" stroke="#000000" stroke-width="3" stroke-linejoin="round" />
+          <path d="M 100,97 C 110,111 114,122 108,133 C 104,138 96,138 92,133 C 86,122 90,111 100,97 Z" fill="#FCD116" stroke="#000000" stroke-width="3" stroke-linejoin="round" />
+          <path d="M 100,108 Q 103,120 98,132" fill="none" stroke="#000000" stroke-width="2.2" stroke-linecap="round" />
+          <ellipse cx="100" cy="145" rx="6" ry="7" fill="#ffffff" stroke="#000000" stroke-width="2.8" />
+          <path d="M 56,162 Q 78,154 100,162 Q 122,154 144,162 L 148,176 Q 124,168 100,176 Q 76,168 52,176 Z" fill="#ffffff" stroke="#000000" stroke-width="3" stroke-linejoin="round" />
+          <line x1="100" y1="162" x2="100" y2="176" stroke="#000000" stroke-width="2.5" />
+        </svg>
+      `;
+    }
+
     function renderErapor3DLogo() {
       const box = document.getElementById('login-erapor-logo-box');
       if (!box || !db) return;
@@ -1946,29 +2090,24 @@
             </linearGradient>
           </defs>
 
-          <!-- Lintasan Orbit Belakang -->
           <path d="M 42,68 C 44,24 128,6 174,34 C 194,46 198,68 188,88"
                 fill="none" stroke="url(#swooshGrad)" stroke-width="5.5" stroke-linecap="round" />
           <path d="M 52,58 C 66,22 136,12 172,38 C 186,49 188,67 180,82"
                 fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.88" />
 
-          <!-- Dua Helai Halaman Terangkat di Atas Buku -->
           <path d="M 107,33 C 94,22 76,17 64,17 L 66,28 C 80,29 94,33 107,37 Z"
                 fill="url(#bookLeft3d)" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round" />
           <path d="M 111,33 C 124,21 142,16 154,16 L 152,27 C 138,28 124,32 111,37 Z"
                 fill="url(#bookRight3d)" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round" />
 
-          <!-- Badan Buku 3D Terbuka -->
           <path d="M 54,32 L 107,42 L 107,104 L 62,92 Z"
                 fill="url(#bookLeft3d)" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round" />
           <path d="M 162,32 L 109,42 L 109,104 L 154,92 Z"
                 fill="url(#bookRight3d)" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round" />
 
-          <!-- Kabel Putih Melengkung ke Tengah Halaman Kanan Buku -->
           <path d="M 121,40 C 118,56 142,61 143,78"
                 fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" />
 
-          <!-- Mouse Komputer 3D di Kanan Bawah -->
           <g transform="rotate(-8 145 104)">
             <rect x="129" y="76" width="32" height="52" rx="16"
                   fill="url(#mouseGrad3d)" stroke="#ffffff" stroke-width="2.4" />
@@ -1976,7 +2115,6 @@
             <line x1="129" y1="99" x2="161" y2="99" stroke="#ffffff" stroke-width="1.4" opacity="0.65" />
           </g>
 
-          <!-- Lintasan Orbit Elips Depan -->
           <path d="M 45,56 C 28,88 58,125 114,122 C 158,120 192,92 189,58"
                 fill="none" stroke="#ffffff" stroke-width="8.5" stroke-linecap="round" />
           <path d="M 45,56 C 28,88 58,125 114,122 C 158,120 192,92 189,58"
@@ -1987,6 +2125,7 @@
       `;
     }
 
+    /* Bingkai Lingkaran Foto Gedung Sekolah (TANPA ilustrasi kartun buatan) */
     function renderSchoolCirclePhoto() {
       const box = document.getElementById('login-school-circle-inner');
       if (!box || !db) return;
@@ -1996,162 +2135,21 @@
         return;
       }
 
-      const signTitle = escapeHTML(db.school.bannerBoardText || 'SD HARAPAN BANGSA');
-
       box.innerHTML = `
-        <svg viewBox="0 0 360 360" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <linearGradient id="skyDay" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#dbeafe" />
-              <stop offset="60%" stop-color="#f1f5f9" />
-              <stop offset="100%" stop-color="#e2e8f0" />
-            </linearGradient>
-            <linearGradient id="roofTile" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#9a6b52" />
-              <stop offset="100%" stop-color="#6b4431" />
-            </linearGradient>
-            <linearGradient id="wallCream" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#f7ebe1" />
-              <stop offset="100%" stop-color="#e8d5c8" />
-            </linearGradient>
-            <linearGradient id="yardGround" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#d6d3d1" />
-              <stop offset="100%" stop-color="#e7e5e4" />
-            </linearGradient>
-          </defs>
-
-          <rect x="0" y="0" width="360" height="235" fill="url(#skyDay)" />
-          <rect x="0" y="232" width="360" height="128" fill="url(#yardGround)" />
-
-          <!-- Atap Genteng Gedung Sekolah 2 Lantai -->
-          <polygon points="48,68 180,22 312,68" fill="url(#roofTile)" stroke="#573626" stroke-width="1.5" />
-          <g stroke="#5c3a28" stroke-width="1" opacity="0.55">
-            <line x1="90" y1="53" x2="78" y2="68"/><line x1="115" y1="45" x2="106" y2="68"/>
-            <line x1="140" y1="36" x2="134" y2="68"/><line x1="165" y1="28" x2="162" y2="68"/>
-            <line x1="195" y1="28" x2="198" y2="68"/><line x1="220" y1="36" x2="226" y2="68"/>
-            <line x1="245" y1="45" x2="254" y2="68"/><line x1="270" y1="53" x2="282" y2="68"/>
-          </g>
-
-          <!-- Badan Gedung Utama -->
-          <rect x="34" y="68" width="292" height="164" fill="url(#wallCream)" stroke="#cbb5a7" stroke-width="1" />
-
-          <!-- Ruangan Lantai 2 -->
-          <rect x="76" y="84" width="46" height="44" fill="#3f2e2b" />
-          <rect x="132" y="84" width="96" height="44" fill="#57413c" />
-          <rect x="238" y="84" width="46" height="44" fill="#3f2e2b" />
-
-          <!-- Spanduk Merah & Umbul-Umbul Lantai 2 -->
-          <rect x="134" y="87" width="92" height="26" fill="#c94a4a" stroke="#ffffff" stroke-width="1" />
-          <rect x="142" y="92" width="76" height="4" fill="#ffffff" opacity="0.8" />
-          <rect x="152" y="99" width="56" height="3" fill="#fde68a" opacity="0.85" />
-          <rect x="52" y="84" width="18" height="46" fill="#c94a4a" stroke="#ffffff" stroke-width="1" />
-          <circle cx="61" cy="107" r="5" fill="#ffffff" opacity="0.85" />
-          <rect x="290" y="84" width="18" height="46" fill="#c94a4a" stroke="#ffffff" stroke-width="1" />
-          <circle cx="299" cy="107" r="5" fill="#ffffff" opacity="0.85" />
-
-          <!-- Rumbai Merah-Putih Atap Lantai 2 -->
-          <g fill="#c94a4a" stroke="#ffffff" stroke-width="1.2">
-            <path d="M 38,68 Q 51,82 64,68 Z"/><path d="M 64,68 Q 77,82 90,68 Z"/>
-            <path d="M 90,68 Q 103,82 116,68 Z"/><path d="M 116,68 Q 129,82 142,68 Z"/>
-            <path d="M 142,68 Q 155,82 168,68 Z"/><path d="M 168,68 Q 181,82 194,68 Z"/>
-            <path d="M 194,68 Q 207,82 220,68 Z"/><path d="M 220,68 Q 233,82 246,68 Z"/>
-            <path d="M 246,68 Q 259,82 272,68 Z"/><path d="M 272,68 Q 285,82 298,68 Z"/>
-            <path d="M 298,68 Q 311,82 324,68 Z"/>
-          </g>
-
-          <!-- Papan Nama SD HARAPAN BANGSA -->
-          <rect x="104" y="132" width="152" height="23" rx="2" fill="#c94a4a" stroke="#ffffff" stroke-width="1.8" />
-          <text x="180" y="147.5" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="900" letter-spacing="0.5">${signTitle}</text>
-
-          <!-- Rumbai Merah-Putih Kanopi Lantai 1 -->
-          <g fill="#c94a4a" stroke="#ffffff" stroke-width="1.2">
-            <path d="M 34,158 Q 47,172 60,158 Z"/><path d="M 60,158 Q 73,172 86,158 Z"/>
-            <path d="M 86,158 Q 99,172 112,158 Z"/><path d="M 112,158 Q 125,172 138,158 Z"/>
-            <path d="M 138,158 Q 151,172 164,158 Z"/><path d="M 164,158 Q 177,172 190,158 Z"/>
-            <path d="M 190,158 Q 203,172 216,158 Z"/><path d="M 216,158 Q 229,172 242,158 Z"/>
-            <path d="M 242,158 Q 255,172 268,158 Z"/><path d="M 268,158 Q 281,172 294,158 Z"/>
-            <path d="M 294,158 Q 307,172 320,158 Z"/>
-          </g>
-
-          <!-- Pintu & Jendela Lantai 1 -->
-          <rect x="134" y="170" width="92" height="62" fill="#2d2422" />
-          <rect x="64" y="174" width="38" height="36" fill="#475569" stroke="#ffffff" stroke-width="1" />
-          <rect x="258" y="174" width="38" height="36" fill="#475569" stroke="#ffffff" stroke-width="1" />
-
-          <!-- Pilar Balon Merah-Putih -->
-          <g>
-            <circle cx="114" cy="176" r="5" fill="#dc2626"/><circle cx="120" cy="178" r="5" fill="#ffffff"/>
-            <circle cx="114" cy="185" r="5" fill="#ffffff"/><circle cx="120" cy="187" r="5" fill="#dc2626"/>
-            <circle cx="114" cy="194" r="5" fill="#dc2626"/><circle cx="120" cy="196" r="5" fill="#ffffff"/>
-            <circle cx="114" cy="203" r="5" fill="#ffffff"/><circle cx="120" cy="205" r="5" fill="#dc2626"/>
-
-            <circle cx="240" cy="176" r="5" fill="#dc2626"/><circle cx="246" cy="178" r="5" fill="#ffffff"/>
-            <circle cx="240" cy="185" r="5" fill="#ffffff"/><circle cx="246" cy="187" r="5" fill="#dc2626"/>
-            <circle cx="240" cy="194" r="5" fill="#dc2626"/><circle cx="246" cy="196" r="5" fill="#ffffff"/>
-            <circle cx="240" cy="203" r="5" fill="#ffffff"/><circle cx="246" cy="205" r="5" fill="#dc2626"/>
-          </g>
-
-          <!-- Tiang Bendera Merah Putih -->
-          <line x1="180" y1="24" x2="180" y2="234" stroke="#cbd5e1" stroke-width="2.5" />
-          <path d="M 180,25 L 166,42 L 168,56 L 180,45 Z" fill="#dc2626" />
-          <path d="M 180,45 L 168,56 L 170,70 L 180,62 Z" fill="#ffffff" />
-
-          <!-- Balon Dekorasi Samping -->
-          <circle cx="24" cy="194" r="8" fill="#ffffff"/><circle cx="34" cy="202" r="8" fill="#fca5a5"/>
-          <circle cx="22" cy="212" r="8" fill="#fecaca"/><circle cx="35" cy="218" r="8" fill="#ffffff"/>
-          <circle cx="334" cy="202" r="8" fill="#ffffff"/><circle cx="326" cy="218" r="8" fill="#fca5a5"/>
-
-          <!-- 3 Pendidik di Baris Belakang -->
-          <g transform="translate(74, 192)">
-            <ellipse cx="0" cy="58" rx="11" ry="44" fill="#1e293b" />
-            <path d="M -13,22 Q 0,16 13,22 L 15,52 L -15,52 Z" fill="#e5b8bd" />
-            <circle cx="0" cy="8" r="9" fill="#f1c29b" />
-            <path d="M -9,8 Q -9,-3 0,-3 Q 9,-3 9,8 L 10,16 L -10,16 Z" fill="#292524" />
-            <circle cx="0" cy="9" r="7.5" fill="#f1c29b" />
-          </g>
-
-          <g transform="translate(218, 188)">
-            <rect x="-11" y="54" width="10" height="54" fill="#1e293b" />
-            <rect x="1" y="54" width="10" height="54" fill="#1e293b" />
-            <path d="M -15,22 Q 0,16 15,22 L 17,60 L -17,60 Z" fill="#64748b" />
-            <polygon points="-4,20 4,20 0,44" fill="#ffffff" />
-            <line x1="0" y1="22" x2="0" y2="42" stroke="#1e3a8a" stroke-width="2.2" />
-            <circle cx="0" cy="8" r="9.5" fill="#eab68c" />
-            <path d="M -9,6 Q -8,-3 0,-3 Q 8,-3 9,6 Z" fill="#1c1917" />
-          </g>
-
-          <g transform="translate(274, 196)">
-            <ellipse cx="0" cy="56" rx="11" ry="42" fill="#1e293b" />
-            <path d="M -13,22 Q 0,16 13,22 L 15,50 L -15,50 Z" fill="#f8fafc" />
-            <circle cx="0" cy="8" r="9" fill="#f1c29b" />
-            <path d="M -10,8 Q -10,-3 0,-3 Q 10,-3 10,8 L 11,20 L -11,20 Z" fill="#292524" />
-            <circle cx="0" cy="9" r="7.5" fill="#f1c29b" />
-          </g>
-
-          <!-- 8 Siswa SD Berseragam Putih-Merah Memegang Rapor -->
-          ${[
-            { x: 52, boy: false },
-            { x: 92, boy: false },
-            { x: 132, boy: true },
-            { x: 174, boy: false },
-            { x: 208, boy: false },
-            { x: 242, boy: false },
-            { x: 276, boy: true },
-            { x: 306, boy: true }
-          ].map(st => `
-            <g transform="translate(${st.x}, 232)">
-              <rect x="-6" y="54" width="4" height="24" fill="#eab68c" />
-              <rect x="2" y="54" width="4" height="24" fill="#eab68c" />
-              ${st.boy
-                ? `<rect x="-10" y="34" width="9" height="24" fill="#a8242c" /><rect x="1" y="34" width="9" height="24" fill="#a8242c" />`
-                : `<polygon points="-9,34 9,34 13,62 -13,62" fill="#a8242c" />`}
-              <path d="M -11,15 Q 0,11 11,15 L 12,35 L -12,35 Z" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8" />
-              <rect x="-7" y="19" width="14" height="16" rx="1" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.9" />
-              <circle cx="0" cy="6" r="7.5" fill="#eab68c" />
-              <path d="M -7.5,5 Q -7,-3 0,-3 Q 7,-3 7.5,5 Z" fill="#1c1917" />
-            </g>
-          `).join('')}
-        </svg>
+        <div style="padding:26px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;">
+          <div style="width:62px; height:62px; border-radius:50%; background:#7b262f; color:#ffffff; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 12px rgba(123,38,47,0.28);">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/>
+              <path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/>
+            </svg>
+          </div>
+          <div style="font-size:13px; font-weight:800; color:#5a1820; text-transform:uppercase; line-height:1.25;">
+            ${escapeHTML(db.school.nama)}
+          </div>
+          <div style="font-size:11px; color:#4b5563; max-width:220px;">
+            Klik tombol <strong>Unggah Foto Sekolah</strong> di pojok kanan bawah lingkaran untuk menampilkan foto gedung sekolah asli.
+          </div>
+        </div>
       `;
     }
 
@@ -2211,36 +2209,47 @@
       });
     }
 
+    function handleDirectTwhLogo(e) {
+      const file = e.target.files[0];
+      processImageUpload(file, dataUrl => {
+        db.school.customTwhLogo = dataUrl;
+        saveDB();
+        renderTwhLogo();
+        if (currentTab === 'foto_logo') switchTab('foto_logo');
+        showToast('Logo Tut Wuri Handayani berhasil diperbarui!');
+      });
+    }
+
     // =========================================================================
-    // MODAL PANDUAN & PERMOHONAN IZIN PENGEMBANG
+    // MODAL PANDUAN & RESET PASSWORD (TERINTEGRASI DENGAN RUANG PENGEMBANG)
     // =========================================================================
-    function openPanduanModal(focusReset = false) {
+    function openPanduanModal() {
       const box = document.getElementById('global-modal-box');
       const devName = db?.developer?.fullName || 'Abdul Patah Haris, S.Pd.I, Gr';
-      const schoolName = db?.school?.nama || 'SD NEGERI NO 101929 PERBAUNGAN';
+      const schoolName = db?.school?.nama || 'Satuan Pendidikan';
 
       box.innerHTML = `
         <div class="modal-head">
-          <h3>${focusReset ? '🔐 Hubungi Pengembang / Reset Password & Izin Akses' : '📖 Panduan Aplikasi e-Rapor SD Versi 2025.1'}</h3>
+          <h3>📖 Panduan Aplikasi e-Rapor SD Versi 2025.1</h3>
           <button type="button" class="modal-close" onclick="closeModal()">✕</button>
         </div>
         <div style="font-size:12px; color:#374151; display:flex; flex-direction:column; gap:10px;">
           <div style="background:#fff1f2; border:1px solid #fecdd3; border-radius:8px; padding:11px 13px;">
             <div style="font-size:10.5px; font-weight:800; color:#881337; text-transform:uppercase;">Pengembang Aplikasi &amp; Pemegang Otoritas Tunggal</div>
             <div style="font-size:15px; font-weight:800; color:#5a1820; margin-top:2px;">${escapeHTML(devName)}</div>
-            <div style="font-size:11.5px; color:#4b5563; margin-top:2px;">Satuan Pendidikan: <strong>${escapeHTML(schoolName)}</strong></div>
+            <div style="font-size:11.5px; color:#4b5563; margin-top:2px;">Satuan Pendidikan Aktif: <strong>${escapeHTML(schoolName)}</strong></div>
           </div>
 
           <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:11px 13px; color:#78350f;">
             <strong>Ketentuan Otorisasi Penggunaan:</strong><br/>
-            Aplikasi ini dikembangkan oleh <strong>${escapeHTML(devName)}</strong>. Untuk dapat menggunakan aplikasi ini maupun melakukan reset kata sandi, calon pengguna <strong>wajib menghubungi Pengembang Aplikasi terlebih dahulu</strong> agar diberikan izin aktivasi akun melalui Ruang Rahasia Pengembang. Tidak ada peran Administrator Sekolah pada sistem ini.
+            Aplikasi ini dikembangkan oleh <strong>${escapeHTML(devName)}</strong>. Tidak ada peran Administrator Sekolah pada sistem ini. Untuk mendapatkan akun pengguna baru, aktivasi izin masuk, maupun reset password, silakan hubungi Pengembang Aplikasi secara langsung.
           </div>
 
           <div style="line-height:1.55;">
             <strong>Langkah-Langkah Penggunaan:</strong>
             <ol style="margin-left:18px; margin-top:4px; display:flex; flex-direction:column; gap:4px;">
-              <li>Hubungi Pengembang Aplikasi <strong>${escapeHTML(devName)}</strong> untuk pembuatan akun dan pemberian izin akses masuk.</li>
-              <li>Masukkan <em>Username</em> dan <em>Password</em> yang telah diizinkan, pilih <strong>${escapeHTML(schoolName)}</strong> serta semester aktif, lalu klik <strong>Masuk</strong>.</li>
+              <li>Masukkan <em>Username</em> dan <em>Password</em> yang telah diizinkan oleh Pengembang, pilih <strong>Sekolah</strong> dan <strong>Semester</strong>, lalu klik <strong>Masuk</strong>.</li>
+              <li>Apabila lupa kata sandi, klik menu <strong>Reset Password</strong> di pojok kanan atas atau <strong>Lupa Password ?</strong> di bawah kolom semester.</li>
               <li>Kelola data peserta didik, input nilai 9 mata pelajaran Kurikulum Merdeka, kokurikuler (P5), ekstrakurikuler, absensi, serta cetak rapor ukuran A4 (<em>Times New Roman</em>).</li>
             </ol>
           </div>
@@ -2251,6 +2260,106 @@
         </div>
       `;
       document.getElementById('global-modal').classList.remove('hidden');
+    }
+
+    function openResetPasswordModal() {
+      const box = document.getElementById('global-modal-box');
+      const devName = db?.developer?.fullName || 'Abdul Patah Haris, S.Pd.I, Gr';
+
+      box.innerHTML = `
+        <div class="modal-head">
+          <h3>🔑 Reset Password Pengguna</h3>
+          <button type="button" class="modal-close" onclick="closeModal()">✕</button>
+        </div>
+        <div style="font-size:12px; color:#374151; display:flex; flex-direction:column; gap:12px;">
+          <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:10px 12px; color:#78350f;">
+            <strong>Pusat Reset Password e-Rapor SD:</strong><br/>
+            Anda dapat langsung mengatur ulang password menggunakan <strong>Kode Kunci Otorisasi Pengembang</strong> dari <strong>${escapeHTML(devName)}</strong>, atau mengirimkan permohonan reset password ke <em>Ruang Rahasia Pengembang</em>.
+          </div>
+
+          <form onsubmit="processSelfOrRequestReset(event)" style="display:flex; flex-direction:column; gap:10px;">
+            <div class="form-group">
+              <label>Username Akun Anda *</label>
+              <input type="text" id="rp-username" class="form-control" required placeholder="Contoh: guru atau tamu" />
+            </div>
+            <div class="form-group">
+              <label>Password Baru yang Diinginkan *</label>
+              <input type="text" id="rp-newpass" class="form-control" required placeholder="Masukkan password baru (min. 4 karakter)" />
+            </div>
+            <div class="form-group">
+              <label>Kode Kunci Otorisasi Pengembang (Opsional — jika sudah diberi Pengembang)</label>
+              <input type="password" id="rp-authkey" class="form-control" placeholder="Kosongkan untuk mengirim permohonan ke Ruang Pengembang" />
+            </div>
+            <div id="rp-msg" class="hidden" style="padding:9px 11px; border-radius:6px; font-size:11.5px; font-weight:700;"></div>
+            <div style="display:flex; justify-content:flex-end; gap:8px; padding-top:6px; border-top:1px solid #f3f4f6;">
+              <button type="button" class="btn btn-slate" onclick="closeModal()">Batal</button>
+              <button type="submit" class="btn btn-maroon">Proses Reset Password</button>
+            </div>
+          </form>
+        </div>
+      `;
+      document.getElementById('global-modal').classList.remove('hidden');
+    }
+
+    function processSelfOrRequestReset(e) {
+      e.preventDefault();
+      const uname = document.getElementById('rp-username').value.trim();
+      const newPass = document.getElementById('rp-newpass').value.trim();
+      const authKey = document.getElementById('rp-authkey').value.trim();
+      const msgBox = document.getElementById('rp-msg');
+      const devName = db.developer.fullName;
+
+      if (newPass.length < 4) {
+        msgBox.style.background = '#fef2f2';
+        msgBox.style.color = '#991b1b';
+        msgBox.textContent = 'Password baru minimal 4 karakter.';
+        msgBox.classList.remove('hidden');
+        return;
+      }
+
+      const targetUser = db.users.find(u => u.username.toLowerCase() === uname.toLowerCase());
+      if (!targetUser) {
+        msgBox.style.background = '#fef2f2';
+        msgBox.style.color = '#991b1b';
+        msgBox.textContent = `Username "${uname}" tidak ditemukan. Hubungi Pengembang (${devName}) untuk pendaftaran akun.`;
+        msgBox.classList.remove('hidden');
+        return;
+      }
+
+      const master = (db.developer.masterKey || 'HARIS2025').trim();
+      if (authKey && (authKey.toLowerCase() === master.toLowerCase() || authKey === db.developer.password)) {
+        targetUser.password = newPass;
+        recordLoginAttempt(uname, 'Reset Password Berhasil via Kode Otorisasi Pengembang', true);
+        saveDB();
+        msgBox.style.background = '#dcfce7';
+        msgBox.style.color = '#166534';
+        msgBox.textContent = `Berhasil! Password untuk akun "${targetUser.username}" telah diubah menjadi "${newPass}". Silakan masuk sekarang.`;
+        msgBox.classList.remove('hidden');
+        showToast(`Password akun ${targetUser.username} berhasil direset!`);
+        return;
+      }
+
+      if (!db.resetRequests) db.resetRequests = [];
+      const now = new Date();
+      const timeStr = now.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) +
+        ' ' + now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+
+      db.resetRequests.unshift({
+        id: 'req-' + Date.now(),
+        time: timeStr,
+        userId: targetUser.id,
+        fullName: targetUser.fullName,
+        username: targetUser.username,
+        requestedPassword: newPass
+      });
+      recordLoginAttempt(uname, 'Mengajukan Permohonan Reset Password ke Pengembang', true);
+      saveDB();
+
+      msgBox.style.background = '#fef3c7';
+      msgBox.style.color = '#92400e';
+      msgBox.textContent = `Permohonan reset password untuk akun "${targetUser.username}" telah dikirim ke Ruang Rahasia Pengembang (${devName}). Silakan hubungi Pengembang untuk persetujuan instan.`;
+      msgBox.classList.remove('hidden');
+      showToast('Permohonan reset password terkirim ke Ruang Pengembang!', 'warn');
     }
 
     function closeModal() {
@@ -2276,7 +2385,7 @@
         <form onsubmit="verifySecretMasterKey(event)" style="display:flex; flex-direction:column; gap:12px;">
           <div style="background:#fffbeb; border:1px solid #fcd34d; border-radius:8px; padding:11px 13px; font-size:12px; color:#78350f;">
             <strong>Akses Terbatas Pengembang Aplikasi:</strong><br/>
-            Ruang kontrol hak masuk ini hanya diperuntukkan bagi <strong>${escapeHTML(devName)}</strong>. Masukkan <em>Kode Kunci Master Rahasia</em> untuk membuka panel kontrol pengguna.
+            Ruang kontrol hak masuk, kredensial akun, dan daftar sekolah ini hanya diperuntukkan bagi <strong>${escapeHTML(devName)}</strong>. Masukkan <em>Kode Kunci Master Rahasia</em> untuk masuk.
           </div>
           <div class="form-group">
             <label>Kode Kunci Master Rahasia *</label>
@@ -2339,11 +2448,16 @@
       const rawUname = document.getElementById('login-username').value.trim();
       const uname = rawUname.toLowerCase();
       const pass = document.getElementById('login-password').value;
+      const schoolVal = document.getElementById('login-school').value;
       const semSelect = document.getElementById('login-semester').value;
       const sem = semSelect || db.school.semester || '2025/2026 Genap';
       const errBox = document.getElementById('login-error-box');
 
       errBox.classList.add('hidden');
+
+      if (schoolVal) {
+        handleLoginSchoolChange(schoolVal);
+      }
 
       if (
         uname === db.developer.username.toLowerCase() ||
@@ -2387,7 +2501,7 @@
 
       if (pass !== foundUser.password) {
         recordLoginAttempt(rawUname, 'Ditolak - Kata Sandi Salah', false);
-        errBox.innerHTML = `Kata sandi salah. Silakan hubungi Pengembang Aplikasi <strong>${escapeHTML(db.developer.fullName)}</strong> apabila lupa kata sandi.`;
+        errBox.innerHTML = `Kata sandi salah. Klik <strong>Lupa Password ?</strong> atau hubungi Pengembang Aplikasi <strong>${escapeHTML(db.developer.fullName)}</strong> untuk reset password.`;
         errBox.classList.remove('hidden');
         return;
       }
@@ -2400,7 +2514,7 @@
         if (foundUser.nip) db.school.nipWalikelas = foundUser.nip;
         if (foundUser.kelas) db.school.kelas = foundUser.kelas;
       }
-      recordLoginAttempt(rawUname, `Berhasil Masuk (${foundUser.fullName})`, true);
+      recordLoginAttempt(rawUname, `Berhasil Masuk (${foundUser.fullName} - ${db.school.nama})`, true);
       localStorage.setItem(SESSION_KEY, JSON.stringify(currentSession));
       enterWorkspace('dashboard');
       showToast(`Selamat datang, ${foundUser.fullName}!`);
@@ -2430,8 +2544,10 @@
       document.getElementById('login-error-box').classList.add('hidden');
       document.getElementById('app-workspace').classList.add('hidden');
       document.getElementById('login-screen').classList.remove('hidden');
+      renderTwhLogo();
       renderErapor3DLogo();
       renderSchoolCirclePhoto();
+      renderLoginSchoolDropdown();
       showToast('Anda telah keluar dari sesi aplikasi.', 'warn');
     }
 
@@ -2444,8 +2560,8 @@
     // =========================================================================
     const TAB_META = {
       dashboard: ['Dashboard', 'Ringkasan data peserta didik, ketuntasan nilai rapor, dan status lisensi pengembang'],
-      otorisasi: ['Ruang Rahasia Pengembang', 'Kendali tunggal Abdul Patah Haris, S.Pd.I, Gr untuk mengatur siapa saja yang berhak masuk'],
-      foto_logo: ['Data Sekolah, Foto & Logo', 'Kelola identitas sekolah, foto gedung sekolah, dan gambar logo e-Rapor SD'],
+      otorisasi: ['Ruang Rahasia Pengembang', 'Kendali tunggal Abdul Patah Haris, S.Pd.I, Gr atas kredensial, reset password & daftar sekolah'],
+      foto_logo: ['Data Sekolah, Foto & Logo', 'Kelola identitas sekolah aktif, foto gedung sekolah, dan gambar logo e-Rapor SD'],
       siswa: ['Data Peserta Didik', 'Kelola biodata lengkap siswa untuk sampul, halaman identitas, dan laporan hasil belajar'],
       nilai: ['Input Nilai & Capaian (9 Mapel)', 'Pengolahan nilai 9 mata pelajaran Kurikulum Merdeka, kokurikuler (P5), ekskul, dan absensi'],
       cetak: ['Cetak Rapor Resmi (A4)', 'Pratinjau & cetak Sampul Rapor, Identitas Peserta Didik, dan Laporan Hasil Belajar 3 Halaman (Times New Roman)'],
@@ -2529,9 +2645,9 @@
             <div class="s-sub">Otorisasi oleh Abdul Patah Haris, S.Pd.I, Gr</div>
           </div>
           <div class="stat-box">
-            <div class="s-label">Status Lisensi Aplikasi</div>
-            <div class="s-val" style="font-size:16px; color:#15803d; margin-top:8px;">✓ Terverifikasi Resmi</div>
-            <div class="s-sub">Pengembang: Abdul Patah Haris, S.Pd.I, Gr</div>
+            <div class="s-label">Satuan Pendidikan Terdaftar</div>
+            <div class="s-val" style="color:#1d4ed8;">${(db.schoolsList || []).length}</div>
+            <div class="s-sub">Aktif: ${escapeHTML(db.school.nama)}</div>
           </div>
         </div>
 
@@ -2540,41 +2656,100 @@
             <h3>Informasi Otorisasi &amp; Hak Cipta Pengembang</h3>
           </div>
           <p style="font-size:12.5px; color:#374151; line-height:1.6;">
-            Aplikasi <strong>e-Rapor SD Versi 2025.1</strong> untuk <strong>${escapeHTML(db.school.nama)}</strong> dikembangkan dan dikelola langsung oleh <strong>Abdul Patah Haris, S.Pd.I, Gr</strong>. Seluruh pemberian izin pengguna baru, pengaturan sandi, maupun pencabutan akses dikendalikan secara eksklusif melalui <strong>Ruang Rahasia Pengembang</strong>.
+            Aplikasi <strong>e-Rapor SD Versi 2025.1</strong> untuk <strong>${escapeHTML(db.school.nama)}</strong> dikembangkan dan dikelola langsung oleh <strong>Abdul Patah Haris, S.Pd.I, Gr</strong>. Seluruh pemberian izin pengguna baru, pengaturan sandi, reset password, maupun penggantian nama sekolah dikendalikan secara eksklusif melalui <strong>Ruang Rahasia Pengembang</strong>.
           </p>
         </div>
       `;
     }
 
     // =========================================================================
-    // TAB 2: RUANG RAHASIA PENGEMBANG (KHUSUS ABDUL PATAH HARIS, S.PD.I, GR)
+    // TAB 2: RUANG RAHASIA PENGEMBANG (ABDUL PATAH HARIS, S.PD.I, GR)
+    // - Kredensial Pengembang Terbuka
+    // - Username & Password Semua Pengguna (Termasuk Tamu) Terlihat Jelas
+    // - Reset Password Instan & Antrean Permohonan Reset Password
+    // - Manajemen Daftar Nama Sekolah Dinamis (Tidak Terfokus Satu Sekolah)
     // =========================================================================
     function renderDeveloperOtorisasiTab() {
       const totalUsers = db.users.length;
       const allowedCount = db.users.filter(u => u.allowed).length;
-      const blockedCount = totalUsers - allowedCount;
+      const resetReqs = db.resetRequests || [];
+      const schools = db.schoolsList || [];
       const logs = db.loginLogs || [];
 
-      const rows = db.users.map((u, idx) => `
+      const userRows = db.users.map((u, idx) => {
+        const pairText = `Username: ${u.username} | Password: ${u.password}`;
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td>
+              <strong>${escapeHTML(u.fullName)}</strong>
+              <div style="font-size:11px; color:#6b7280;">NIP: ${escapeHTML(u.nip || '-')}</div>
+              <div style="font-size:11px; color:#4b5563;">${escapeHTML(u.role)} • ${escapeHTML(u.kelas)}</div>
+            </td>
+            <td>
+              <div style="display:flex; flex-direction:column; gap:5px;">
+                <div>
+                  <span style="font-size:10.5px; color:#6b7280; font-weight:700;">Username:</span>
+                  <span class="cred-chip">${escapeHTML(u.username)}</span>
+                </div>
+                <div>
+                  <span style="font-size:10.5px; color:#6b7280; font-weight:700;">Password:</span>
+                  <span class="cred-chip pass">${escapeHTML(u.password)}</span>
+                </div>
+              </div>
+            </td>
+            <td>
+              <button type="button" class="btn btn-sm ${u.allowed ? 'btn-green' : 'btn-red'}" onclick="toggleUserPermission('${u.id}')" title="Klik untuk mengubah hak masuk seketika">
+                ${u.allowed ? '✓ DIIZINKAN MASUK' : '✕ DITOLAK'}
+              </button>
+            </td>
+            <td style="white-space:nowrap;">
+              <div style="display:flex; flex-wrap:wrap; gap:5px;">
+                <button type="button" class="btn btn-sm btn-blue" onclick="copyTextSafe('${escapeHTML(pairText)}', 'Akun ${escapeHTML(u.username)}')">📋 Salin Akun</button>
+                <button type="button" class="btn btn-sm btn-amber" onclick="openQuickResetUserModal('${u.id}')">🔑 Reset Password</button>
+                <button type="button" class="btn btn-sm btn-slate" onclick="openUserFormModal('${u.id}')">Edit</button>
+                <button type="button" class="btn btn-sm btn-red" onclick="deleteUserAccount('${u.id}')">Hapus</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      const schoolRows = schools.map((s, idx) => {
+        const isActive = s.id === db.activeSchoolId || s.nama === db.school.nama;
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td>
+              <strong>${escapeHTML(s.nama)}</strong>
+              <div style="font-size:11px; color:#6b7280;">NPSN: ${escapeHTML(s.npsn)} • ${escapeHTML(s.alamat)}, ${escapeHTML(s.kecamatan)}</div>
+            </td>
+            <td>
+              <div style="font-size:11.5px;">Kepsek: <strong>${escapeHTML(s.kepsek)}</strong></div>
+              <div style="font-size:11px; color:#4b5563;">Wali Kelas: ${escapeHTML(s.walikelas)}</div>
+            </td>
+            <td>
+              ${isActive
+                ? `<span class="badge-pill badge-ok">✓ Sekolah Aktif</span>`
+                : `<button type="button" class="btn btn-sm btn-slate" onclick="activateSchoolById('${s.id}')">Jadikan Aktif</button>`}
+            </td>
+            <td style="white-space:nowrap;">
+              <button type="button" class="btn btn-sm btn-slate" onclick="openSchoolItemModal('${s.id}')">Edit Nama / Data</button>
+              ${schools.length > 1 ? `<button type="button" class="btn btn-sm btn-red" onclick="deleteSchoolItem('${s.id}')">Hapus</button>` : ''}
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      const reqRows = resetReqs.map((rq, idx) => `
         <tr>
           <td>${idx + 1}</td>
-          <td>
-            <strong>${escapeHTML(u.fullName)}</strong>
-            <div style="font-size:11px; color:#6b7280;">NIP: ${escapeHTML(u.nip || '-')}</div>
-          </td>
-          <td><code style="background:#f3f4f6; padding:2px 6px; border-radius:4px; font-weight:700;">${escapeHTML(u.username)}</code></td>
-          <td>
-            <span class="badge-pill badge-warn">${escapeHTML(u.role)}</span>
-            <div style="font-size:11px; color:#4b5563; margin-top:2px;">${escapeHTML(u.kelas)}</div>
-          </td>
-          <td>
-            <button type="button" class="btn btn-sm ${u.allowed ? 'btn-green' : 'btn-red'}" onclick="toggleUserPermission('${u.id}')" title="Klik untuk mengubah hak masuk seketika">
-              ${u.allowed ? '✓ DIIZINKAN MASUK' : '✕ DITOLAK / MENUNGGU IZIN'}
-            </button>
-          </td>
+          <td style="font-size:11px;">${escapeHTML(rq.time)}</td>
+          <td><strong>${escapeHTML(rq.fullName)}</strong> (<span class="cred-chip">${escapeHTML(rq.username)}</span>)</td>
+          <td><span class="cred-chip pass">${escapeHTML(rq.requestedPassword)}</span></td>
           <td style="white-space:nowrap;">
-            <button type="button" class="btn btn-sm btn-slate" onclick="openUserFormModal('${u.id}')">Edit / Sandi</button>
-            <button type="button" class="btn btn-sm btn-red" onclick="deleteUserAccount('${u.id}')">Hapus</button>
+            <button type="button" class="btn btn-sm btn-green" onclick="approveResetRequest('${rq.id}')">✓ Setujui &amp; Ganti Password</button>
+            <button type="button" class="btn btn-sm btn-red" onclick="dismissResetRequest('${rq.id}')">Tolak</button>
           </td>
         </tr>
       `).join('');
@@ -2590,72 +2765,121 @@
         </tr>
       `).join('');
 
+      const devCredString = `Username: ${db.developer.username} | Password: ${db.developer.password} | Kode Master: ${db.developer.masterKey || 'HARIS2025'}`;
+
       return `
+        <!-- BANNER OTORITAS TUNGGAL -->
         <div class="card" style="background:linear-gradient(135deg, #451a03 0%, #78350f 100%); color:#ffffff; border:none;">
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
             <div>
               <div style="font-size:11px; font-weight:800; color:#fde68a; text-transform:uppercase; letter-spacing:0.6px;">🔐 Ruang Rahasia Pengembang Aplikasi • Otoritas Tunggal</div>
               <h3 style="font-size:18px; color:#ffffff; margin-top:2px;">Abdul Patah Haris, S.Pd.I, Gr</h3>
-              <p style="font-size:12px; color:#fef3c7; margin-top:3px;">Kendali penuh untuk mengatur siapa saja yang berhak masuk ke aplikasi e-Rapor SD ${escapeHTML(db.school.nama)} (tanpa peran Administrator Sekolah).</p>
+              <p style="font-size:12px; color:#fef3c7; margin-top:3px;">Kendali penuh atas kredensial akun (termasuk Tamu), reset password pengguna, serta pengaturan daftar nama sekolah (tanpa peran Administrator Sekolah).</p>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:8px;">
               <button type="button" class="btn" style="background:#ffffff; color:#78350f;" onclick="openUserFormModal()">+ Tambah Pengguna Baru</button>
-              <button type="button" class="btn btn-amber" onclick="switchTab('foto_logo')">🏫 Pengaturan Identitas Sekolah</button>
+              <button type="button" class="btn btn-amber" onclick="openSchoolItemModal()">+ Tambah Sekolah Baru</button>
               <button type="button" class="btn btn-slate" onclick="resetAllToDefault()">Reset Data Bawaan</button>
             </div>
           </div>
         </div>
 
-        <div class="stats-grid">
-          <div class="stat-box">
-            <div class="s-label">Total Akun Terdaftar</div>
-            <div class="s-val">${totalUsers}</div>
-            <div class="s-sub">Guru &amp; Wali Kelas</div>
+        <!-- KARTU KREDENSIAL LOGIN UTAMA PENGEMBANG -->
+        <div class="card" style="border:2px solid #f59e0b; background:#fffbeb;">
+          <div class="card-header" style="border-bottom-color:#fde68a;">
+            <h3 style="color:#78350f;">🛡️ Kartu Kredensial Login Utama Pengembang (Abdul Patah Haris, S.Pd.I, Gr)</h3>
+            <button type="button" class="btn btn-sm btn-maroon" onclick="copyTextSafe('${escapeHTML(devCredString)}', 'Kredensial Utama Pengembang')">📋 Salin Kredensial Pengembang</button>
           </div>
-          <div class="stat-box">
-            <div class="s-label">Akun Diizinkan Masuk</div>
-            <div class="s-val" style="color:#15803d;">${allowedCount}</div>
-            <div class="s-sub">Dapat mengakses workspace</div>
-          </div>
-          <div class="stat-box">
-            <div class="s-label">Diblokir / Menunggu Izin</div>
-            <div class="s-val" style="color:#dc2626;">${blockedCount}</div>
-            <div class="s-sub">Otomatis ditolak saat login</div>
-          </div>
-          <div class="stat-box">
-            <div class="s-label">Log Audit Percobaan Masuk</div>
-            <div class="s-val" style="color:#b45309;">${logs.length}</div>
-            <div class="s-sub">Riwayat aktivitas login terakhir</div>
+          <div style="display:flex; flex-wrap:wrap; gap:16px; align-items:center;">
+            <div>
+              <span style="font-size:11px; font-weight:700; color:#78350f;">Username Utama:</span>
+              <span class="cred-chip" style="background:#ffffff;">${escapeHTML(db.developer.username)}</span>
+            </div>
+            <div>
+              <span style="font-size:11px; font-weight:700; color:#78350f;">Password Pengembang:</span>
+              <span class="cred-chip pass" style="background:#ffffff;">${escapeHTML(db.developer.password)}</span>
+            </div>
+            <div>
+              <span style="font-size:11px; font-weight:700; color:#78350f;">Kode Kunci Master Rahasia:</span>
+              <span class="cred-chip" style="background:#ffffff; border-color:#f59e0b; color:#92400e;">${escapeHTML(db.developer.masterKey || 'HARIS2025')}</span>
+            </div>
           </div>
         </div>
 
+        <!-- TABEL DAFTAR PENGGUNA & KREDENSIAL LOGIN TERBUKA (TERMASUK AKUN TAMU) -->
         <div class="card">
           <div class="card-header">
-            <h3>Tabel Kontrol Hak Masuk Pengguna (Klik Sakelar untuk Mengubah Izin Seketika)</h3>
+            <h3>👥 Daftar Pengguna &amp; Kredensial Login Terbuka (Username &amp; Password Terlihat Jelas)</h3>
+            <button type="button" class="btn btn-sm btn-maroon" onclick="openUserFormModal()">+ Tambah Akun Guru / Tamu</button>
           </div>
           <div class="table-wrap">
             <table class="ui-table">
               <thead>
                 <tr>
-                  <th style="width:40px;">No</th>
-                  <th>Nama Lengkap &amp; NIP</th>
-                  <th>Username</th>
-                  <th>Jabatan &amp; Kelas</th>
-                  <th>Sakelar Hak Masuk</th>
-                  <th>Tindakan</th>
+                  <th style="width:38px;">No</th>
+                  <th>Nama Lengkap, Jabatan &amp; Kelas</th>
+                  <th>Kredensial Masuk (Username &amp; Password)</th>
+                  <th>Status Izin Masuk</th>
+                  <th>Aksi Pengembang</th>
                 </tr>
               </thead>
               <tbody>
-                ${rows || '<tr><td colspan="6" style="text-align:center; padding:20px; color:#6b7280;">Belum ada akun pengguna yang didaftarkan.</td></tr>'}
+                ${userRows || '<tr><td colspan="5" style="text-align:center; padding:18px; color:#6b7280;">Belum ada akun pengguna.</td></tr>'}
               </tbody>
             </table>
           </div>
         </div>
 
+        <!-- ANTREAN PERMOHONAN RESET PASSWORD (JIKA ADA) -->
+        ${resetReqs.length ? `
+          <div class="card" style="border:2px solid #dc2626;">
+            <div class="card-header">
+              <h3 style="color:#991b1b;">🔔 Permohonan Reset Password Masuk (${resetReqs.length} Permintaan)</h3>
+            </div>
+            <div class="table-wrap">
+              <table class="ui-table">
+                <thead>
+                  <tr>
+                    <th style="width:38px;">No</th>
+                    <th>Waktu</th>
+                    <th>Pengguna</th>
+                    <th>Password Baru Diminta</th>
+                    <th>Keputusan Pengembang</th>
+                  </tr>
+                </thead>
+                <tbody>${reqRows}</tbody>
+              </table>
+            </div>
+          </div>
+        ` : ''}
+
+        <!-- MANAJEMEN DAFTAR NAMA SEKOLAH (TIDAK TERFOKUS PADA SATU SEKOLAH SAJA) -->
+        <div class="card">
+          <div class="card-header">
+            <h3>🏫 Manajemen Daftar Satuan Pendidikan (Nama Sekolah Dinamis di Halaman Login &amp; Rapor)</h3>
+            <button type="button" class="btn btn-sm btn-green" onclick="openSchoolItemModal()">+ Tambah Sekolah Baru</button>
+          </div>
+          <div class="table-wrap">
+            <table class="ui-table">
+              <thead>
+                <tr>
+                  <th style="width:38px;">No</th>
+                  <th>Nama Sekolah &amp; Alamat</th>
+                  <th>Kepala Sekolah &amp; Wali Kelas</th>
+                  <th>Status</th>
+                  <th>Tindakan</th>
+                </tr>
+              </thead>
+              <tbody>${schoolRows}</tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- UBAH SANDI PENGEMBANG & LOG AUDIT -->
         <div class="form-grid">
           <div class="card" style="margin-bottom:0;">
             <div class="card-header">
-              <h3>Ubah Kode Kunci Master Rahasia &amp; Sandi Pengembang</h3>
+              <h3>Ubah Kredensial &amp; Kode Kunci Master Pengembang</h3>
             </div>
             <form onsubmit="updateDeveloperPassword(event)" class="form-grid">
               <div class="form-group">
@@ -2663,15 +2887,15 @@
                 <input type="text" id="dev-new-user" class="form-control" value="${escapeHTML(db.developer.username)}" required />
               </div>
               <div class="form-group">
-                <label>Kode Kunci Master Rahasia (Gerbang Login)</label>
+                <label>Kode Kunci Master Rahasia</label>
                 <input type="text" id="dev-new-master" class="form-control" value="${escapeHTML(db.developer.masterKey || 'HARIS2025')}" required />
               </div>
               <div class="form-group full">
-                <label>Kata Sandi Baru Pengembang (Kosongkan jika tetap)</label>
-                <input type="password" id="dev-new-pass" class="form-control" placeholder="Isi sandi baru jika ingin mengganti" />
+                <label>Password Baru Pengembang</label>
+                <input type="text" id="dev-new-pass" class="form-control" value="${escapeHTML(db.developer.password)}" required />
               </div>
               <div class="form-group full">
-                <button type="submit" class="btn btn-maroon" style="width:fit-content;">Simpan Kredensial &amp; Kunci Master</button>
+                <button type="submit" class="btn btn-maroon" style="width:fit-content;">💾 Simpan Kredensial Pengembang</button>
               </div>
             </form>
           </div>
@@ -2681,7 +2905,7 @@
               <h3>Log Audit Percobaan Masuk</h3>
               <button type="button" class="btn btn-sm btn-slate" onclick="clearLoginLogs()">Bersihkan Log</button>
             </div>
-            <div class="table-wrap" style="max-height:260px; overflow-y:auto;">
+            <div class="table-wrap" style="max-height:250px; overflow-y:auto;">
               <table class="ui-table">
                 <thead>
                   <tr>
@@ -2701,12 +2925,72 @@
       `;
     }
 
+    function openQuickResetUserModal(userId) {
+      const u = db.users.find(x => x.id === userId);
+      if (!u) return;
+      const box = document.getElementById('global-modal-box');
+      box.innerHTML = `
+        <div class="modal-head">
+          <h3>🔑 Reset Password Akun: ${escapeHTML(u.fullName)}</h3>
+          <button type="button" class="modal-close" onclick="closeModal()">✕</button>
+        </div>
+        <form onsubmit="saveQuickResetUserPassword(event, '${u.id}')" style="display:flex; flex-direction:column; gap:12px;">
+          <div style="font-size:12px; color:#374151;">
+            Username: <span class="cred-chip">${escapeHTML(u.username)}</span> &nbsp;|&nbsp;
+            Password Saat Ini: <span class="cred-chip pass">${escapeHTML(u.password)}</span>
+          </div>
+          <div class="form-group">
+            <label>Password Baru *</label>
+            <input type="text" id="qr-new-pass" class="form-control" value="123456" required />
+          </div>
+          <div style="display:flex; justify-content:flex-end; gap:8px;">
+            <button type="button" class="btn btn-slate" onclick="closeModal()">Batal</button>
+            <button type="submit" class="btn btn-maroon">Simpan Password Baru</button>
+          </div>
+        </form>
+      `;
+      document.getElementById('global-modal').classList.remove('hidden');
+    }
+
+    function saveQuickResetUserPassword(e, userId) {
+      e.preventDefault();
+      const u = db.users.find(x => x.id === userId);
+      if (!u) return;
+      const np = document.getElementById('qr-new-pass').value.trim();
+      if (!np) return;
+      u.password = np;
+      saveDB();
+      closeModal();
+      switchTab('otorisasi');
+      showToast(`Password untuk ${u.username} berhasil direset menjadi "${np}"!`);
+    }
+
+    function approveResetRequest(reqId) {
+      const req = (db.resetRequests || []).find(r => r.id === reqId);
+      if (!req) return;
+      const u = db.users.find(x => x.id === req.userId || x.username.toLowerCase() === req.username.toLowerCase());
+      if (u) {
+        u.password = req.requestedPassword;
+      }
+      db.resetRequests = db.resetRequests.filter(r => r.id !== reqId);
+      saveDB();
+      switchTab('otorisasi');
+      showToast(`Permohonan reset password ${req.username} disetujui!`);
+    }
+
+    function dismissResetRequest(reqId) {
+      db.resetRequests = (db.resetRequests || []).filter(r => r.id !== reqId);
+      saveDB();
+      switchTab('otorisasi');
+      showToast('Permohonan reset password dihapus.', 'warn');
+    }
+
     function openUserFormModal(userId = null) {
       const u = userId ? db.users.find(x => x.id === userId) : null;
       const box = document.getElementById('global-modal-box');
       box.innerHTML = `
         <div class="modal-head">
-          <h3>${u ? 'Edit Izin & Reset Sandi Pengguna' : 'Beri Izin Pengguna / Guru Baru'}</h3>
+          <h3>${u ? 'Edit Akun & Password Pengguna' : 'Tambah Akun Pengguna / Guru / Tamu'}</h3>
           <button type="button" class="modal-close" onclick="closeModal()">✕</button>
         </div>
         <form onsubmit="saveUserAccount(event, '${u ? u.id : ''}')" class="form-grid">
@@ -2723,6 +3007,7 @@
             <select id="uf-role" class="form-control">
               <option value="Wali Kelas" ${u && u.role === 'Wali Kelas' ? 'selected' : ''}>Wali Kelas</option>
               <option value="Guru Mapel" ${u && u.role === 'Guru Mapel' ? 'selected' : ''}>Guru Mapel</option>
+              <option value="Guru / Tamu" ${u && u.role === 'Guru / Tamu' ? 'selected' : ''}>Guru / Tamu</option>
             </select>
           </div>
           <div class="form-group">
@@ -2734,8 +3019,8 @@
             <input type="text" id="uf-user" class="form-control" required value="${u ? escapeHTML(u.username) : ''}" placeholder="Username unik" />
           </div>
           <div class="form-group">
-            <label>Password ${u ? '(Kosongkan jika tetap)' : '*'}</label>
-            <input type="password" id="uf-pass" class="form-control" ${u ? '' : 'required'} placeholder="Minimal 6 karakter" />
+            <label>Password Login *</label>
+            <input type="text" id="uf-pass" class="form-control" required value="${u ? escapeHTML(u.password) : '123456'}" placeholder="Password yang terlihat di Ruang Rahasia" />
           </div>
           <div class="form-group">
             <label>Status Izin Masuk</label>
@@ -2746,7 +3031,7 @@
           </div>
           <div class="form-group full" style="flex-direction:row; justify-content:flex-end; gap:8px; margin-top:8px;">
             <button type="button" class="btn btn-slate" onclick="closeModal()">Batal</button>
-            <button type="submit" class="btn btn-maroon">Simpan Izin Pengguna</button>
+            <button type="submit" class="btn btn-maroon">Simpan Akun Pengguna</button>
           </div>
         </form>
       `;
@@ -2760,7 +3045,7 @@
       const role = document.getElementById('uf-role').value;
       const kelas = document.getElementById('uf-kelas').value.trim();
       const username = document.getElementById('uf-user').value.trim();
-      const password = document.getElementById('uf-pass').value;
+      const password = document.getElementById('uf-pass').value.trim();
       const allowed = document.getElementById('uf-allowed').value === 'true';
 
       if (
@@ -2786,11 +3071,11 @@
             role,
             kelas,
             username,
-            password: password ? password : db.users[idx].password,
+            password,
             allowed
           };
         }
-        showToast(`Data & izin akses ${fullName} berhasil diperbarui!`);
+        showToast(`Akun ${fullName} berhasil diperbarui!`);
       } else {
         db.users.push({
           id: 'usr-' + Date.now(),
@@ -2802,7 +3087,7 @@
           password,
           allowed
         });
-        showToast(`Izin akses diberikan kepada ${fullName}!`);
+        showToast(`Akun baru ${fullName} berhasil ditambahkan!`);
       }
 
       saveDB();
@@ -2826,16 +3111,142 @@
       showToast('Akun pengguna telah dihapus oleh Pengembang.', 'warn');
     }
 
+    function openSchoolItemModal(schoolId = null) {
+      const s = schoolId ? (db.schoolsList || []).find(x => x.id === schoolId) : null;
+      const box = document.getElementById('global-modal-box');
+      box.innerHTML = `
+        <div class="modal-head">
+          <h3>${s ? 'Edit Identitas & Nama Sekolah' : 'Tambah Satuan Pendidikan Baru'}</h3>
+          <button type="button" class="modal-close" onclick="closeModal()">✕</button>
+        </div>
+        <form onsubmit="saveSchoolItemForm(event, '${s ? s.id : ''}')" class="form-grid">
+          <div class="form-group full">
+            <label>Nama Sekolah (Bebas Sesuai Permintaan) *</label>
+            <input type="text" id="si-nama" class="form-control" required value="${s ? escapeHTML(s.nama) : ''}" placeholder="Contoh: SD NEGERI 01 PERCONTOHAN" />
+          </div>
+          <div class="form-group">
+            <label>NPSN *</label>
+            <input type="text" id="si-npsn" class="form-control" required value="${s ? escapeHTML(s.npsn) : '10200001'}" />
+          </div>
+          <div class="form-group">
+            <label>Alamat Sekolah *</label>
+            <input type="text" id="si-alamat" class="form-control" required value="${s ? escapeHTML(s.alamat) : 'Jl. Pendidikan No. 1'}" />
+          </div>
+          <div class="form-group">
+            <label>Desa / Kelurahan</label>
+            <input type="text" id="si-desa" class="form-control" value="${s ? escapeHTML(s.desa) : ''}" />
+          </div>
+          <div class="form-group">
+            <label>Kecamatan</label>
+            <input type="text" id="si-kec" class="form-control" value="${s ? escapeHTML(s.kecamatan) : ''}" />
+          </div>
+          <div class="form-group">
+            <label>Kabupaten / Kota</label>
+            <input type="text" id="si-kab" class="form-control" value="${s ? escapeHTML(s.kabupaten) : ''}" />
+          </div>
+          <div class="form-group">
+            <label>Provinsi</label>
+            <input type="text" id="si-prov" class="form-control" value="${s ? escapeHTML(s.provinsi) : 'Sumatera Utara'}" />
+          </div>
+          <div class="form-group">
+            <label>Nama Kepala Sekolah *</label>
+            <input type="text" id="si-kepsek" class="form-control" required value="${s ? escapeHTML(s.kepsek) : ''}" />
+          </div>
+          <div class="form-group">
+            <label>NIP Kepala Sekolah</label>
+            <input type="text" id="si-nip-kepsek" class="form-control" value="${s ? escapeHTML(s.nipKepsek) : ''}" />
+          </div>
+          <div class="form-group">
+            <label>Nama Wali Kelas *</label>
+            <input type="text" id="si-wali" class="form-control" required value="${s ? escapeHTML(s.walikelas) : ''}" />
+          </div>
+          <div class="form-group">
+            <label>NIP Wali Kelas</label>
+            <input type="text" id="si-nip-wali" class="form-control" value="${s ? escapeHTML(s.nipWalikelas) : ''}" />
+          </div>
+          <div class="form-group full" style="flex-direction:row; justify-content:flex-end; gap:8px; margin-top:8px;">
+            <button type="button" class="btn btn-slate" onclick="closeModal()">Batal</button>
+            <button type="submit" class="btn btn-maroon">Simpan Nama Sekolah</button>
+          </div>
+        </form>
+      `;
+      document.getElementById('global-modal').classList.remove('hidden');
+    }
+
+    function saveSchoolItemForm(e, editId) {
+      e.preventDefault();
+      if (!db.schoolsList) db.schoolsList = [];
+      const dataObj = {
+        id: editId || 'sch-' + Date.now(),
+        nama: document.getElementById('si-nama').value.trim().toUpperCase(),
+        npsn: document.getElementById('si-npsn').value.trim(),
+        alamat: document.getElementById('si-alamat').value.trim(),
+        desa: document.getElementById('si-desa').value.trim(),
+        kecamatan: document.getElementById('si-kec').value.trim(),
+        kabupaten: document.getElementById('si-kab').value.trim(),
+        provinsi: document.getElementById('si-prov').value.trim(),
+        kepsek: document.getElementById('si-kepsek').value.trim(),
+        nipKepsek: document.getElementById('si-nip-kepsek').value.trim(),
+        walikelas: document.getElementById('si-wali').value.trim(),
+        nipWalikelas: document.getElementById('si-nip-wali').value.trim(),
+        kelas: db.school.kelas || 'Kelas IV (Empat)',
+        fase: db.school.fase || 'B',
+        tahunPelajaran: db.school.tahunPelajaran || '2025/2026',
+        tanggalRapor: db.school.tanggalRapor || '20 Juni 2026'
+      };
+
+      if (editId) {
+        const idx = db.schoolsList.findIndex(x => x.id === editId);
+        if (idx !== -1) db.schoolsList[idx] = { ...db.schoolsList[idx], ...dataObj };
+        if (db.activeSchoolId === editId) syncActiveSchoolObject(editId);
+        showToast(`Data sekolah ${dataObj.nama} diperbarui!`);
+      } else {
+        db.schoolsList.push(dataObj);
+        syncActiveSchoolObject(dataObj.id);
+        showToast(`Sekolah baru ${dataObj.nama} ditambahkan & diaktifkan!`);
+      }
+
+      saveDB();
+      renderLoginSchoolDropdown();
+      renderSchoolCirclePhoto();
+      const sbName = document.getElementById('sb-school-name');
+      if (sbName) sbName.textContent = db.school.nama;
+      closeModal();
+      switchTab('otorisasi');
+    }
+
+    function activateSchoolById(schoolId) {
+      syncActiveSchoolObject(schoolId);
+      renderLoginSchoolDropdown();
+      renderSchoolCirclePhoto();
+      const sbName = document.getElementById('sb-school-name');
+      if (sbName) sbName.textContent = db.school.nama;
+      switchTab('otorisasi');
+      showToast(`Sekolah aktif diganti menjadi ${db.school.nama}!`);
+    }
+
+    function deleteSchoolItem(schoolId) {
+      if (!db.schoolsList || db.schoolsList.length <= 1) return;
+      db.schoolsList = db.schoolsList.filter(s => s.id !== schoolId);
+      if (db.activeSchoolId === schoolId) {
+        syncActiveSchoolObject(db.schoolsList[0].id);
+      }
+      saveDB();
+      renderLoginSchoolDropdown();
+      switchTab('otorisasi');
+      showToast('Sekolah dihapus dari daftar.', 'warn');
+    }
+
     function updateDeveloperPassword(e) {
       e.preventDefault();
       const nu = document.getElementById('dev-new-user').value.trim();
       const nm = document.getElementById('dev-new-master').value.trim();
-      const np = document.getElementById('dev-new-pass').value;
+      const np = document.getElementById('dev-new-pass').value.trim();
       if (nu) db.developer.username = nu;
       if (nm) db.developer.masterKey = nm;
       if (np) {
-        if (np.length < 6) {
-          showToast('Kata sandi baru minimal 6 karakter.', 'err');
+        if (np.length < 4) {
+          showToast('Password baru minimal 4 karakter.', 'err');
           return;
         }
         db.developer.password = np;
@@ -2857,8 +3268,10 @@
       populateInitialSampleGrades(fresh);
       db = fresh;
       saveDB();
+      renderTwhLogo();
       renderErapor3DLogo();
       renderSchoolCirclePhoto();
+      renderLoginSchoolDropdown();
       switchTab('otorisasi');
       showToast('Seluruh data aplikasi dikembalikan ke pengaturan awal.', 'warn');
     }
@@ -2878,16 +3291,16 @@
               <div style="width:104px; height:104px; border-radius:50%; border:4px solid #7b262f; overflow:hidden; flex-shrink:0; background:#f3f4f6; display:flex; align-items:center; justify-content:center; text-align:center;">
                 ${s.customPhoto
                   ? `<img src="${escapeHTML(s.customPhoto)}" style="width:100%; height:100%; object-fit:cover;" />`
-                  : `<span style="font-size:11px; font-weight:700; color:#4b5563; padding:8px;">Tampilan Default Gedung SD</span>`}
+                  : `<span style="font-size:11px; font-weight:700; color:#4b5563; padding:8px;">Belum Ada Foto Gedung</span>`}
               </div>
               <div style="display:flex; flex-direction:column; gap:8px;">
-                <p style="font-size:12px; color:#4b5563;">Unggah foto asli gedung sekolah Anda untuk mengganti gambar lingkaran di halaman masuk (tersimpan otomatis di browser).</p>
+                <p style="font-size:12px; color:#4b5563;">Unggah foto asli gedung sekolah Anda untuk ditampilkan di dalam lingkaran halaman masuk.</p>
                 <div style="display:flex; flex-wrap:wrap; gap:8px;">
                   <label class="btn btn-sm btn-maroon" style="cursor:pointer;">
                     📷 Pilih Foto Gedung Sekolah
                     <input type="file" accept="image/*" class="hidden" onchange="handleDirectSchoolPhoto(event)" />
                   </label>
-                  ${s.customPhoto ? `<button type="button" class="btn btn-sm btn-red" onclick="clearSchoolPhoto()">Kembalikan Default</button>` : ''}
+                  ${s.customPhoto ? `<button type="button" class="btn btn-sm btn-red" onclick="clearSchoolPhoto()">Hapus Foto</button>` : ''}
                 </div>
               </div>
             </div>
@@ -2895,7 +3308,7 @@
 
           <div class="card" style="margin-bottom:0;">
             <div class="card-header">
-              <h3>2. Logo 3D e-Rapor SD (Panel Kiri Tengah)</h3>
+              <h3>2. Logo e-Rapor SD &amp; Tut Wuri Handayani</h3>
             </div>
             <div style="display:flex; align-items:center; gap:16px;">
               <div style="width:124px; height:104px; border-radius:10px; border:2px dashed #d1d5db; overflow:hidden; flex-shrink:0; background:#f9fafb; display:flex; align-items:center; justify-content:center; text-align:center; padding:6px;">
@@ -2904,13 +3317,17 @@
                   : `<span style="font-size:11px; font-weight:700; color:#4b5563;">Logo Vektor 3D Bawaan</span>`}
               </div>
               <div style="display:flex; flex-direction:column; gap:8px;">
-                <p style="font-size:12px; color:#4b5563;">Secara default menggunakan logo vektor 3D presisi e-Rapor SD, atau unggah gambar logo kustom.</p>
+                <p style="font-size:12px; color:#4b5563;">Ganti logo 3D e-Rapor SD atau logo Tut Wuri Handayani di header sesuai kebutuhan.</p>
                 <div style="display:flex; flex-wrap:wrap; gap:8px;">
                   <label class="btn btn-sm btn-maroon" style="cursor:pointer;">
-                    🖼️ Unggah Gambar Logo
+                    🖼️ Logo e-Rapor
                     <input type="file" accept="image/*" class="hidden" onchange="handleDirectLogoPhoto(event)" />
                   </label>
-                  ${s.customLogo ? `<button type="button" class="btn btn-sm btn-red" onclick="clearLogoPhoto()">Kembalikan Logo 3D</button>` : ''}
+                  <label class="btn btn-sm btn-slate" style="cursor:pointer;">
+                    🏛️ Logo TWH
+                    <input type="file" accept="image/*" class="hidden" onchange="handleDirectTwhLogo(event)" />
+                  </label>
+                  ${s.customLogo ? `<button type="button" class="btn btn-sm btn-red" onclick="clearLogoPhoto()">Reset Logo</button>` : ''}
                 </div>
               </div>
             </div>
@@ -2919,7 +3336,7 @@
 
         <div class="card">
           <div class="card-header">
-            <h3>3. Identitas Satuan Pendidikan, Kepala Sekolah &amp; Wali Kelas</h3>
+            <h3>3. Identitas Satuan Pendidikan Aktif (Dapat Diganti Sesuai Sekolah Anda)</h3>
           </div>
           <form onsubmit="saveSekolahForm(event)" class="form-grid">
             <div class="form-group">
@@ -2929,10 +3346,6 @@
             <div class="form-group">
               <label>NPSN *</label>
               <input type="text" id="sc-npsn" class="form-control" required value="${escapeHTML(s.npsn)}" />
-            </div>
-            <div class="form-group">
-              <label>Teks Papan Nama Gedung di Ilustrasi</label>
-              <input type="text" id="sc-banner" class="form-control" value="${escapeHTML(s.bannerBoardText || 'SD HARAPAN BANGSA')}" />
             </div>
             <div class="form-group">
               <label>Alamat Jalan Sekolah *</label>
@@ -2991,7 +3404,7 @@
               <input type="text" id="sc-tgl" class="form-control" value="${escapeHTML(s.tanggalRapor)}" />
             </div>
             <div class="form-group full" style="margin-top:6px;">
-              <button type="submit" class="btn btn-maroon" style="width:fit-content;">💾 Simpan Data Sekolah</button>
+              <button type="submit" class="btn btn-maroon" style="width:fit-content;">💾 Simpan Identitas Sekolah</button>
             </div>
           </form>
         </div>
@@ -3003,22 +3416,23 @@
       saveDB();
       renderSchoolCirclePhoto();
       switchTab('foto_logo');
-      showToast('Foto gedung sekolah dikembalikan ke tampilan default.', 'warn');
+      showToast('Foto gedung sekolah dihapus.', 'warn');
     }
 
     function clearLogoPhoto() {
       db.school.customLogo = '';
+      db.school.customTwhLogo = '';
       saveDB();
+      renderTwhLogo();
       renderErapor3DLogo();
       switchTab('foto_logo');
-      showToast('Logo dikembalikan ke logo vektor 3D bawaan.', 'warn');
+      showToast('Logo dikembalikan ke vektor bawaan.', 'warn');
     }
 
     function saveSekolahForm(e) {
       e.preventDefault();
-      db.school.nama = document.getElementById('sc-nama').value.trim();
+      db.school.nama = document.getElementById('sc-nama').value.trim().toUpperCase();
       db.school.npsn = document.getElementById('sc-npsn').value.trim();
-      db.school.bannerBoardText = document.getElementById('sc-banner').value.trim();
       db.school.alamat = document.getElementById('sc-alamat').value.trim();
       db.school.desa = document.getElementById('sc-desa').value.trim();
       db.school.kecamatan = document.getElementById('sc-kec').value.trim();
@@ -3032,10 +3446,36 @@
       db.school.fase = document.getElementById('sc-fase').value;
       db.school.tahunPelajaran = document.getElementById('sc-tp').value.trim();
       db.school.tanggalRapor = document.getElementById('sc-tgl').value.trim();
+
+      if (db.schoolsList && db.activeSchoolId) {
+        const idx = db.schoolsList.findIndex(x => x.id === db.activeSchoolId);
+        if (idx !== -1) {
+          db.schoolsList[idx] = {
+            ...db.schoolsList[idx],
+            nama: db.school.nama,
+            npsn: db.school.npsn,
+            alamat: db.school.alamat,
+            desa: db.school.desa,
+            kecamatan: db.school.kecamatan,
+            kabupaten: db.school.kabupaten,
+            provinsi: db.school.provinsi,
+            kepsek: db.school.kepsek,
+            nipKepsek: db.school.nipKepsek,
+            walikelas: db.school.walikelas,
+            nipWalikelas: db.school.nipWalikelas,
+            kelas: db.school.kelas,
+            fase: db.school.fase,
+            tahunPelajaran: db.school.tahunPelajaran,
+            tanggalRapor: db.school.tanggalRapor
+          };
+        }
+      }
+
       saveDB();
-      document.getElementById('sb-school-name').textContent = db.school.nama;
+      renderLoginSchoolDropdown();
       renderSchoolCirclePhoto();
-      showToast('Data sekolah berhasil disimpan!');
+      document.getElementById('sb-school-name').textContent = db.school.nama;
+      showToast('Identitas sekolah berhasil disimpan!');
     }
 
     // =========================================================================
@@ -3122,7 +3562,7 @@
           </div>
           <div class="form-group">
             <label>Tempat, Tanggal Lahir *</label>
-            <input type="text" id="st-ttl" class="form-control" required value="${s ? escapeHTML(s.ttl) : 'Perbaungan, '}" />
+            <input type="text" id="st-ttl" class="form-control" required value="${s ? escapeHTML(s.ttl) : ''}" />
           </div>
           <div class="form-group">
             <label>Jenis Kelamin</label>
@@ -3145,7 +3585,7 @@
           </div>
           <div class="form-group full">
             <label>Alamat Peserta Didik</label>
-            <input type="text" id="st-alamat" class="form-control" value="${s ? escapeHTML(s.alamat) : 'Perbaungan'}" />
+            <input type="text" id="st-alamat" class="form-control" value="${s ? escapeHTML(s.alamat) : ''}" />
           </div>
           <div class="form-group">
             <label>Nama Ayah</label>
@@ -3873,7 +4313,7 @@
 
             <p>
               <strong>1. Ketentuan Otorisasi Penggunaan:</strong><br/>
-              Aplikasi ini dikembangkan dan dikelola langsung oleh <strong>Abdul Patah Haris, S.Pd.I, Gr</strong>. Seluruh pemberian izin pengguna baru maupun pencabutan akses diatur secara terpusat melalui <em>Ruang Rahasia Pengembang</em>. Calon pengguna wajib menghubungi pengembang terlebih dahulu agar diberikan izin menggunakan aplikasi. Tidak ada peran Administrator Sekolah.
+              Aplikasi ini dikembangkan dan dikelola langsung oleh <strong>Abdul Patah Haris, S.Pd.I, Gr</strong>. Seluruh pemberian izin pengguna baru, tampilan kredensial akun, reset password, maupun pengaturan daftar sekolah diatur secara terpusat melalui <em>Ruang Rahasia Pengembang</em>. Tidak ada peran Administrator Sekolah.
             </p>
 
             <p>
@@ -3908,9 +4348,16 @@
       }
       if (!db.developer.masterKey) db.developer.masterKey = 'HARIS2025';
       if (!db.loginLogs) db.loginLogs = [];
+      if (!db.resetRequests) db.resetRequests = [];
+      if (!db.schoolsList || !db.schoolsList.length) {
+        db.schoolsList = getDefaultData().schoolsList;
+        db.activeSchoolId = db.schoolsList[0].id;
+      }
 
+      renderTwhLogo();
       renderErapor3DLogo();
       renderSchoolCirclePhoto();
+      renderLoginSchoolDropdown();
 
       // Pintasan keyboard rahasia di halaman login: Ctrl + Shift + H atau Alt + Shift + H
       window.addEventListener('keydown', e => {
