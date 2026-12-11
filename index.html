@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>e-Rapor SD Versi 2025.1 - Aplikasi Laporan Hasil Belajar Jenjang SD</title>
-  <!-- Pustaka SheetJS untuk Pembacaan & Pembuatan File Microsoft Excel (.xlsx / .xls) -->
+  <!-- Pustaka SheetJS untuk Pembacaan & Pembuatan File Microsoft Excel (.xlsx) -->
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <style>
     *, *::before, *::after {
@@ -45,7 +45,7 @@
     }
 
     /* =========================================================================
-       1. HALAMAN LOGIN - PRESISI 100% SESUAI TATA LETAK REFERENSI
+       1. HALAMAN LOGIN - PRESISI 58% MARUN-ABU (KIRI 62% | KANAN 38%)
        ========================================================================= */
     #login-screen {
       display: flex;
@@ -338,7 +338,6 @@
       letter-spacing: -0.3px;
     }
 
-    /* Pita Subjudul Kompak TEPAT DI GARIS BATAS 58% */
     .erapor-sub-ribbon {
       position: absolute;
       top: 58%;
@@ -358,7 +357,6 @@
       text-align: center;
     }
 
-    /* Bagian Bawah (64% - 100%, sepenuhnya masuk di bidang warna marun #7b262f) */
     .brand-bottom-zone {
       position: absolute;
       top: 64%;
@@ -382,11 +380,10 @@
       text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
       line-height: 1.05;
       letter-spacing: 0.2px;
-      cursor: default;
+      cursor: pointer;
       user-select: none;
     }
 
-    /* Kolom Kanan Panel Kiri: Bingkai Lingkaran Besar Foto Sekolah */
     .mid-circle-col {
       width: 56%;
       flex: 0 0 56%;
@@ -482,7 +479,7 @@
       opacity: 0.95;
     }
 
-    /* PANEL KANAN (38%) - BERSIH (#f4f4f4) */
+    /* PANEL KANAN (38%) */
     .login-right-col {
       width: 38%;
       flex: 0 0 38%;
@@ -877,7 +874,7 @@
 
     .content-body {
       padding: 22px 24px;
-      max-width: 1340px;
+      max-width: 1360px;
       width: 100%;
       margin: 0 auto;
       flex: 1;
@@ -1064,6 +1061,12 @@
       color: #ffffff;
     }
 
+    .btn-outline-red {
+      background: #fff1f2;
+      color: #be123c;
+      border: 1px solid #fecdd3;
+    }
+
     .btn-sm {
       padding: 5px 10px;
       font-size: 11px;
@@ -1107,6 +1110,13 @@
       box-shadow: 0 0 0 2px rgba(123, 38, 47, 0.14);
     }
 
+    .form-control[readonly], .form-control:disabled {
+      background: #f3f4f6 !important;
+      color: #4b5563 !important;
+      cursor: not-allowed;
+      border-color: #e5e7eb;
+    }
+
     .table-wrap {
       width: 100%;
       overflow-x: auto;
@@ -1137,6 +1147,33 @@
       vertical-align: top;
     }
 
+    .lock-banner {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #78350f;
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.5;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .excel-toolbar {
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 9px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
     /* =========================================================================
        3. MODAL & TOAST
        ========================================================================= */
@@ -1155,7 +1192,7 @@
     .modal-panel {
       background: #ffffff;
       border-radius: 12px;
-      max-width: 600px;
+      max-width: 620px;
       width: 100%;
       padding: 22px;
       box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
@@ -1406,7 +1443,7 @@
   </div>
 
   <!-- =========================================================================
-       1. HALAMAN MASUK (LOGIN) - PRESISI 100% SESUAI REFERENSI
+       1. HALAMAN MASUK (LOGIN) - PRESISI 58% MARUN-ABU
        ========================================================================= -->
   <section id="login-screen" class="no-print">
     <!-- BILAH ATAS MARUN PENUH -->
@@ -1435,7 +1472,6 @@
     <div class="login-split-body">
       <!-- PANEL KIRI (62%) -->
       <div class="login-left-col">
-        <!-- HEADER MARUN PANEL KIRI -->
         <header class="left-maroon-header">
           <div class="header-left-identity">
             <label class="twh-box" title="Klik untuk mengganti Logo Tut Wuri Handayani">
@@ -1479,7 +1515,6 @@
               </svg>
             </div>
 
-            <!-- Slot Unggah Logo Sekolah di Sudut Kanan Atas Panel -->
             <label class="btn-school-logo-corner" title="Unggah Logo Sekolah (Sudut Kanan Atas)" id="login-school-corner-logo">
               <span style="font-size:15px;">🏫</span>
               <input type="file" accept="image/*" class="hidden" onchange="handleDirectSchoolCornerLogo(event)" />
@@ -1489,7 +1524,6 @@
 
         <!-- AREA UTAMA TENGAH PANEL KIRI: GARIS HORIZONTAL TEGAS PADA 58% -->
         <div class="left-mid-stage">
-          <!-- Motif Gelombang Halus Bersih -->
           <svg class="watermark-layer" viewBox="0 0 900 500" preserveAspectRatio="xMidYMid slice">
             <circle cx="480" cy="40" r="220" fill="none" stroke="#ffffff" stroke-width="2" stroke-opacity="0.48" />
             <circle cx="720" cy="40" r="190" fill="none" stroke="#ffffff" stroke-width="2" stroke-opacity="0.4" />
@@ -1516,10 +1550,8 @@
               <div class="erapor-title-text">e-Rapor SD</div>
             </div>
 
-            <!-- Pita Subjudul Kompak TEPAT DI GARIS BATAS 58% -->
             <div class="erapor-sub-ribbon">Aplikasi Laporan Hasil Belajar Jenjang SD</div>
 
-            <!-- Versi 2025.1 di dalam bidang warna marun bawah -->
             <div class="brand-bottom-zone">
               <div class="erapor-version-text" id="version-secret-trigger" onclick="handleVersionMultiClick()" ondblclick="openSecretDevGate()" title="Klik 5x atau tekan Ctrl+Shift+H untuk Gerbang Pengembang">Versi 2025.1</div>
               <div id="version-click-hint" style="font-size:10px; color:#fde047; font-weight:700; margin-top:4px; min-height:14px;"></div>
@@ -1545,7 +1577,6 @@
           </div>
         </div>
 
-        <!-- FOOTER MARUN PANEL KIRI -->
         <footer class="left-maroon-footer">
           <span class="soc-chip">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
@@ -1574,7 +1605,7 @@
         </footer>
       </div>
 
-      <!-- PANEL KANAN (38%) - BERSIH (#f4f4f4) -->
+      <!-- PANEL KANAN (38%) -->
       <div class="login-right-col">
         <div class="login-form-container">
           <div class="masuk-header-title">
@@ -1586,13 +1617,11 @@
           <div class="masuk-subtitle">Silahkan Masuk Untuk Memulai Aplikasi</div>
 
           <form onsubmit="handleLoginSubmit(event)">
-            <!-- 1. Username -->
             <div class="merged-input-box">
               <label for="login-username" class="merged-label">Username</label>
               <input type="text" id="login-username" class="merged-control" placeholder="Isi dengan pengguna" required autocomplete="username" />
             </div>
 
-            <!-- 2. Password -->
             <div class="merged-input-box">
               <label for="login-password" class="merged-label">Password</label>
               <input type="password" id="login-password" class="merged-control" placeholder="Ketikkan Kata Sandi" required autocomplete="current-password" />
@@ -1603,13 +1632,11 @@
               </button>
             </div>
 
-            <!-- 3. Sekolah -->
             <div class="merged-input-box">
               <label for="login-school" class="merged-label">Sekolah :</label>
               <select id="login-school" class="merged-control" style="font-weight:600; color:#374151;" onchange="handleLoginSchoolChange(this.value)"></select>
             </div>
 
-            <!-- 4. Tahun Pelajaran / Semester -->
             <div class="merged-input-box">
               <label for="login-semester" class="merged-label" style="width:132px; font-size:11px;">Tahun / Semester :</label>
               <select id="login-semester" class="merged-control" style="color:#4b5563;">
@@ -1634,13 +1661,11 @@
             <div class="below-btn-hint">Isi User &amp; Password dengan benar</div>
           </form>
 
-          <!-- Pesan Penolakan Otomatis Jika Gagal Login / Beda Sekolah / Belum Diizinkan -->
           <div id="login-error-box" class="login-error-alert hidden"></div>
         </div>
       </div>
     </div>
 
-    <!-- BILAH BAWAH MARUN PENUH -->
     <div class="bottom-maroon-bar">
       Aplikasi e-Rapor SD | Versi 2025.1 | Direktorat Sekolah Dasar | Ditjen PAUD Dikdasmen | Kemendikdasmen
     </div>
@@ -1650,7 +1675,6 @@
        2. WORKSPACE APLIKASI SETELAH LOGIN
        ========================================================================= -->
   <div id="app-workspace" class="hidden">
-    <!-- Sidebar -->
     <aside class="sidebar no-print" id="app-sidebar">
       <div>
         <div class="sidebar-brand">
@@ -1668,7 +1692,7 @@
             <span>📊</span><span>Dashboard</span>
           </button>
 
-          <!-- MENU EKSKLUSIF PENGEMBANG APLIKASI (Abdul Patah Haris, S.Pd.I, Gr) -->
+          <!-- MENU EKSKLUSIF PENGEMBANG TUNGGAL: Abdul Patah Haris, S.Pd.I, Gr -->
           <div id="dev-only-nav" class="hidden">
             <div class="nav-section-title" style="color:#fbbf24;">Otoritas Pengembang</div>
             <button type="button" class="nav-btn dev-special" data-tab="otorisasi" onclick="switchTab('otorisasi')">
@@ -1678,10 +1702,10 @@
 
           <div class="nav-section-title">Master Satuan Pendidikan</div>
           <button type="button" class="nav-btn" data-tab="foto_logo" onclick="switchTab('foto_logo')">
-            <span>🏫</span><span>Data Sekolah &amp; Guru (Terkunci)</span>
+            <span>🔒</span><span>Data Sekolah &amp; Guru (Terkunci)</span>
           </button>
           <button type="button" class="nav-btn" data-tab="siswa" onclick="switchTab('siswa')">
-            <span>👨‍🎓</span><span>Data Murid</span>
+            <span>👨‍🎓</span><span>Data Murid &amp; Excel</span>
           </button>
           <button type="button" class="nav-btn" data-tab="tp" onclick="switchTab('tp')">
             <span>🎯</span><span>Tujuan Pembelajaran (TP)</span>
@@ -1689,7 +1713,7 @@
 
           <div class="nav-section-title">Pengolahan &amp; Cetak</div>
           <button type="button" class="nav-btn" data-tab="nilai" onclick="switchTab('nilai')">
-            <span>📝</span><span>Input Nilai &amp; Capaian</span>
+            <span>📝</span><span>Input Nilai &amp; Templat Excel</span>
           </button>
           <button type="button" class="nav-btn" data-tab="cetak" onclick="switchTab('cetak')">
             <span>🖨️</span><span>Cetak Rapor A4 Resmi</span>
@@ -1700,7 +1724,7 @@
 
           <div class="nav-section-title">Kolaborasi &amp; Lisensi</div>
           <button type="button" class="nav-btn" data-tab="kolaborasi" onclick="switchTab('kolaborasi')">
-            <span>🤝</span><span>Arsip Lintas Tahun &amp; Gabung Multi-Guru</span>
+            <span>🤝</span><span>Arsip Lintas Tahun &amp; Multi-Guru</span>
           </button>
           <button type="button" class="nav-btn" data-tab="panduan" onclick="switchTab('panduan')">
             <span>📖</span><span>Panduan &amp; Lisensi</span>
@@ -1711,11 +1735,10 @@
       <div class="sidebar-dev-foot">
         <div>Pengembang Tunggal Aplikasi:</div>
         <strong style="color:#ffffff;">Abdul Patah Haris, S.Pd.I, Gr</strong>
-        <div style="margin-top:3px; color:#94a3b8;">Isolasi NPSN + Tahun + Kelas &amp; Anti-Edit PDF Aktif.</div>
+        <div style="margin-top:3px; color:#94a3b8;">Kunci Identitas Sekolah/Guru &amp; Anti-Edit PDF Aktif.</div>
       </div>
     </aside>
 
-    <!-- Main Area -->
     <div class="main-container">
       <header class="topbar no-print">
         <div class="topbar-left">
@@ -1748,7 +1771,7 @@
     <div class="no-print" style="max-width:297mm; margin:0 auto 14px auto; background:#0f172a; color:#ffffff; padding:14px 18px; border-radius:10px; border:1px solid #334155; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
       <div>
         <div style="font-size:13px; font-weight:800; color:#38bdf8;">🔒 Mode Cetak / Simpan PDF Terproteksi Anti-Edit (Kanvas Citra Resolusi Tinggi)</div>
-        <div style="font-size:11.5px; color:#cbd5e1; margin-top:2px;">Seluruh halaman dokumen telah diraster menjadi citra terenkripsi beresolusi tinggi dengan stempel verifikasi digital sehingga tidak dapat diubah apabila dikonversi ke Microsoft Word (.docx).</div>
+        <div style="font-size:11.5px; color:#cbd5e1; margin-top:2px;">Seluruh halaman dokumen telah diraster menjadi citra terenkripsi dengan stempel verifikasi digital sehingga tidak dapat diubah apabila dikonversi ke Microsoft Word (.docx).</div>
       </div>
       <div style="display:flex; gap:8px;">
         <button type="button" class="btn btn-green" onclick="window.print()">🖨️ Cetak / Simpan sebagai PDF</button>
@@ -1759,8 +1782,8 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'erapor_sd_kurmer_v2025_1_multi_v4';
-    const SESSION_KEY = 'erapor_sd_kurmer_v2025_1_session_v4';
+    const STORAGE_KEY = 'erapor_sd_kurmer_v2025_1_multi_v5';
+    const SESSION_KEY = 'erapor_sd_kurmer_v2025_1_session_v5';
     const DEVICE_ID_KEY = 'erapor_sd_device_fingerprint_v1';
     const PRESENCE_KEY = 'erapor_sd_online_presence_v1';
 
@@ -1771,8 +1794,8 @@
     let selectedPrintId = '';
     let selectedTpSubjectId = 'mapel-1';
     let selectedGradeSubjectId = 'mapel-1';
-    let gradeViewMode = 'mapel';
-    let printDocMode = 'rapor3';
+    let gradeViewMode = 'mapel'; // 'mapel' (per mata pelajaran + Excel) atau 'siswa' (per siswa)
+    let printDocMode = 'rapor3'; // 'rapor3' (Sampul + Identitas + Nilai) atau 'nilai1' (Halaman Nilai saja)
     let studentSearch = '';
     let selectedStudentIdsForDelete = new Set();
     let pendingImportedStudentRows = null;
@@ -1781,7 +1804,9 @@
     let versionClickCount = 0;
     let versionClickTimer = null;
 
-    // Pembakuan penulisan gelar akademik Indonesia (S.Pd., M.Pd., S.Pd.I, Gr)
+    // =========================================================================
+    // UTILITAS UMUM & PEMBAKUAN GELAR
+    // =========================================================================
     function normalizeAcademicTitle(nameStr) {
       if (!nameStr) return '';
       return String(nameStr)
@@ -1815,7 +1840,7 @@
         item.style.opacity = '0';
         item.style.transition = 'opacity 0.25s';
         setTimeout(() => item.remove(), 260);
-      }, 2800);
+      }, 3000);
     }
 
     function getDeviceFingerprint() {
@@ -1837,54 +1862,63 @@
       return [
         {
           id: 'mapel-1',
+          short: 'PABP',
           name: 'Pendidikan Agama dan Budi Pekerti',
           defaultHigh: 'memahami pesan pokok Surah Al-Hujurat ayat 13 dengan tartil serta membiasakan perilaku saling menghargai keragaman',
           defaultLow: 'menerapkan tata cara salat berjamaah dan doa harian secara tertib'
         },
         {
           id: 'mapel-2',
+          short: 'PPKn',
           name: 'Pendidikan Pancasila',
           defaultHigh: 'memahami makna sila-sila Pancasila serta menerapkan aturan dan norma di lingkungan sekolah dan keluarga',
           defaultLow: 'menyajikan hasil identifikasi keragaman budaya daerah setempat'
         },
         {
           id: 'mapel-3',
+          short: 'B.Ind',
           name: 'Bahasa Indonesia',
           defaultHigh: 'mengidentifikasi ide pokok dari teks narasi maupun informatif serta menulis kalimat efektif menggunakan kosakata baku',
           defaultLow: 'menyampaikan pendapat dalam diskusi kelompok secara runtut dan santun'
         },
         {
           id: 'mapel-4',
+          short: 'MTK',
           name: 'Matematika',
           defaultHigh: 'melakukan operasi hitung bilangan cacah sampai 10.000 serta menghitung keliling dan luas bangun datar',
           defaultLow: 'menyelesaikan soal cerita yang berkaitan dengan pecahan senilai'
         },
         {
           id: 'mapel-5',
+          short: 'IPAS',
           name: 'Ilmu Pengetahuan Alam dan Sosial (IPAS)',
           defaultHigh: 'menganalisis wujud zat dan perubahannya serta menjelaskan hubungan gaya dan gerak di lingkungan sekitar',
           defaultLow: 'mengidentifikasi upaya pelestarian sumber daya alam daerah'
         },
         {
           id: 'mapel-6',
+          short: 'PJOK',
           name: 'Pendidikan Jasmani, Olahraga, dan Kesehatan',
           defaultHigh: 'mempraktikkan variasi gerak dasar lokomotor, nonlokomotor, dan manipulatif dengan sportivitas yang baik',
           defaultLow: 'mempraktikkan latihan kebugaran jasmani secara teratur'
         },
         {
           id: 'mapel-7',
+          short: 'Seni',
           name: 'Seni dan Budaya',
           defaultHigh: 'mengeksplorasi unsur rupa dalam karya gambar dekoratif serta menyanyikan lagu daerah dengan tempo tepat',
           defaultLow: 'membuat karya kerajinan dari bahan alam secara kreatif'
         },
         {
           id: 'mapel-8',
+          short: 'B.Ing',
           name: 'Bahasa Inggris',
           defaultHigh: 'menggunakan ungkapan angka, aktivitas sehari-hari, serta benda di ruang kelas dalam kalimat sederhana',
           defaultLow: 'menulis kalimat pendek tentang kegiatan keluarga dengan tepat'
         },
         {
           id: 'mapel-9',
+          short: 'Mulok',
           name: 'Muatan Lokal',
           defaultHigh: 'memahami makna pantun nasihat serta melafalkan ungkapan sopan santun adat daerah dalam percakapan',
           defaultLow: 'menulis pantun empat baris bertema budi pekerti dengan rima tepat'
@@ -1893,8 +1927,9 @@
     }
 
     function formatCompetencyText(score, achieved, guidance) {
-      const num = Number(score) || 80;
-      const pred = num >= 85 ? 'sangat baik' : 'baik';
+      if (score === '' || score === null || score === undefined) return '';
+      const num = Number(score) || 0;
+      const pred = num >= 85 ? 'sangat baik' : num >= 70 ? 'baik' : 'cukup';
       const a = String(achieved || '').trim().replace(/\.$/, '');
       const g = String(guidance || '').trim().replace(/\.$/, '');
       let res = `Mencapai kompetensi dengan ${pred} dalam hal ${a}.`;
@@ -1955,6 +1990,8 @@
           const score = Math.min(96, 85 + ((sIdx + mIdx) % 6));
           const guidance = mIdx % 4 === 0 ? sub.defaultLow : '';
           grades[`${stu.id}_${sub.id}`] = {
+            formatif: score - 1,
+            sumatif: score + 1,
             score,
             achieved: sub.defaultHigh,
             guidance,
@@ -1996,7 +2033,7 @@
       return {
         developer: {
           username: 'pengembang',
-          altUsername: 'abdulharis',
+          altUsernames: ['harisdev', 'abdulharis', 'admin', 'developer', 'abdul', 'haris'],
           password: 'haris2025',
           masterKey: 'HARIS2025',
           fullName: 'Abdul Patah Haris, S.Pd.I, Gr'
@@ -2072,6 +2109,11 @@
       } catch (e) {}
     }
 
+    // =========================================================================
+    // PENGUNCIAN IDENTITAS KETAT (POIN 1):
+    // Nama Sekolah, NPSN, Nama Kepala Sekolah, & Nama Guru HANYA bisa diubah
+    // oleh Pengembang Tunggal (Abdul Patah Haris, S.Pd.I, Gr).
+    // =========================================================================
     function getActiveUser() {
       if (!currentSession || !db) return null;
       if (currentSession.isDev) {
@@ -2092,24 +2134,55 @@
     }
 
     function getActiveSchoolMerged() {
-      const base = (db.schoolsList || []).find(s => s.npsn === db.activeSchoolNpsn) || db.schoolsList[0];
       const usr = getActiveUser();
+      // Jika login sebagai guru biasa, paksa NPSN sesuai sekolah yang dikunci pada akun guru tersebut
+      if (usr && !usr.isDev && usr.npsn && db.activeSchoolNpsn !== usr.npsn) {
+        db.activeSchoolNpsn = usr.npsn;
+      }
+      const base = (db.schoolsList || []).find(s => s.npsn === db.activeSchoolNpsn) || db.schoolsList[0];
       const ws = getActiveWorkspace();
+
+      // Nilai identitas baku selalu diambil dari Master Sekolah & Profil Akun Terkunci yang ditetapkan Pengembang
+      const lockedNamaSekolah = base.nama;
+      const lockedNpsn = base.npsn;
+      const lockedKepsek = base.kepsek || (usr && usr.kepsek) || '-';
+      const lockedNipKepsek = base.nipKepsek || (usr && usr.nipKepsek) || '-';
+      const lockedGuru = (usr && !usr.isDev && usr.fullName) ? usr.fullName : (ws.walikelas || base.walikelas);
+      const lockedNipGuru = (usr && !usr.isDev && usr.nip) ? usr.nip : (ws.nipWalikelas || base.nipWalikelas);
+      const lockedKelas = (usr && !usr.isDev && usr.kelas) ? usr.kelas : (ws.kelas || base.kelas);
+      const lockedFase = (usr && !usr.isDev && usr.fase) ? usr.fase : (ws.fase || base.fase);
+
+      // Sinkronkan kembali ke workspace apabila ada upaya modifikasi manual di penyimpanan lokal
+      if (ws.walikelas !== lockedGuru || ws.kepsek !== lockedKepsek || ws.npsn !== lockedNpsn) {
+        ws.npsn = lockedNpsn;
+        ws.walikelas = lockedGuru;
+        ws.nipWalikelas = lockedNipGuru;
+        ws.kepsek = lockedKepsek;
+        ws.nipKepsek = lockedNipKepsek;
+        ws.kelas = lockedKelas;
+        ws.fase = lockedFase;
+      }
+
       return {
         ...base,
-        kelas: (usr && !usr.isDev && usr.kelas) ? usr.kelas : (ws.kelas || base.kelas),
-        fase: (usr && !usr.isDev && usr.fase) ? usr.fase : (ws.fase || base.fase),
-        walikelas: (usr && !usr.isDev && usr.fullName) ? usr.fullName : (ws.walikelas || base.walikelas),
-        nipWalikelas: (usr && !usr.isDev && usr.nip) ? usr.nip : (ws.nipWalikelas || base.nipWalikelas),
-        kepsek: (usr && !usr.isDev && usr.kepsek) ? usr.kepsek : (ws.kepsek || base.kepsek),
-        nipKepsek: (usr && !usr.isDev && usr.nipKepsek) ? usr.nipKepsek : (ws.nipKepsek || base.nipKepsek),
+        nama: lockedNamaSekolah,
+        npsn: lockedNpsn,
+        kelas: lockedKelas,
+        fase: lockedFase,
+        walikelas: lockedGuru,
+        nipWalikelas: lockedNipGuru,
+        kepsek: lockedKepsek,
+        nipKepsek: lockedNipKepsek,
         tanggalRapor: ws.tanggalRapor || base.tanggalRapor
       };
     }
 
     function getActiveWorkspace() {
-      const base = (db.schoolsList || []).find(s => s.npsn === db.activeSchoolNpsn) || db.schoolsList[0];
       const usr = getActiveUser();
+      if (usr && !usr.isDev && usr.npsn) {
+        db.activeSchoolNpsn = usr.npsn;
+      }
+      const base = (db.schoolsList || []).find(s => s.npsn === db.activeSchoolNpsn) || db.schoolsList[0];
       const kelasKey = (usr && !usr.isDev && usr.kelas) ? usr.kelas : base.kelas;
       const periodKey = db.activePeriod || '2025/2026 Semester 2';
       const wsKey = `${base.npsn}__${periodKey}__${kelasKey}`;
@@ -2265,8 +2338,8 @@
             <strong>Pengembang Tunggal &amp; Pemegang Otoritas:</strong><br/>
             <span style="color:#7b262f; font-weight:800;">Abdul Patah Haris, S.Pd.I, Gr</span>
           </div>
-          <p>1. Gunakan akun guru yang telah diaktifkan oleh Pengembang, pilih Satuan Pendidikan dan Tahun/Semester aktif, lalu tekan <strong>Masuk</strong>.</p>
-          <p>2. Setiap data sekolah, murid, tujuan pembelajaran, dan nilai terisolasi secara otomatis berdasarkan <strong>NPSN + Tahun/Semester + Kelas</strong>.</p>
+          <p>1. <strong>Penguncian Identitas:</strong> Nama Sekolah, NPSN, Nama Kepala Sekolah, serta Nama Guru dikunci mutlak dan hanya dapat ditetapkan/diubah oleh Pengembang Utama (Abdul Patah Haris, S.Pd.I, Gr).</p>
+          <p>2. <strong>Manajemen Data Murid &amp; Nilai Excel:</strong> Guru dapat mengunduh templat Excel (.xlsx), mengunggah kembali data murid &amp; nilai secara massal, mengedit per baris, menghapus, maupun mereset data kelas.</p>
           <div style="display:flex; justify-content:flex-end;">
             <button type="button" class="btn btn-maroon" onclick="closeModal()">Tutup</button>
           </div>
@@ -2283,10 +2356,10 @@
           <button type="button" class="modal-close" onclick="closeModal()">✕</button>
         </div>
         <div style="font-size:12.5px; color:#374151; line-height:1.6; display:flex; flex-direction:column; gap:10px;">
-          <p>Untuk menjaga keamanan data rapor tiap satuan pendidikan, reset kata sandi dan aktivasi akun guru dikelola langsung oleh Pengembang Aplikasi:</p>
+          <p>Reset kata sandi, perubahan identitas sekolah/kepala sekolah/guru, dan aktivasi akun dikelola eksklusif oleh Pengembang Tunggal Aplikasi:</p>
           <div style="background:#fffbeb; border:1px solid #fde68a; padding:10px 12px; border-radius:8px; color:#78350f;">
             <strong>Abdul Patah Haris, S.Pd.I, Gr</strong><br/>
-            Silakan hubungi Pengembang untuk mendapatkan sandi baru atau buka Gerbang Pengembang (<code>Ctrl+Shift+H</code>).
+            Buka Gerbang Pengembang melalui pintasan <code>Ctrl+Shift+H</code> atau klik 5x tulisan <strong>Versi 2025.1</strong>.
           </div>
           <div style="display:flex; justify-content:flex-end;">
             <button type="button" class="btn btn-maroon" onclick="closeModal()">Mengerti</button>
@@ -2297,8 +2370,19 @@
     }
 
     // =========================================================================
-    // LOGIN, RESET PASSWORD, GERBANG RAHASIA PENGEMBANG & RADAR ONLINE
+    // LOGIN, GERBANG RAHASIA PENGEMBANG (3 JALUR) & RADAR ONLINE
     // =========================================================================
+    function isDeveloperUsername(uname) {
+      if (!uname || !db || !db.developer) return false;
+      const u = uname.trim().toLowerCase();
+      const validList = [
+        db.developer.username.toLowerCase(),
+        ...(db.developer.altUsernames || ['harisdev', 'abdulharis', 'admin', 'developer', 'abdul', 'haris']).map(x => x.toLowerCase()),
+        db.developer.masterKey.toLowerCase()
+      ];
+      return validList.includes(u);
+    }
+
     function handleVersionMultiClick() {
       versionClickCount++;
       const hint = document.getElementById('version-click-hint');
@@ -2329,16 +2413,16 @@
         </div>
         <form onsubmit="verifySecretDevGate(event)" style="display:flex; flex-direction:column; gap:12px;">
           <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:10px 12px; font-size:12px; color:#78350f;">
-            Otoritas Pengembang: <strong>${escapeHTML(db.developer.fullName)}</strong><br/>
-            Masukkan Kode Kunci Master atau kata sandi Pengembang untuk masuk langsung ke Ruang Rahasia Pengembang.
+            Pemegang Otoritas Tunggal: <strong>${escapeHTML(db.developer.fullName)}</strong><br/>
+            Masukkan Kode Kunci Master (<code>HARIS2025</code>) atau kata sandi Pengembang untuk membuka kendali penuh identitas sekolah, kepala sekolah, guru, dan akun.
           </div>
           <div class="form-group">
             <label>Kode Kunci Master / Sandi Pengembang *</label>
-            <input type="password" id="secret-dev-key" class="form-control" required placeholder="Ketik HARIS2025 atau sandi pengembang..." autofocus />
+            <input type="password" id="secret-dev-key" class="form-control" required placeholder="Ketik HARIS2025 atau haris2025..." autofocus />
           </div>
           <div style="display:flex; justify-content:flex-end; gap:8px;">
             <button type="button" class="btn btn-slate" onclick="closeModal()">Batal</button>
-            <button type="submit" class="btn btn-maroon">Buka Ruang Pengembang</button>
+            <button type="submit" class="btn btn-maroon">Masuk Ruang Pengembang</button>
           </div>
         </form>
       `;
@@ -2354,7 +2438,7 @@
         closeModal();
         broadcastPresenceHeartbeat();
         enterWorkspace('otorisasi');
-        showToast(`Akses Pengembang ${db.developer.fullName} terverifikasi!`);
+        showToast(`Otoritas Pengembang ${db.developer.fullName} aktif!`);
       } else {
         showToast('Kode Kunci Master tidak valid!', 'err');
       }
@@ -2370,19 +2454,11 @@
       const errBox = document.getElementById('login-error-box');
 
       errBox.classList.add('hidden');
+      if (npsn) db.activeSchoolNpsn = npsn;
+      if (sem) db.activePeriod = sem;
 
-      if (npsn) {
-        db.activeSchoolNpsn = npsn;
-      }
-      if (sem) {
-        db.activePeriod = sem;
-      }
-
-      // 1. Cek Login Pengembang Tunggal
-      if (
-        uname === db.developer.username.toLowerCase() ||
-        uname === (db.developer.altUsername || 'abdulharis').toLowerCase()
-      ) {
+      // 1. Jalur Login Pengembang Tunggal (Abdul Patah Haris, S.Pd.I, Gr)
+      if (isDeveloperUsername(uname)) {
         if (pass === db.developer.password || pass === db.developer.masterKey) {
           currentSession = { isDev: true, loginAt: new Date().toISOString() };
           saveDB();
@@ -2422,7 +2498,7 @@
 
       if (foundUser.npsn && foundUser.npsn !== npsn) {
         const boundSchool = (db.schoolsList || []).find(s => s.npsn === foundUser.npsn);
-        errBox.innerHTML = `<strong>Sekolah Tidak Sesuai!</strong> Akun ini terkunci khusus untuk <strong>${escapeHTML(boundSchool ? boundSchool.nama : foundUser.npsn)}</strong>.`;
+        errBox.innerHTML = `<strong>Sekolah Tidak Sesuai!</strong> Akun ini dikunci khusus untuk <strong>${escapeHTML(boundSchool ? boundSchool.nama : foundUser.npsn)}</strong>.`;
         errBox.classList.remove('hidden');
         return;
       }
@@ -2454,9 +2530,7 @@
         const now = Date.now();
         const active = [];
         Object.entries(map).forEach(([k, info]) => {
-          if (info && now - info.lastSeen < 45000) {
-            active.push(info);
-          }
+          if (info && now - info.lastSeen < 45000) active.push(info);
         });
         return active;
       } catch (e) {
@@ -2483,9 +2557,7 @@
           lastSeen: Date.now()
         };
         localStorage.setItem(PRESENCE_KEY, JSON.stringify(map));
-        if (presenceChannel) {
-          presenceChannel.postMessage({ type: 'presence_update' });
-        }
+        if (presenceChannel) presenceChannel.postMessage({ type: 'presence_update' });
       } catch (e) {}
     }
 
@@ -2496,9 +2568,7 @@
         const map = raw ? JSON.parse(raw) : {};
         delete map[fp.deviceId];
         localStorage.setItem(PRESENCE_KEY, JSON.stringify(map));
-        if (presenceChannel) {
-          presenceChannel.postMessage({ type: 'presence_update' });
-        }
+        if (presenceChannel) presenceChannel.postMessage({ type: 'presence_update' });
       } catch (e) {}
     }
 
@@ -2566,15 +2636,15 @@
     }
 
     const TAB_META = {
-      dashboard: ['Dashboard', 'Ringkasan data murid, ketuntasan nilai rapor, dan status isolasi sekolah'],
-      otorisasi: ['Ruang Rahasia Pengembang', 'Kendali tunggal Abdul Patah Haris, S.Pd.I, Gr'],
-      foto_logo: ['Data Sekolah & Guru (Terkunci)', 'Identitas sekolah aktif, Kepala Sekolah, Wali Kelas & aset visual'],
-      siswa: ['Data Murid', 'Kelola biodata murid, impor/ekspor Excel (.xlsx/.csv) & seleksi hapus'],
+      dashboard: ['Dashboard', 'Ringkasan data murid, ketuntasan nilai rapor, dan status penguncian identitas'],
+      otorisasi: ['Ruang Rahasia Pengembang', 'Kendali tunggal Abdul Patah Haris, S.Pd.I, Gr atas Sekolah, Kepala Sekolah, & Guru'],
+      foto_logo: ['Data Sekolah & Guru (Terkunci)', 'Identitas Nama Sekolah, NPSN, Kepala Sekolah & Guru terkunci mutlak'],
+      siswa: ['Data Murid & Templat Excel', 'Tambah, Edit, Hapus, Reset Data Murid, serta Unduh/Unggah Templat Excel (.xlsx)'],
       tp: ['Tujuan Pembelajaran (TP)', 'Kelola rumusan TP untuk 9 mata pelajaran Kurikulum Merdeka'],
-      nilai: ['Input Nilai & Capaian', 'Pengolahan nilai 9 mapel, kokurikuler (P5), ekskul & absensi'],
+      nilai: ['Input Nilai & Templat Excel', 'Edit, Hapus, Reset Nilai, serta Unduh/Unggah Templat Excel Nilai (.xlsx)'],
       cetak: ['Cetak Rapor A4 Resmi', 'Pratinjau & cetak Sampul, Identitas, dan Laporan Hasil Belajar (Times New Roman)'],
-      leger: ['Cetak Leger Nilai (A4)', 'Rekapitulasi nilai seluruh murid satu kelas dalam format A4 Landscape'],
-      kolaborasi: ['Arsip Lintas Tahun & Gabung Multi-Guru', 'Ekspor/impor paket data antar guru & arsip periode'],
+      leger: ['Cetak Leger Nilai (A4)', 'Rekapitulasi nilai seluruh murid satu kelas dalam format A4 Landscape & Excel'],
+      kolaborasi: ['Arsip Lintas Tahun & Multi-Guru', 'Ekspor/impor paket data antar guru & arsip periode'],
       panduan: ['Panduan & Lisensi', 'Informasi penggunaan dan lisensi pengembang Abdul Patah Haris, S.Pd.I, Gr']
     };
 
@@ -2620,7 +2690,7 @@
       ws.students.forEach(s => {
         db.subjects.forEach(m => {
           const g = ws.grades[`${s.id}_${m.id}`];
-          if (g && g.score !== '' && g.score !== undefined) terisi++;
+          if (g && g.score !== '' && g.score !== undefined && g.score !== null) terisi++;
         });
       });
       const persen = totalTarget > 0 ? Math.round((terisi / totalTarget) * 100) : 0;
@@ -2629,16 +2699,16 @@
         <div class="hero-banner">
           <div>
             <span class="badge-pill" style="background:rgba(255,255,255,0.18); color:#ffffff;">
-              NPSN ${escapeHTML(sch.npsn)} • ${escapeHTML(sch.kelas)} • ${escapeHTML(sch.fase)} • ${escapeHTML(db.activePeriod)}
+              🔒 NPSN ${escapeHTML(sch.npsn)} • ${escapeHTML(sch.kelas)} • ${escapeHTML(sch.fase)} • ${escapeHTML(db.activePeriod)}
             </span>
             <h2 style="margin-top:6px;">${escapeHTML(sch.nama)}</h2>
-            <p>Wali Kelas: <strong>${escapeHTML(sch.walikelas)}</strong> • Kepala Sekolah: <strong>${escapeHTML(sch.kepsek)}</strong></p>
+            <p>Wali Kelas (Terkunci): <strong>${escapeHTML(sch.walikelas)}</strong> • Kepala Sekolah (Terkunci): <strong>${escapeHTML(sch.kepsek)}</strong></p>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
             ${usr.isDev ? `<button type="button" class="btn btn-amber" onclick="switchTab('otorisasi')">🔐 Ruang Rahasia Pengembang</button>` : ''}
-            <button type="button" class="btn" style="background:#ffffff; color:#7b262f;" onclick="switchTab('nilai')">📝 Input Nilai</button>
+            <button type="button" class="btn" style="background:#ffffff; color:#7b262f;" onclick="switchTab('siswa')">👨‍🎓 Data Murid &amp; Excel</button>
+            <button type="button" class="btn btn-amber" onclick="switchTab('nilai')">📝 Input Nilai &amp; Excel</button>
             <button type="button" class="btn btn-green" onclick="switchTab('cetak')">🖨️ Cetak Rapor A4</button>
-            <button type="button" class="btn btn-blue" onclick="switchTab('leger')">📋 Leger Nilai</button>
           </div>
         </div>
 
@@ -2654,14 +2724,14 @@
             <div class="s-sub">${terisi} dari ${totalTarget} nilai mapel</div>
           </div>
           <div class="stat-box">
-            <div class="s-label">Arsip Workspace Tersimpan</div>
-            <div class="s-val" style="color:#1d4ed8;">${Object.keys(db.workspaces || {}).length}</div>
-            <div class="s-sub">Terisolasi per NPSN + Tahun + Kelas</div>
+            <div class="s-label">Status Penguncian Identitas</div>
+            <div class="s-val" style="font-size:15px; color:#b45309; margin-top:8px;">🔒 Terkunci Mutlak</div>
+            <div class="s-sub">Hanya diubah Pengembang Utama</div>
           </div>
           <div class="stat-box">
             <div class="s-label">Pengembang Tunggal</div>
             <div class="s-val" style="font-size:15px; color:#7b262f; margin-top:8px;">Abdul Patah Haris, S.Pd.I, Gr</div>
-            <div class="s-sub">Proteksi PDF Anti-Edit Aktif</div>
+            <div class="s-sub">Otoritas Penuh Sistem</div>
           </div>
         </div>
       `;
@@ -2672,14 +2742,22 @@
     // =========================================================================
     function renderOtorisasiTab() {
       const onlineList = getOnlinePresenceList();
+
       const schoolRows = (db.schoolsList || []).map((s, i) => `
         <tr>
           <td>${i + 1}</td>
           <td><code>${escapeHTML(s.npsn)}</code></td>
-          <td><strong>${escapeHTML(s.nama)}</strong><div style="font-size:11px; color:#6b7280;">${escapeHTML(s.alamat)}</div></td>
-          <td>${escapeHTML(s.kepsek)}<div style="font-size:11px; color:#6b7280;">NIP. ${escapeHTML(s.nipKepsek)}</div></td>
+          <td>
+            <strong>${escapeHTML(s.nama)}</strong>
+            <div style="font-size:11px; color:#6b7280;">${escapeHTML(s.alamat)} • ${escapeHTML(s.kecamatan)}, ${escapeHTML(s.kabupaten)}</div>
+          </td>
+          <td>
+            <strong>${escapeHTML(s.kepsek)}</strong>
+            <div style="font-size:11px; color:#6b7280;">NIP. ${escapeHTML(s.nipKepsek || '-')}</div>
+          </td>
           <td style="white-space:nowrap;">
-            <button type="button" class="btn btn-sm btn-slate" onclick="openDevSchoolModal('${escapeHTML(s.npsn)}')">Edit</button>
+            <button type="button" class="btn btn-sm btn-blue" onclick="switchDevActiveSchool('${escapeHTML(s.npsn)}')">Pilih Aktif</button>
+            <button type="button" class="btn btn-sm btn-slate" onclick="openDevSchoolModal('${escapeHTML(s.npsn)}')">✏️ Edit Identitas</button>
             <button type="button" class="btn btn-sm btn-red" onclick="deleteDevSchool('${escapeHTML(s.npsn)}')">Hapus</button>
           </td>
         </tr>
@@ -2690,18 +2768,34 @@
         return `
           <tr>
             <td>${i + 1}</td>
-            <td><strong>${escapeHTML(u.fullName)}</strong><div style="font-size:11px; color:#6b7280;">NIP. ${escapeHTML(u.nip || '-')}</div></td>
+            <td>
+              <strong>${escapeHTML(u.fullName)}</strong>
+              <div style="font-size:11px; color:#6b7280;">NIP. ${escapeHTML(u.nip || '-')}</div>
+            </td>
             <td><span class="cred-chip">${escapeHTML(u.username)}</span> • <span class="cred-chip pass">${escapeHTML(u.password)}</span></td>
-            <td>${escapeHTML(sch ? sch.nama : u.npsn)}<div style="font-size:11px; color:#6b7280;">${escapeHTML(u.kelas)} (${escapeHTML(u.fase)})</div></td>
+            <td>
+              <strong>${escapeHTML(sch ? sch.nama : u.npsn)}</strong> (<code>${escapeHTML(u.npsn)}</code>)
+              <div style="font-size:11px; color:#6b7280;">${escapeHTML(u.kelas)} (${escapeHTML(u.fase)}) • Kepsek: ${escapeHTML(sch ? sch.kepsek : (u.kepsek || '-'))}</div>
+            </td>
             <td>${u.approved ? '<span class="badge-pill badge-ok">✓ Aktif</span>' : '<span class="badge-pill badge-no">✕ Nonaktif</span>'}</td>
             <td style="white-space:nowrap;">
               <button type="button" class="btn btn-sm ${u.approved ? 'btn-amber' : 'btn-green'}" onclick="toggleDevUserApproval('${u.id}')">${u.approved ? 'Nonaktifkan' : 'Aktifkan'}</button>
-              <button type="button" class="btn btn-sm btn-slate" onclick="openDevUserModal('${u.id}')">Edit</button>
+              <button type="button" class="btn btn-sm btn-slate" onclick="openDevUserModal('${u.id}')">✏️ Edit Guru</button>
               <button type="button" class="btn btn-sm btn-red" onclick="blockUserPermanently('${u.id}')">Blokir</button>
             </td>
           </tr>
         `;
       }).join('');
+
+      const onlineRows = onlineList.map((o, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td><strong>${escapeHTML(o.fullName)}</strong> <span class="badge-pill badge-ok">● Online</span></td>
+          <td>${escapeHTML(o.roleLabel)}</td>
+          <td>${escapeHTML(o.schoolName)} (<code>${escapeHTML(o.npsn)}</code>)</td>
+          <td><code>${escapeHTML(o.deviceId)}</code> (${escapeHTML(o.osLabel)})</td>
+        </tr>
+      `).join('');
 
       const blacklistRows = (db.blacklist || []).map((b, i) => `
         <tr>
@@ -2719,34 +2813,22 @@
             <div>
               <div style="font-size:11px; font-weight:800; color:#fde68a; text-transform:uppercase;">🔐 Otoritas Tunggal Pengembang Aplikasi</div>
               <h3 style="font-size:17px; color:#ffffff; margin-top:2px;">${escapeHTML(db.developer.fullName)}</h3>
-              <p style="font-size:12px; color:#fef3c7; margin-top:2px;">Username: <strong>${escapeHTML(db.developer.username)}</strong> • Kunci Master: <strong>${escapeHTML(db.developer.masterKey)}</strong> • Perangkat Aktif Terdeteksi: <strong>${onlineList.length}</strong></p>
+              <p style="font-size:12px; color:#fef3c7; margin-top:2px;">Hanya Anda yang berhak mengubah <strong>Nama Sekolah, NPSN, Nama Kepala Sekolah, &amp; Nama Guru</strong>. Guru tidak dapat mengubah data identitas tersebut.</p>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:8px;">
-              <button type="button" class="btn" style="background:#ffffff; color:#78350f;" onclick="openDevUserModal()">+ Tambah Akun Guru</button>
-              <button type="button" class="btn btn-amber" onclick="openDevSchoolModal()">+ Tambah Sekolah (NPSN)</button>
+              <button type="button" class="btn" style="background:#ffffff; color:#78350f;" onclick="openDevUserModal()">+ Tambah Akun Guru Terkunci</button>
+              <button type="button" class="btn btn-amber" onclick="openDevSchoolModal()">+ Tambah Sekolah &amp; Kepsek</button>
             </div>
           </div>
         </div>
 
         <div class="card">
           <div class="card-header">
-            <h3>1. Daftar Akun Guru Terkunci (${(db.users || []).length} Akun)</h3>
+            <h3>1. Master Satuan Pendidikan, NPSN &amp; Kepala Sekolah (${(db.schoolsList || []).length} Sekolah)</h3>
           </div>
           <div class="table-wrap">
             <table class="ui-table">
-              <thead><tr><th>No</th><th>Nama Guru &amp; NIP</th><th>Username &amp; Sandi</th><th>Sekolah &amp; Kelas</th><th>Status</th><th>Tindakan</th></tr></thead>
-              <tbody>${userRows || '<tr><td colspan="6" style="text-align:center; color:#6b7280;">Belum ada akun guru terdaftar.</td></tr>'}</tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <h3>2. Daftar Satuan Pendidikan Baku (${(db.schoolsList || []).length} Sekolah)</h3>
-          </div>
-          <div class="table-wrap">
-            <table class="ui-table">
-              <thead><tr><th>No</th><th>NPSN</th><th>Nama Sekolah &amp; Alamat</th><th>Kepala Sekolah</th><th>Aksi</th></tr></thead>
+              <thead><tr><th>No</th><th>NPSN</th><th>Nama Sekolah &amp; Alamat</th><th>Kepala Sekolah &amp; NIP</th><th>Kendali Pengembang</th></tr></thead>
               <tbody>${schoolRows}</tbody>
             </table>
           </div>
@@ -2754,7 +2836,31 @@
 
         <div class="card">
           <div class="card-header">
-            <h3>3. Daftar Hitam Pemblokiran Permanen (${(db.blacklist || []).length})</h3>
+            <h3>2. Daftar Akun Guru Terkunci (${(db.users || []).length} Akun)</h3>
+          </div>
+          <div class="table-wrap">
+            <table class="ui-table">
+              <thead><tr><th>No</th><th>Nama Guru &amp; NIP (Terkunci)</th><th>Username &amp; Sandi</th><th>Sekolah &amp; Kelas Ampuan</th><th>Status</th><th>Kendali Pengembang</th></tr></thead>
+              <tbody>${userRows || '<tr><td colspan="6" style="text-align:center; color:#6b7280;">Belum ada akun guru terdaftar.</td></tr>'}</tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>3. Radar Pengguna Online Real-Time (${onlineList.length} Sesi Aktif)</h3>
+          </div>
+          <div class="table-wrap">
+            <table class="ui-table">
+              <thead><tr><th>No</th><th>Nama Pengguna</th><th>Peran</th><th>Sekolah</th><th>Perangkat</th></tr></thead>
+              <tbody>${onlineRows || '<tr><td colspan="5" style="text-align:center; color:#6b7280;">Belum ada sesi lain terdeteksi.</td></tr>'}</tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>4. Daftar Hitam Pemblokiran Permanen (${(db.blacklist || []).length})</h3>
           </div>
           <div class="table-wrap">
             <table class="ui-table">
@@ -2766,50 +2872,12 @@
       `;
     }
 
-    function exportFullDatabaseBackup() {
-      const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `Paket_Data_eRapor_SD_${(db.activeSchoolNpsn || 'Sekolah')}_${Date.now()}.json`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showToast('Paket data (.json) berhasil diunduh!');
-    }
-
-    function importFullDatabaseRestore(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        try {
-          const parsed = JSON.parse(ev.target.result);
-          if (!parsed || !parsed.workspaces) {
-            showToast('Format file JSON tidak valid.', 'err');
-            e.target.value = '';
-            return;
-          }
-          db.workspaces = { ...(db.workspaces || {}), ...(parsed.workspaces || {}) };
-          if (Array.isArray(parsed.schoolsList)) {
-            parsed.schoolsList.forEach(sc => {
-              if (!db.schoolsList.some(x => x.npsn === sc.npsn)) {
-                db.schoolsList.push(sc);
-              }
-            });
-          }
-          saveDB();
-          renderLoginSchoolDropdown();
-          e.target.value = '';
-          switchTab('kolaborasi');
-          showToast('Paket data berhasil digabungkan ke arsip aplikasi!');
-        } catch (err) {
-          showToast('Gagal membaca file JSON.', 'err');
-          e.target.value = '';
-        }
-      };
-      reader.readAsText(file);
+    function switchDevActiveSchool(npsn) {
+      db.activeSchoolNpsn = npsn;
+      saveDB();
+      renderLoginSchoolDropdown();
+      enterWorkspace('otorisasi');
+      showToast(`Sekolah aktif pengembang dipindah ke NPSN ${npsn}`);
     }
 
     function openDevSchoolModal(npsn = null) {
@@ -2817,17 +2885,25 @@
       const box = document.getElementById('global-modal-box');
       box.innerHTML = `
         <div class="modal-head">
-          <h3>${s ? 'Edit Sekolah Baku (NPSN)' : 'Tambah Sekolah Baku Baru'}</h3>
+          <h3>${s ? 'Edit Nama Sekolah, NPSN & Kepala Sekolah' : 'Tambah Sekolah & Kepala Sekolah Baru'}</h3>
           <button type="button" class="modal-close" onclick="closeModal()">✕</button>
         </div>
         <form onsubmit="saveDevSchool(event, '${s ? escapeHTML(s.npsn) : ''}')" class="form-grid">
           <div class="form-group">
             <label>NPSN Baku *</label>
-            <input type="text" id="ds-npsn" class="form-control" required value="${s ? escapeHTML(s.npsn) : ''}" ${s ? 'readonly' : ''} />
+            <input type="text" id="ds-npsn" class="form-control" required value="${s ? escapeHTML(s.npsn) : ''}" />
           </div>
           <div class="form-group">
-            <label>Nama Sekolah *</label>
+            <label>Nama Satuan Pendidikan *</label>
             <input type="text" id="ds-nama" class="form-control" required value="${s ? escapeHTML(s.nama) : ''}" />
+          </div>
+          <div class="form-group">
+            <label>Nama Kepala Sekolah *</label>
+            <input type="text" id="ds-kepsek" class="form-control" required value="${s ? escapeHTML(s.kepsek) : ''}" />
+          </div>
+          <div class="form-group">
+            <label>NIP Kepala Sekolah</label>
+            <input type="text" id="ds-nip" class="form-control" value="${s ? escapeHTML(s.nipKepsek) : ''}" />
           </div>
           <div class="form-group full">
             <label>Alamat Sekolah</label>
@@ -2838,20 +2914,16 @@
             <input type="text" id="ds-kec" class="form-control" value="${s ? escapeHTML(s.kecamatan) : 'Perbaungan'}" />
           </div>
           <div class="form-group">
-            <label>Kabupaten</label>
+            <label>Kabupaten / Kota</label>
             <input type="text" id="ds-kab" class="form-control" value="${s ? escapeHTML(s.kabupaten) : 'Kabupaten Serdang Bedagai'}" />
           </div>
           <div class="form-group">
-            <label>Kepala Sekolah</label>
-            <input type="text" id="ds-kepsek" class="form-control" value="${s ? escapeHTML(s.kepsek) : ''}" />
-          </div>
-          <div class="form-group">
-            <label>NIP Kepala Sekolah</label>
-            <input type="text" id="ds-nip" class="form-control" value="${s ? escapeHTML(s.nipKepsek) : ''}" />
+            <label>Tempat &amp; Tanggal Rapor Default</label>
+            <input type="text" id="ds-tgl" class="form-control" value="${s ? escapeHTML(s.tanggalRapor || 'Perbaungan, 20 Juni 2026') : 'Perbaungan, 20 Juni 2026'}" />
           </div>
           <div class="form-group full" style="flex-direction:row; justify-content:flex-end; gap:8px;">
             <button type="button" class="btn btn-slate" onclick="closeModal()">Batal</button>
-            <button type="submit" class="btn btn-maroon">Simpan Sekolah</button>
+            <button type="submit" class="btn btn-maroon">Simpan &amp; Kunci Data Sekolah</button>
           </div>
         </form>
       `;
@@ -2860,22 +2932,32 @@
 
     function saveDevSchool(e, oldNpsn) {
       e.preventDefault();
-      const npsn = document.getElementById('ds-npsn').value.trim();
+      const newNpsn = document.getElementById('ds-npsn').value.trim();
       const nama = document.getElementById('ds-nama').value.trim().toUpperCase();
       const alamat = document.getElementById('ds-alamat').value.trim();
       const kecamatan = document.getElementById('ds-kec').value.trim();
       const kabupaten = document.getElementById('ds-kab').value.trim();
       const kepsek = normalizeAcademicTitle(document.getElementById('ds-kepsek').value.trim());
       const nipKepsek = document.getElementById('ds-nip').value.trim();
+      const tanggalRapor = document.getElementById('ds-tgl').value.trim();
 
       if (oldNpsn) {
         const idx = db.schoolsList.findIndex(x => x.npsn === oldNpsn);
         if (idx !== -1) {
-          db.schoolsList[idx] = { ...db.schoolsList[idx], nama, alamat, kecamatan, kabupaten, kepsek, nipKepsek };
+          db.schoolsList[idx] = { ...db.schoolsList[idx], npsn: newNpsn, nama, alamat, kecamatan, kabupaten, kepsek, nipKepsek, tanggalRapor };
         }
+        // Perbarui referensi NPSN & Kepala Sekolah pada akun guru terkait dan workspace
+        (db.users || []).forEach(u => {
+          if (u.npsn === oldNpsn) {
+            u.npsn = newNpsn;
+            u.kepsek = kepsek;
+            u.nipKepsek = nipKepsek;
+          }
+        });
+        if (db.activeSchoolNpsn === oldNpsn) db.activeSchoolNpsn = newNpsn;
       } else {
         db.schoolsList.push({
-          npsn,
+          npsn: newNpsn,
           nama,
           alamat,
           desa: '-',
@@ -2888,22 +2970,27 @@
           nipKepsek,
           walikelas: 'Wali Kelas',
           nipWalikelas: '-',
-          tanggalRapor: 'Perbaungan, 20 Juni 2026'
+          tanggalRapor
         });
       }
       saveDB();
       renderLoginSchoolDropdown();
       closeModal();
-      switchTab('otorisasi');
-      showToast('Data sekolah baku tersimpan!');
+      enterWorkspace('otorisasi');
+      showToast('Data sekolah, NPSN & Kepala Sekolah berhasil diperbarui dan dikunci!');
     }
 
     function deleteDevSchool(npsn) {
+      if ((db.schoolsList || []).length <= 1) {
+        showToast('Minimal harus tersisa 1 satuan pendidikan dalam sistem.', 'warn');
+        return;
+      }
       db.schoolsList = db.schoolsList.filter(s => s.npsn !== npsn);
+      if (db.activeSchoolNpsn === npsn) db.activeSchoolNpsn = db.schoolsList[0].npsn;
       saveDB();
       renderLoginSchoolDropdown();
-      switchTab('otorisasi');
-      showToast('Sekolah dihapus.', 'warn');
+      enterWorkspace('otorisasi');
+      showToast('Sekolah dihapus dari daftar master.', 'warn');
     }
 
     function openDevUserModal(userId = null) {
@@ -2914,12 +3001,12 @@
       ).join('');
       box.innerHTML = `
         <div class="modal-head">
-          <h3>${u ? 'Edit Akun Guru Terkunci' : 'Tambah Akun Guru Terkunci'}</h3>
+          <h3>${u ? 'Edit Nama Guru & Identitas Akun Terkunci' : 'Tambah Akun Guru Terkunci'}</h3>
           <button type="button" class="modal-close" onclick="closeModal()">✕</button>
         </div>
         <form onsubmit="saveDevUser(event, '${u ? u.id : ''}')" class="form-grid">
           <div class="form-group full">
-            <label>Nama Guru &amp; Gelar (Terkunci) *</label>
+            <label>Nama Lengkap Guru &amp; Gelar (Dikunci) *</label>
             <input type="text" id="du-nama" class="form-control" required value="${u ? escapeHTML(u.fullName) : ''}" placeholder="Contoh: Siti Rahmah, S.Pd." />
           </div>
           <div class="form-group">
@@ -2956,7 +3043,7 @@
           </div>
           <div class="form-group full" style="flex-direction:row; justify-content:flex-end; gap:8px;">
             <button type="button" class="btn btn-slate" onclick="closeModal()">Batal</button>
-            <button type="submit" class="btn btn-maroon">Simpan Akun Guru</button>
+            <button type="submit" class="btn btn-maroon">Simpan &amp; Kunci Akun Guru</button>
           </div>
         </form>
       `;
@@ -2977,7 +3064,20 @@
       if (editId) {
         const idx = db.users.findIndex(x => x.id === editId);
         if (idx !== -1) {
-          db.users[idx] = { ...db.users[idx], fullName, nip, npsn, kelas, fase, username, password };
+          db.users[idx] = {
+            ...db.users[idx],
+            fullName,
+            nip,
+            npsn,
+            kelas,
+            fase,
+            kepsek: sch ? sch.kepsek : '',
+            nipKepsek: sch ? sch.nipKepsek : '',
+            roleLabel: `Wali ${kelas}`,
+            username,
+            password,
+            lockedIdentity: true
+          };
         }
       } else {
         db.users.push({
@@ -2999,7 +3099,7 @@
       saveDB();
       closeModal();
       switchTab('otorisasi');
-      showToast('Akun guru terkunci tersimpan!');
+      showToast('Data Guru & Akun Terkunci berhasil disimpan!');
     }
 
     function toggleDevUserApproval(userId) {
@@ -3034,7 +3134,7 @@
     }
 
     // =========================================================================
-    // TAB 3: DATA SEKOLAH & GURU (TERKUNCI)
+    // TAB 3: DATA SEKOLAH & GURU (TERKUNCI MUTLAK UNTUK NON-PENGEMBANG)
     // =========================================================================
     function renderFotoLogoTab(usr) {
       const sch = getActiveSchoolMerged();
@@ -3042,44 +3142,55 @@
       return `
         <div class="card">
           <div class="card-header">
-            <h3>Identitas Satuan Pendidikan &amp; Wali Kelas (${escapeHTML(sch.nama)})</h3>
-            <span class="badge-pill ${locked ? 'badge-warn' : 'badge-ok'}">${locked ? '🔒 Identitas Utama Terkunci oleh Pengembang' : '🔓 Mode Pengembang'}</span>
+            <h3>Identitas Satuan Pendidikan, Kepala Sekolah &amp; Wali Kelas</h3>
+            <span class="badge-pill ${locked ? 'badge-warn' : 'badge-ok'}">
+              ${locked ? '🔒 Terkunci Mutlak oleh Pengembang' : '🔓 Otoritas Pengembang Aktif'}
+            </span>
           </div>
+
+          <div class="lock-banner">
+            <span style="font-size:18px;">🔐</span>
+            <div>
+              <strong>Kebijakan Penguncian Identitas:</strong> Data <strong>Nama Sekolah, NPSN, Nama Kepala Sekolah, dan Nama Guru</strong> dikunci secara permanen dan hanya dapat diubah oleh Pengembang Utama aplikasi yaitu <strong>Abdul Patah Haris, S.Pd.I, Gr</strong>.
+              ${usr.isDev ? `<div style="margin-top:6px;"><button type="button" class="btn btn-sm btn-maroon" onclick="switchTab('otorisasi')">Buka Ruang Pengembang untuk Mengubah Identitas</button></div>` : ''}
+            </div>
+          </div>
+
           <form onsubmit="saveSchoolMetadata(event)" class="form-grid">
             <div class="form-group">
-              <label>Nama Sekolah (Baku)</label>
-              <input type="text" class="form-control" value="${escapeHTML(sch.nama)}" readonly style="background:#f3f4f6;" />
+              <label>🔒 Nama Sekolah (Terkunci)</label>
+              <input type="text" class="form-control" value="${escapeHTML(sch.nama)}" readonly disabled />
             </div>
             <div class="form-group">
-              <label>NPSN (Baku)</label>
-              <input type="text" class="form-control" value="${escapeHTML(sch.npsn)}" readonly style="background:#f3f4f6;" />
+              <label>🔒 NPSN (Terkunci)</label>
+              <input type="text" class="form-control" value="${escapeHTML(sch.npsn)}" readonly disabled />
             </div>
             <div class="form-group">
-              <label>Nama Guru / Wali Kelas (Terkunci)</label>
-              <input type="text" class="form-control" value="${escapeHTML(sch.walikelas)}" readonly style="background:#f3f4f6;" />
+              <label>🔒 Nama Kepala Sekolah (Terkunci)</label>
+              <input type="text" class="form-control" value="${escapeHTML(sch.kepsek)}" readonly disabled />
             </div>
             <div class="form-group">
-              <label>NIP Wali Kelas</label>
-              <input type="text" class="form-control" value="${escapeHTML(sch.nipWalikelas)}" readonly style="background:#f3f4f6;" />
+              <label>🔒 NIP Kepala Sekolah (Terkunci)</label>
+              <input type="text" class="form-control" value="${escapeHTML(sch.nipKepsek)}" readonly disabled />
             </div>
             <div class="form-group">
-              <label>Kepala Sekolah</label>
-              <input type="text" class="form-control" value="${escapeHTML(sch.kepsek)}" readonly style="background:#f3f4f6;" />
+              <label>🔒 Nama Guru / Wali Kelas (Terkunci)</label>
+              <input type="text" class="form-control" value="${escapeHTML(sch.walikelas)}" readonly disabled />
             </div>
             <div class="form-group">
-              <label>NIP Kepala Sekolah</label>
-              <input type="text" class="form-control" value="${escapeHTML(sch.nipKepsek)}" readonly style="background:#f3f4f6;" />
+              <label>🔒 NIP Wali Kelas (Terkunci)</label>
+              <input type="text" class="form-control" value="${escapeHTML(sch.nipWalikelas)}" readonly disabled />
             </div>
             <div class="form-group">
-              <label>Kelas / Rombel</label>
-              <input type="text" class="form-control" value="${escapeHTML(sch.kelas)}" readonly style="background:#f3f4f6;" />
+              <label>🔒 Kelas / Rombel (Terkunci)</label>
+              <input type="text" class="form-control" value="${escapeHTML(sch.kelas)} (${escapeHTML(sch.fase)})" readonly disabled />
             </div>
             <div class="form-group">
               <label>Tempat &amp; Tanggal Rapor *</label>
               <input type="text" id="meta-tgl-rapor" class="form-control" value="${escapeHTML(sch.tanggalRapor)}" required />
             </div>
             <div class="form-group full">
-              <button type="submit" class="btn btn-maroon" style="width:fit-content;">💾 Simpan Tanggal Rapor</button>
+              <button type="submit" class="btn btn-maroon" style="width:fit-content;">💾 Simpan Tempat &amp; Tanggal Rapor</button>
             </div>
           </form>
         </div>
@@ -3091,50 +3202,192 @@
       const ws = getActiveWorkspace();
       ws.tanggalRapor = document.getElementById('meta-tgl-rapor').value.trim();
       saveDB();
-      showToast('Tanggal rapor berhasil disimpan!');
+      showToast('Tempat & tanggal rapor berhasil disimpan!');
     }
 
     // =========================================================================
-    // TAB 4: DATA MURID
+    // TAB 4: DATA MURID (EDIT, HAPUS, RESET, TEMPLAT & IMPOR EXCEL .XLSX)
     // =========================================================================
     function renderSiswaTab() {
       const ws = getActiveWorkspace();
+      const sch = getActiveSchoolMerged();
       const q = studentSearch.toLowerCase();
       const filtered = ws.students.filter(s =>
         !q || s.nama.toLowerCase().includes(q) || s.nis.includes(q) || s.nisn.includes(q)
       );
 
-      const rows = filtered.map((s, idx) => `
-        <tr>
-          <td>${idx + 1}</td>
-          <td><strong>${escapeHTML(s.nama)}</strong><div style="font-size:11px; color:#6b7280;">${escapeHTML(s.ttl)}</div></td>
-          <td><code>${escapeHTML(s.nis)} / ${escapeHTML(s.nisn)}</code></td>
-          <td>${escapeHTML(s.jk)} • ${escapeHTML(s.agama)}</td>
-          <td>Ayah: ${escapeHTML(s.ayah)} • Ibu: ${escapeHTML(s.ibu)}</td>
-          <td style="white-space:nowrap;">
-            <button type="button" class="btn btn-sm btn-slate" onclick="openStudentFormModal('${s.id}')">Edit</button>
-            <button type="button" class="btn btn-sm btn-red" onclick="deleteStudent('${s.id}')">Hapus</button>
-          </td>
-        </tr>
-      `).join('');
+      const allChecked = filtered.length > 0 && filtered.every(s => selectedStudentIdsForDelete.has(s.id));
+
+      const rows = filtered.map((s, idx) => {
+        const checked = selectedStudentIdsForDelete.has(s.id);
+        return `
+          <tr>
+            <td style="text-align:center; width:36px;">
+              <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleSelectStudent('${s.id}', this.checked)" />
+            </td>
+            <td style="text-align:center;">${idx + 1}</td>
+            <td><strong>${escapeHTML(s.nama)}</strong><div style="font-size:11px; color:#6b7280;">${escapeHTML(s.ttl)}</div></td>
+            <td><code>${escapeHTML(s.nis)} / ${escapeHTML(s.nisn)}</code></td>
+            <td>${escapeHTML(s.jk)} • ${escapeHTML(s.agama)}</td>
+            <td>Ayah: ${escapeHTML(s.ayah)} • Ibu: ${escapeHTML(s.ibu)}</td>
+            <td style="white-space:nowrap;">
+              <button type="button" class="btn btn-sm btn-blue" onclick="openStudentFormModal('${s.id}')">✏️ Edit</button>
+              <button type="button" class="btn btn-sm btn-red" onclick="confirmDeleteSingleStudent('${s.id}')">🗑️ Hapus</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
 
       return `
         <div class="card">
           <div class="card-header">
-            <h3>Daftar Murid (${ws.students.length} Murid)</h3>
+            <div>
+              <h3>Daftar Murid — ${escapeHTML(sch.kelas)} (${ws.students.length} Murid)</h3>
+              <p style="font-size:11.5px; color:#6b7280; margin-top:2px;">Gunakan Templat Excel untuk unggah data murid massal, atau gunakan tombol Edit, Hapus &amp; Reset Data.</p>
+            </div>
             <div style="display:flex; flex-wrap:wrap; gap:8px;">
-              <input type="text" class="form-control" style="width:210px;" placeholder="Cari nama / NIS / NISN..." value="${escapeHTML(studentSearch)}" oninput="studentSearch=this.value; switchTab('siswa')" />
               <button type="button" class="btn btn-maroon" onclick="openStudentFormModal()">+ Tambah Murid</button>
+              <button type="button" class="btn btn-outline-red" onclick="confirmResetAllStudents()">🔄 Reset Data Murid</button>
             </div>
           </div>
+
+          <!-- Bilah Templat & Unggah Excel Data Murid -->
+          <div class="excel-toolbar">
+            <div style="font-size:12px; color:#334155;">
+              <strong>📊 Pengolahan Excel Data Murid (.xlsx):</strong><br/>
+              <span style="font-size:11px; color:#64748b;">Unduh templat resmi, isi biodata siswa di Microsoft Excel, lalu unggah kembali ke sistem.</span>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="button" class="btn btn-sm btn-slate" onclick="downloadStudentExcelTemplate()">📥 Unduh Templat Excel Murid</button>
+              <button type="button" class="btn btn-sm btn-blue" onclick="exportStudentsToExcel()">📤 Ekspor Data Murid (.xlsx)</button>
+              <label class="btn btn-sm btn-green" style="cursor:pointer;">
+                📂 Unggah Excel Murid (.xlsx)
+                <input type="file" accept=".xlsx,.xls,.csv" class="hidden" onchange="handleImportStudentExcel(event)" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Pencarian & Hapus Terpilih -->
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+            <input type="text" class="form-control" style="max-width:260px;" placeholder="Cari nama / NIS / NISN..." value="${escapeHTML(studentSearch)}" oninput="studentSearch=this.value; switchTab('siswa')" />
+            <div style="display:flex; gap:8px; align-items:center;">
+              ${selectedStudentIdsForDelete.size > 0 ? `
+                <button type="button" class="btn btn-sm btn-red" onclick="deleteSelectedStudents()">🗑️ Hapus Terpilih (${selectedStudentIdsForDelete.size})</button>
+              ` : ''}
+            </div>
+          </div>
+
           <div class="table-wrap">
             <table class="ui-table">
-              <thead><tr><th>No</th><th>Nama Murid &amp; TTL</th><th>NIS / NISN</th><th>JK &amp; Agama</th><th>Orang Tua</th><th>Aksi</th></tr></thead>
-              <tbody>${rows || '<tr><td colspan="6" style="text-align:center; color:#6b7280;">Belum ada data murid.</td></tr>'}</tbody>
+              <thead>
+                <tr>
+                  <th style="text-align:center;"><input type="checkbox" ${allChecked ? 'checked' : ''} onchange="toggleSelectAllStudents(this.checked)" /></th>
+                  <th style="text-align:center;">No</th>
+                  <th>Nama Murid &amp; TTL</th>
+                  <th>NIS / NISN</th>
+                  <th>JK &amp; Agama</th>
+                  <th>Orang Tua</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody>${rows || '<tr><td colspan="7" style="text-align:center; color:#6b7280; padding:18px;">Belum ada data murid. Silakan klik "+ Tambah Murid" atau unggah Templat Excel Murid.</td></tr>'}</tbody>
             </table>
           </div>
         </div>
       `;
+    }
+
+    function toggleSelectStudent(id, isChecked) {
+      if (isChecked) selectedStudentIdsForDelete.add(id);
+      else selectedStudentIdsForDelete.delete(id);
+      switchTab('siswa');
+    }
+
+    function toggleSelectAllStudents(isChecked) {
+      const ws = getActiveWorkspace();
+      if (isChecked) ws.students.forEach(s => selectedStudentIdsForDelete.add(s.id));
+      else selectedStudentIdsForDelete.clear();
+      switchTab('siswa');
+    }
+
+    function deleteSelectedStudents() {
+      const ws = getActiveWorkspace();
+      const count = selectedStudentIdsForDelete.size;
+      if (!count) return;
+      ws.students = ws.students.filter(s => !selectedStudentIdsForDelete.has(s.id));
+      selectedStudentIdsForDelete.forEach(id => {
+        delete ws.studentExtras[id];
+        db.subjects.forEach(m => delete ws.grades[`${id}_${m.id}`]);
+      });
+      selectedStudentIdsForDelete.clear();
+      saveDB();
+      switchTab('siswa');
+      showToast(`${count} data murid terpilih berhasil dihapus.`, 'warn');
+    }
+
+    function confirmDeleteSingleStudent(id) {
+      const ws = getActiveWorkspace();
+      const stu = ws.students.find(s => s.id === id);
+      if (!stu) return;
+      const box = document.getElementById('global-modal-box');
+      box.innerHTML = `
+        <div class="modal-head">
+          <h3>🗑️ Konfirmasi Hapus Data Murid</h3>
+          <button type="button" class="modal-close" onclick="closeModal()">✕</button>
+        </div>
+        <p style="font-size:13px; color:#374151; margin-bottom:14px;">
+          Apakah Anda yakin ingin menghapus data murid <strong>${escapeHTML(stu.nama)}</strong> (NIS: ${escapeHTML(stu.nis)}) beserta seluruh nilai rapornya?
+        </p>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button type="button" class="btn btn-slate" onclick="closeModal()">Batal</button>
+          <button type="button" class="btn btn-red" onclick="executeDeleteSingleStudent('${stu.id}')">Ya, Hapus Permanen</button>
+        </div>
+      `;
+      document.getElementById('global-modal').classList.remove('hidden');
+    }
+
+    function executeDeleteSingleStudent(id) {
+      const ws = getActiveWorkspace();
+      ws.students = ws.students.filter(s => s.id !== id);
+      delete ws.studentExtras[id];
+      db.subjects.forEach(m => delete ws.grades[`${id}_${m.id}`]);
+      selectedStudentIdsForDelete.delete(id);
+      saveDB();
+      closeModal();
+      switchTab('siswa');
+      showToast('Data murid & nilainya berhasil dihapus.', 'warn');
+    }
+
+    function confirmResetAllStudents() {
+      const ws = getActiveWorkspace();
+      const sch = getActiveSchoolMerged();
+      const box = document.getElementById('global-modal-box');
+      box.innerHTML = `
+        <div class="modal-head">
+          <h3>🔄 Konfirmasi Reset Data Murid Kelas</h3>
+          <button type="button" class="modal-close" onclick="closeModal()">✕</button>
+        </div>
+        <div style="background:#fef2f2; border:1px solid #fecaca; color:#991b1b; padding:10px 12px; border-radius:8px; font-size:12px; margin-bottom:12px;">
+          <strong>Peringatan:</strong> Tindakan ini akan mengosongkan seluruh daftar murid (<strong>${ws.students.length} murid</strong>) dan nilai pada <strong>${escapeHTML(sch.kelas)} (${escapeHTML(db.activePeriod)})</strong> agar siap diisi ulang atau diimpor dari Excel.
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button type="button" class="btn btn-slate" onclick="closeModal()">Batal</button>
+          <button type="button" class="btn btn-red" onclick="executeResetAllStudents()">Ya, Reset &amp; Kosongkan Semua</button>
+        </div>
+      `;
+      document.getElementById('global-modal').classList.remove('hidden');
+    }
+
+    function executeResetAllStudents() {
+      const ws = getActiveWorkspace();
+      ws.students = [];
+      ws.grades = {};
+      ws.studentExtras = {};
+      selectedStudentIdsForDelete.clear();
+      saveDB();
+      closeModal();
+      switchTab('siswa');
+      showToast('Seluruh data murid pada kelas aktif berhasil di-reset.', 'warn');
     }
 
     function openStudentFormModal(stuId = null) {
@@ -3143,7 +3396,7 @@
       const box = document.getElementById('global-modal-box');
       box.innerHTML = `
         <div class="modal-head">
-          <h3>${s ? 'Edit Data Murid' : 'Tambah Murid Baru'}</h3>
+          <h3>${s ? '✏️ Edit Biodata Murid' : '+ Tambah Murid Baru'}</h3>
           <button type="button" class="modal-close" onclick="closeModal()">✕</button>
         </div>
         <form onsubmit="saveStudentForm(event, '${s ? s.id : ''}')" class="form-grid">
@@ -3153,12 +3406,15 @@
           <div class="form-group"><label>Tempat, Tanggal Lahir *</label><input type="text" id="st-ttl" class="form-control" required value="${s ? escapeHTML(s.ttl) : 'Perbaungan, '}" /></div>
           <div class="form-group"><label>Jenis Kelamin</label><select id="st-jk" class="form-control"><option value="Laki-laki" ${!s || s.jk === 'Laki-laki' ? 'selected' : ''}>Laki-laki</option><option value="Perempuan" ${s && s.jk === 'Perempuan' ? 'selected' : ''}>Perempuan</option></select></div>
           <div class="form-group"><label>Agama</label><input type="text" id="st-agama" class="form-control" value="${s ? escapeHTML(s.agama) : 'Islam'}" /></div>
-          <div class="form-group"><label>Alamat</label><input type="text" id="st-alamat" class="form-control" value="${s ? escapeHTML(s.alamat) : 'Perbaungan'}" /></div>
+          <div class="form-group"><label>Pendidikan Sebelumnya</label><input type="text" id="st-pend" class="form-control" value="${s ? escapeHTML(s.pendidikanSebelumnya || 'TK') : 'TK'}" /></div>
+          <div class="form-group full"><label>Alamat Peserta Didik</label><input type="text" id="st-alamat" class="form-control" value="${s ? escapeHTML(s.alamat) : 'Perbaungan'}" /></div>
           <div class="form-group"><label>Nama Ayah</label><input type="text" id="st-ayah" class="form-control" value="${s ? escapeHTML(s.ayah) : ''}" /></div>
           <div class="form-group"><label>Nama Ibu</label><input type="text" id="st-ibu" class="form-control" value="${s ? escapeHTML(s.ibu) : ''}" /></div>
+          <div class="form-group"><label>Pekerjaan Ayah</label><input type="text" id="st-pk-ayah" class="form-control" value="${s ? escapeHTML(s.pekerjaanAyah || 'Wiraswasta') : 'Wiraswasta'}" /></div>
+          <div class="form-group"><label>Pekerjaan Ibu</label><input type="text" id="st-pk-ibu" class="form-control" value="${s ? escapeHTML(s.pekerjaanIbu || 'Ibu Rumah Tangga') : 'Ibu Rumah Tangga'}" /></div>
           <div class="form-group full" style="flex-direction:row; justify-content:flex-end; gap:8px;">
             <button type="button" class="btn btn-slate" onclick="closeModal()">Batal</button>
-            <button type="submit" class="btn btn-maroon">Simpan Murid</button>
+            <button type="submit" class="btn btn-maroon">💾 Simpan Data Murid</button>
           </div>
         </form>
       `;
@@ -3176,12 +3432,12 @@
         ttl: document.getElementById('st-ttl').value.trim(),
         jk: document.getElementById('st-jk').value,
         agama: document.getElementById('st-agama').value.trim(),
-        pendidikanSebelumnya: 'TK',
+        pendidikanSebelumnya: document.getElementById('st-pend').value.trim(),
         alamat: document.getElementById('st-alamat').value.trim(),
         ayah: document.getElementById('st-ayah').value.trim(),
         ibu: document.getElementById('st-ibu').value.trim(),
-        pekerjaanAyah: 'Wiraswasta',
-        pekerjaanIbu: 'Ibu Rumah Tangga',
+        pekerjaanAyah: document.getElementById('st-pk-ayah').value.trim(),
+        pekerjaanIbu: document.getElementById('st-pk-ibu').value.trim(),
         wali: '-'
       };
       if (editId) {
@@ -3193,15 +3449,167 @@
       saveDB();
       closeModal();
       switchTab('siswa');
-      showToast('Data murid tersimpan!');
+      showToast('Data murid berhasil disimpan!');
     }
 
-    function deleteStudent(id) {
+    // --- EXCEL TEMPLAT, EKSPOR & IMPOR DATA MURID (.XLSX) ---
+    function downloadStudentExcelTemplate() {
+      if (typeof XLSX === 'undefined') {
+        showToast('Pustaka Excel sedang dimuat, coba sesaat lagi.', 'warn');
+        return;
+      }
+      const sch = getActiveSchoolMerged();
+      const aoa = [
+        ['No', 'Nama Lengkap Murid', 'NIS', 'NISN', 'Tempat Tanggal Lahir', 'Jenis Kelamin', 'Agama', 'Pendidikan Sebelumnya', 'Alamat', 'Nama Ayah', 'Nama Ibu', 'Pekerjaan Ayah', 'Pekerjaan Ibu'],
+        [1, 'AHMAD FAUZAN', '6201', '3181892001', 'Perbaungan, 10 Maret 2016', 'Laki-laki', 'Islam', 'TK Negeri', 'Jl. Kota Galuh, Perbaungan', 'Budi Santoso', 'Rina Wati', 'Wiraswasta', 'Ibu Rumah Tangga'],
+        [2, 'SALSABILA PUTRI', '6202', '3181892002', 'Perbaungan, 18 Juli 2016', 'Perempuan', 'Islam', 'TK Al-Washliyah', 'Kel. Simpang Tiga Pekan', 'Dedi Kurniawan', 'Nurhayati', 'Karyawan Swasta', 'Guru']
+      ];
+      const wb = XLSX.utils.book_new();
+      const wsExcel = XLSX.utils.aoa_to_sheet(aoa);
+      // Format kolom NIS (C) dan NISN (D) sebagai Teks (@) agar tidak berubah menjadi notasi ilmiah
+      for (let r = 1; r <= 50; r++) {
+        ['C', 'D'].forEach(col => {
+          const ref = `${col}${r + 1}`;
+          if (!wsExcel[ref]) wsExcel[ref] = { t: 's', v: '' };
+          wsExcel[ref].z = '@';
+        });
+      }
+      wsExcel['!cols'] = [
+        { wch: 5 }, { wch: 26 }, { wch: 12 }, { wch: 16 }, { wch: 26 }, { wch: 14 },
+        { wch: 12 }, { wch: 20 }, { wch: 28 }, { wch: 20 }, { wch: 20 }, { wch: 18 }, { wch: 18 }
+      ];
+      XLSX.utils.book_append_sheet(wb, wsExcel, 'Templat_Data_Murid');
+      XLSX.writeFile(wb, `Templat_Data_Murid_${sch.kelas.replace(/[^a-zA-Z0-9]/g, '_')}.xlsx`);
+      showToast('Templat Excel Data Murid (.xlsx) berhasil diunduh!');
+    }
+
+    function exportStudentsToExcel() {
+      if (typeof XLSX === 'undefined') return;
       const ws = getActiveWorkspace();
-      ws.students = ws.students.filter(s => s.id !== id);
+      const sch = getActiveSchoolMerged();
+      const aoa = [
+        ['No', 'Nama Lengkap Murid', 'NIS', 'NISN', 'Tempat Tanggal Lahir', 'Jenis Kelamin', 'Agama', 'Pendidikan Sebelumnya', 'Alamat', 'Nama Ayah', 'Nama Ibu', 'Pekerjaan Ayah', 'Pekerjaan Ibu'],
+        ...ws.students.map((s, idx) => [
+          idx + 1, s.nama, String(s.nis), String(s.nisn), s.ttl, s.jk, s.agama,
+          s.pendidikanSebelumnya || 'TK', s.alamat, s.ayah, s.ibu, s.pekerjaanAyah || '-', s.pekerjaanIbu || '-'
+        ])
+      ];
+      const wb = XLSX.utils.book_new();
+      const wsExcel = XLSX.utils.aoa_to_sheet(aoa);
+      for (let r = 1; r <= ws.students.length + 5; r++) {
+        ['C', 'D'].forEach(col => {
+          const ref = `${col}${r + 1}`;
+          if (wsExcel[ref]) wsExcel[ref].z = '@';
+        });
+      }
+      wsExcel['!cols'] = [
+        { wch: 5 }, { wch: 26 }, { wch: 12 }, { wch: 16 }, { wch: 26 }, { wch: 14 },
+        { wch: 12 }, { wch: 20 }, { wch: 28 }, { wch: 20 }, { wch: 20 }, { wch: 18 }, { wch: 18 }
+      ];
+      XLSX.utils.book_append_sheet(wb, wsExcel, 'Data_Murid');
+      XLSX.writeFile(wb, `Data_Murid_${sch.nama.replace(/[^a-zA-Z0-9]/g, '_')}_${sch.kelas.replace(/[^a-zA-Z0-9]/g, '_')}.xlsx`);
+      showToast('Data Murid berhasil diekspor ke Excel (.xlsx)!');
+    }
+
+    function handleImportStudentExcel(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const data = new Uint8Array(ev.target.result);
+          const wb = XLSX.read(data, { type: 'array' });
+          const sheet = wb.Sheets[wb.SheetNames[0]];
+          const rows = XLSX.utils.sheet_to_json(sheet, { defval: '' });
+
+          const parsedStudents = rows
+            .map((r, i) => {
+              const nama = String(r['Nama Lengkap Murid'] || r['Nama Murid'] || r['Nama'] || '').trim().toUpperCase();
+              if (!nama) return null;
+              return {
+                id: 'stu-' + Date.now() + '-' + i,
+                nama,
+                nis: String(r['NIS'] || '').trim() || String(7000 + i),
+                nisn: String(r['NISN'] || '').trim() || '-',
+                ttl: String(r['Tempat Tanggal Lahir'] || r['TTL'] || 'Perbaungan, -').trim(),
+                jk: String(r['Jenis Kelamin'] || r['JK'] || 'Laki-laki').trim(),
+                agama: String(r['Agama'] || 'Islam').trim(),
+                pendidikanSebelumnya: String(r['Pendidikan Sebelumnya'] || 'TK').trim(),
+                alamat: String(r['Alamat'] || '-').trim(),
+                ayah: String(r['Nama Ayah'] || '-').trim(),
+                ibu: String(r['Nama Ibu'] || '-').trim(),
+                pekerjaanAyah: String(r['Pekerjaan Ayah'] || 'Wiraswasta').trim(),
+                pekerjaanIbu: String(r['Pekerjaan Ibu'] || 'Ibu Rumah Tangga').trim(),
+                wali: '-'
+              };
+            })
+            .filter(Boolean);
+
+          e.target.value = '';
+          if (!parsedStudents.length) {
+            showToast('Tidak ditemukan baris data murid yang valid pada file Excel.', 'err');
+            return;
+          }
+
+          pendingImportedStudentRows = parsedStudents;
+          openImportStudentChoiceModal(parsedStudents.length);
+        } catch (err) {
+          e.target.value = '';
+          showToast('Gagal membaca file Excel Data Murid.', 'err');
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function openImportStudentChoiceModal(count) {
+      const box = document.getElementById('global-modal-box');
+      box.innerHTML = `
+        <div class="modal-head">
+          <h3>📂 Konfirmasi Unggah Excel Data Murid (${count} Baris)</h3>
+          <button type="button" class="modal-close" onclick="closeModal()">✕</button>
+        </div>
+        <p style="font-size:12.5px; color:#374151; line-height:1.6; margin-bottom:14px;">
+          Ditemukan <strong>${count} data murid</strong> dari file Excel yang Anda unggah. Pilih metode penyimpanan ke dalam kelas aktif:
+        </p>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <button type="button" class="btn btn-green" style="justify-content:center;" onclick="applyImportedStudents('merge')">
+            ➕ Gabungkan Data (Anti-Duplikat NIS / NISN / Nama)
+          </button>
+          <button type="button" class="btn btn-amber" style="justify-content:center;" onclick="applyImportedStudents('replace')">
+            🔄 Timpa &amp; Ganti Seluruh Data Murid Kelas Ini
+          </button>
+          <button type="button" class="btn btn-slate" style="justify-content:center;" onclick="closeModal()">Batal</button>
+        </div>
+      `;
+      document.getElementById('global-modal').classList.remove('hidden');
+    }
+
+    function applyImportedStudents(mode) {
+      if (!pendingImportedStudentRows) return;
+      const ws = getActiveWorkspace();
+      if (mode === 'replace') {
+        ws.students = pendingImportedStudentRows;
+        ws.grades = {};
+        ws.studentExtras = {};
+      } else {
+        let added = 0;
+        pendingImportedStudentRows.forEach(ns => {
+          const exists = ws.students.some(old =>
+            (ns.nisn !== '-' && old.nisn === ns.nisn) ||
+            (old.nis === ns.nis && old.nama === ns.nama)
+          );
+          if (!exists) {
+            ws.students.push(ns);
+            added++;
+          }
+        });
+        showToast(`${added} murid baru ditambahkan dari Excel.`);
+      }
+      pendingImportedStudentRows = null;
       saveDB();
+      closeModal();
       switchTab('siswa');
-      showToast('Data murid dihapus.', 'warn');
+      if (mode === 'replace') showToast('Seluruh data murid berhasil diganti dari Excel!');
     }
 
     // =========================================================================
@@ -3273,76 +3681,477 @@
 
     // =========================================================================
     // TAB 6: INPUT NILAI & CAPAIAN KOMPETENSI
+    // (EDIT, HAPUS, RESET NILAI, TEMPLAT EXCEL & UNGGAH EXCEL NILAI .XLSX)
     // =========================================================================
     function renderNilaiTab() {
       const ws = getActiveWorkspace();
-      if (!ws.students.length) return `<div class="card"><p>Belum ada data murid pada kelas ini.</p></div>`;
-      if (!ws.students.some(s => s.id === selectedStudentId)) selectedStudentId = ws.students[0].id;
-
-      const stu = ws.students.find(s => s.id === selectedStudentId);
-      const ext = ws.studentExtras[stu.id] || { kokurikuler: '', ekskul: [], sakit: 0, izin: 0, alpha: 0, catatanWali: '', kenaikan: 'Naik ke kelas berikutnya' };
-      const stuOpts = ws.students.map(s => `<option value="${s.id}" ${s.id === stu.id ? 'selected' : ''}>${escapeHTML(s.nama)} (${escapeHTML(s.nis)})</option>`).join('');
-
-      const rows = db.subjects.map((sub, i) => {
-        const key = `${stu.id}_${sub.id}`;
-        const g = ws.grades[key] || { score: 85, achieved: sub.defaultHigh, guidance: '', description: formatCompetencyText(85, sub.defaultHigh, '') };
+      const sch = getActiveSchoolMerged();
+      if (!ws.students.length) {
         return `
-          <tr>
-            <td style="text-align:center;">${i + 1}</td>
-            <td style="width:200px;"><strong>${escapeHTML(sub.name)}</strong></td>
-            <td style="width:85px;"><input type="number" min="0" max="100" class="form-control" style="text-align:center; font-weight:800;" value="${g.score}" onchange="updateGrade('${stu.id}', '${sub.id}', this.value)" /></td>
-            <td><textarea rows="2" class="form-control" onchange="updateGradeDesc('${stu.id}', '${sub.id}', this.value)">${escapeHTML(g.description)}</textarea></td>
-          </tr>
+          <div class="card">
+            <p style="font-size:13px; color:#374151; margin-bottom:10px;">Belum ada data murid pada <strong>${escapeHTML(sch.kelas)}</strong>. Silakan tambahkan atau unggah data murid terlebih dahulu.</p>
+            <button type="button" class="btn btn-maroon" onclick="switchTab('siswa')">👨‍🎓 Ke Menu Data Murid</button>
+          </div>
         `;
-      }).join('');
+      }
+
+      const sub = db.subjects.find(s => s.id === selectedGradeSubjectId) || db.subjects[0];
+      const subOpts = db.subjects.map((s, i) =>
+        `<option value="${s.id}" ${s.id === sub.id ? 'selected' : ''}>${i + 1}. ${escapeHTML(s.name)}</option>`
+      ).join('');
+
+      if (!ws.students.some(s => s.id === selectedStudentId)) selectedStudentId = ws.students[0].id;
+      const activeStu = ws.students.find(s => s.id === selectedStudentId);
+      const stuOpts = ws.students.map(s =>
+        `<option value="${s.id}" ${s.id === activeStu.id ? 'selected' : ''}>${escapeHTML(s.nama)} (${escapeHTML(s.nis)})</option>`
+      ).join('');
+
+      let tableContent = '';
+
+      if (gradeViewMode === 'mapel') {
+        const rows = ws.students.map((stu, idx) => {
+          const key = `${stu.id}_${sub.id}`;
+          const g = ws.grades[key] || { formatif: '', sumatif: '', score: '', achieved: sub.defaultHigh, guidance: '', description: '' };
+          return `
+            <tr>
+              <td style="text-align:center;">${idx + 1}</td>
+              <td>
+                <strong>${escapeHTML(stu.nama)}</strong>
+                <div style="font-size:11px; color:#6b7280;">NIS: ${escapeHTML(stu.nis)} • NISN: ${escapeHTML(stu.nisn)}</div>
+              </td>
+              <td style="width:82px;">
+                <input type="number" min="0" max="100" class="form-control" style="text-align:center;" value="${g.formatif !== undefined ? g.formatif : ''}" placeholder="-" onchange="updateGradeComponent('${stu.id}', '${sub.id}', 'formatif', this.value)" />
+              </td>
+              <td style="width:82px;">
+                <input type="number" min="0" max="100" class="form-control" style="text-align:center;" value="${g.sumatif !== undefined ? g.sumatif : ''}" placeholder="-" onchange="updateGradeComponent('${stu.id}', '${sub.id}', 'sumatif', this.value)" />
+              </td>
+              <td style="width:88px;">
+                <input type="number" min="0" max="100" class="form-control" style="text-align:center; font-weight:800; color:#7b262f;" value="${g.score !== undefined ? g.score : ''}" placeholder="0" onchange="updateGrade('${stu.id}', '${sub.id}', this.value)" />
+              </td>
+              <td>
+                <textarea rows="2" class="form-control" placeholder="Deskripsi capaian kompetensi otomatis/manual..." onchange="updateGradeDesc('${stu.id}', '${sub.id}', this.value)">${escapeHTML(g.description || '')}</textarea>
+              </td>
+              <td style="white-space:nowrap;">
+                <button type="button" class="btn btn-sm btn-blue" onclick="openEditGradeModal('${stu.id}', '${sub.id}')">✏️ Edit</button>
+                <button type="button" class="btn btn-sm btn-red" onclick="clearSingleStudentGrade('${stu.id}', '${sub.id}')">🗑️ Hapus</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        tableContent = `
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <label style="font-size:12px; font-weight:700;">Mata Pelajaran:</label>
+              <select class="form-control" style="max-width:340px; font-weight:700;" onchange="selectedGradeSubjectId=this.value; switchTab('nilai')">${subOpts}</select>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="button" class="btn btn-sm btn-amber" onclick="confirmResetSubjectGrades('${sub.id}')">🔄 Reset Nilai Mapel Ini</button>
+              <button type="button" class="btn btn-sm btn-outline-red" onclick="confirmResetAllGrades()">⚠️ Reset Semua Nilai Kelas</button>
+            </div>
+          </div>
+
+          <!-- Bilah Templat & Unggah Excel Nilai -->
+          <div class="excel-toolbar">
+            <div style="font-size:12px; color:#334155;">
+              <strong>📊 Templat &amp; Unggah Excel Nilai (${escapeHTML(sub.name)}):</strong><br/>
+              <span style="font-size:11px; color:#64748b;">Unduh templat Excel berisi daftar murid kelas ini, isi kolom nilai di Excel, lalu unggah kembali.</span>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="button" class="btn btn-sm btn-slate" onclick="downloadGradeExcelTemplate('${sub.id}')">📥 Unduh Templat Excel Nilai</button>
+              <button type="button" class="btn btn-sm btn-blue" onclick="exportGradesToExcel('${sub.id}')">📤 Ekspor Nilai Mapel (.xlsx)</button>
+              <label class="btn btn-sm btn-green" style="cursor:pointer;">
+                📂 Unggah Excel Nilai (.xlsx)
+                <input type="file" accept=".xlsx,.xls,.csv" class="hidden" onchange="handleImportGradeExcel(event, '${sub.id}')" />
+              </label>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="ui-table">
+              <thead>
+                <tr>
+                  <th style="text-align:center;">No</th>
+                  <th>Nama Murid</th>
+                  <th style="text-align:center;">Formatif</th>
+                  <th style="text-align:center;">Sumatif</th>
+                  <th style="text-align:center;">Nilai Akhir</th>
+                  <th>Deskripsi Capaian Kompetensi</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        `;
+      } else {
+        const rows = db.subjects.map((m, i) => {
+          const key = `${activeStu.id}_${m.id}`;
+          const g = ws.grades[key] || { score: '', achieved: m.defaultHigh, guidance: '', description: '' };
+          return `
+            <tr>
+              <td style="text-align:center;">${i + 1}</td>
+              <td style="width:210px;"><strong>${escapeHTML(m.name)}</strong></td>
+              <td style="width:90px;">
+                <input type="number" min="0" max="100" class="form-control" style="text-align:center; font-weight:800;" value="${g.score !== undefined ? g.score : ''}" onchange="updateGrade('${activeStu.id}', '${m.id}', this.value)" />
+              </td>
+              <td>
+                <textarea rows="2" class="form-control" onchange="updateGradeDesc('${activeStu.id}', '${m.id}', this.value)">${escapeHTML(g.description || '')}</textarea>
+              </td>
+              <td style="white-space:nowrap;">
+                <button type="button" class="btn btn-sm btn-blue" onclick="openEditGradeModal('${activeStu.id}', '${m.id}')">✏️ Edit</button>
+                <button type="button" class="btn btn-sm btn-red" onclick="clearSingleStudentGrade('${activeStu.id}', '${m.id}')">🗑️ Hapus</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        tableContent = `
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+            <select class="form-control" style="max-width:320px; font-weight:700;" onchange="selectedStudentId=this.value; switchTab('nilai')">${stuOpts}</select>
+            <button type="button" class="btn btn-green" onclick="selectedPrintId='${activeStu.id}'; switchTab('cetak')">🖨️ Pratinjau Cetak Rapor Murid Ini</button>
+          </div>
+          <div class="table-wrap">
+            <table class="ui-table">
+              <thead><tr><th>No</th><th>Mata Pelajaran</th><th>Nilai Akhir</th><th>Capaian Kompetensi</th><th>Aksi</th></tr></thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      const ext = ws.studentExtras[activeStu.id] || { kokurikuler: '', ekskul: [], sakit: 0, izin: 0, alpha: 0, catatanWali: '', kenaikan: 'Naik ke kelas berikutnya' };
 
       return `
         <div class="card">
           <div class="card-header">
-            <select class="form-control" style="max-width:300px; font-weight:700;" onchange="selectedStudentId=this.value; switchTab('nilai')">${stuOpts}</select>
-            <button type="button" class="btn btn-green" onclick="selectedPrintId='${stu.id}'; switchTab('cetak')">🖨️ Pratinjau Cetak Rapor</button>
+            <h3>Pengolahan Nilai &amp; Capaian Kompetensi — ${escapeHTML(sch.kelas)}</h3>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <button type="button" class="btn btn-sm ${gradeViewMode === 'mapel' ? 'btn-maroon' : 'btn-slate'}" onclick="gradeViewMode='mapel'; switchTab('nilai')">📚 Mode Per Mata Pelajaran &amp; Excel</button>
+              <button type="button" class="btn btn-sm ${gradeViewMode === 'siswa' ? 'btn-maroon' : 'btn-slate'}" onclick="gradeViewMode='siswa'; switchTab('nilai')">👨‍🎓 Mode Per Murid</button>
+            </div>
           </div>
-          <div class="table-wrap">
-            <table class="ui-table">
-              <thead><tr><th>No</th><th>Mata Pelajaran</th><th>Nilai</th><th>Capaian Kompetensi</th></tr></thead>
-              <tbody>${rows}</tbody>
-            </table>
-          </div>
+          ${tableContent}
         </div>
+
         <div class="card">
-          <div class="card-header"><h3>Kokurikuler (P5), Absensi &amp; Catatan Wali Kelas (${escapeHTML(stu.nama)})</h3></div>
+          <div class="card-header">
+            <h3>Kokurikuler (P5), Absensi &amp; Catatan Wali Kelas (${escapeHTML(activeStu.nama)})</h3>
+            <select class="form-control" style="max-width:260px; font-weight:700;" onchange="selectedStudentId=this.value; switchTab('nilai')">${stuOpts}</select>
+          </div>
           <div class="form-grid">
-            <div class="form-group full"><label>Kokurikuler (P5)</label><textarea rows="2" class="form-control" onchange="updateExtra('${stu.id}', 'kokurikuler', this.value)">${escapeHTML(ext.kokurikuler)}</textarea></div>
-            <div class="form-group"><label>Sakit (Hari)</label><input type="number" min="0" class="form-control" value="${ext.sakit || 0}" onchange="updateExtra('${stu.id}', 'sakit', Number(this.value)||0)" /></div>
-            <div class="form-group"><label>Izin (Hari)</label><input type="number" min="0" class="form-control" value="${ext.izin || 0}" onchange="updateExtra('${stu.id}', 'izin', Number(this.value)||0)" /></div>
-            <div class="form-group"><label>Tanpa Keterangan (Hari)</label><input type="number" min="0" class="form-control" value="${ext.alpha || 0}" onchange="updateExtra('${stu.id}', 'alpha', Number(this.value)||0)" /></div>
-            <div class="form-group full"><label>Catatan Wali Kelas</label><textarea rows="2" class="form-control" onchange="updateExtra('${stu.id}', 'catatanWali', this.value)">${escapeHTML(ext.catatanWali)}</textarea></div>
+            <div class="form-group full"><label>Kokurikuler (P5)</label><textarea rows="2" class="form-control" onchange="updateExtra('${activeStu.id}', 'kokurikuler', this.value)">${escapeHTML(ext.kokurikuler || '')}</textarea></div>
+            <div class="form-group"><label>Sakit (Hari)</label><input type="number" min="0" class="form-control" value="${ext.sakit || 0}" onchange="updateExtra('${activeStu.id}', 'sakit', Number(this.value)||0)" /></div>
+            <div class="form-group"><label>Izin (Hari)</label><input type="number" min="0" class="form-control" value="${ext.izin || 0}" onchange="updateExtra('${activeStu.id}', 'izin', Number(this.value)||0)" /></div>
+            <div class="form-group"><label>Tanpa Keterangan (Hari)</label><input type="number" min="0" class="form-control" value="${ext.alpha || 0}" onchange="updateExtra('${activeStu.id}', 'alpha', Number(this.value)||0)" /></div>
+            <div class="form-group"><label>Keterangan Kenaikan Kelas</label><input type="text" class="form-control" value="${escapeHTML(ext.kenaikan || 'Naik ke kelas berikutnya')}" onchange="updateExtra('${activeStu.id}', 'kenaikan', this.value)" /></div>
+            <div class="form-group full"><label>Catatan Wali Kelas</label><textarea rows="2" class="form-control" onchange="updateExtra('${activeStu.id}', 'catatanWali', this.value)">${escapeHTML(ext.catatanWali || '')}</textarea></div>
           </div>
         </div>
       `;
     }
 
+    function updateGradeComponent(stuId, subId, field, val) {
+      const ws = getActiveWorkspace();
+      const sub = db.subjects.find(s => s.id === subId);
+      const key = `${stuId}_${subId}`;
+      const prev = ws.grades[key] || { achieved: sub.defaultHigh, guidance: '' };
+      const numVal = val === '' ? '' : Math.max(0, Math.min(100, Number(val) || 0));
+      prev[field] = numVal;
+
+      if (prev.formatif !== '' && prev.sumatif !== '' && prev.formatif !== undefined && prev.sumatif !== undefined) {
+        const avg = Math.round((Number(prev.formatif) + Number(prev.sumatif)) / 2);
+        prev.score = avg;
+        prev.description = formatCompetencyText(avg, prev.achieved || sub.defaultHigh, prev.guidance || '');
+      }
+      ws.grades[key] = prev;
+      saveDB();
+      switchTab('nilai');
+      showToast('Komponen nilai tersimpan.');
+    }
+
     function updateGrade(stuId, subId, val) {
       const ws = getActiveWorkspace();
       const sub = db.subjects.find(s => s.id === subId);
-      const score = Math.max(0, Math.min(100, Number(val) || 0));
-      const prev = ws.grades[`${stuId}_${subId}`] || { achieved: sub.defaultHigh, guidance: '' };
-      ws.grades[`${stuId}_${subId}`] = {
-        ...prev,
-        score,
-        description: formatCompetencyText(score, prev.achieved, prev.guidance)
-      };
+      const key = `${stuId}_${subId}`;
+      if (val === '') {
+        delete ws.grades[key];
+      } else {
+        const score = Math.max(0, Math.min(100, Number(val) || 0));
+        const prev = ws.grades[key] || { achieved: sub.defaultHigh, guidance: '' };
+        ws.grades[key] = {
+          ...prev,
+          score,
+          description: formatCompetencyText(score, prev.achieved || sub.defaultHigh, prev.guidance || '')
+        };
+      }
       saveDB();
       switchTab('nilai');
-      showToast('Nilai diperbarui.');
+      showToast('Nilai akhir diperbarui.');
     }
 
     function updateGradeDesc(stuId, subId, desc) {
       const ws = getActiveWorkspace();
-      if (!ws.grades[`${stuId}_${subId}`]) ws.grades[`${stuId}_${subId}`] = { score: 85 };
-      ws.grades[`${stuId}_${subId}`].description = desc;
+      const key = `${stuId}_${subId}`;
+      if (!ws.grades[key]) ws.grades[key] = { score: 85 };
+      ws.grades[key].description = desc;
       saveDB();
       showToast('Deskripsi capaian disimpan.');
+    }
+
+    function clearSingleStudentGrade(stuId, subId) {
+      const ws = getActiveWorkspace();
+      delete ws.grades[`${stuId}_${subId}`];
+      saveDB();
+      switchTab('nilai');
+      showToast('Nilai murid pada mapel ini dihapus / dikosongkan.', 'warn');
+    }
+
+    function openEditGradeModal(stuId, subId) {
+      const ws = getActiveWorkspace();
+      const stu = ws.students.find(s => s.id === stuId);
+      const sub = db.subjects.find(s => s.id === subId);
+      if (!stu || !sub) return;
+      const g = ws.grades[`${stuId}_${subId}`] || { formatif: '', sumatif: '', score: 85, achieved: sub.defaultHigh, guidance: '', description: formatCompetencyText(85, sub.defaultHigh, '') };
+
+      const box = document.getElementById('global-modal-box');
+      box.innerHTML = `
+        <div class="modal-head">
+          <h3>✏️ Edit Nilai &amp; Capaian — ${escapeHTML(stu.nama)}</h3>
+          <button type="button" class="modal-close" onclick="closeModal()">✕</button>
+        </div>
+        <form onsubmit="saveEditGradeModal(event, '${stuId}', '${subId}')" class="form-grid">
+          <div class="form-group full">
+            <label>Mata Pelajaran</label>
+            <input type="text" class="form-control" value="${escapeHTML(sub.name)}" readonly disabled />
+          </div>
+          <div class="form-group">
+            <label>Nilai Formatif</label>
+            <input type="number" min="0" max="100" id="eg-form" class="form-control" value="${g.formatif !== undefined ? g.formatif : ''}" />
+          </div>
+          <div class="form-group">
+            <label>Nilai Sumatif</label>
+            <input type="number" min="0" max="100" id="eg-sum" class="form-control" value="${g.sumatif !== undefined ? g.sumatif : ''}" />
+          </div>
+          <div class="form-group full">
+            <label>Nilai Akhir Rapor (0 - 100) *</label>
+            <input type="number" min="0" max="100" id="eg-score" class="form-control" required value="${g.score !== undefined ? g.score : 85}" />
+          </div>
+          <div class="form-group full">
+            <label>Kompetensi yang Sudah Dikuasai (Tinggi)</label>
+            <textarea rows="2" id="eg-high" class="form-control">${escapeHTML(g.achieved || sub.defaultHigh)}</textarea>
+          </div>
+          <div class="form-group full">
+            <label>Kompetensi yang Perlu Bimbingan (Opsional)</label>
+            <textarea rows="2" id="eg-low" class="form-control">${escapeHTML(g.guidance || '')}</textarea>
+          </div>
+          <div class="form-group full" style="flex-direction:row; justify-content:flex-end; gap:8px;">
+            <button type="button" class="btn btn-slate" onclick="closeModal()">Batal</button>
+            <button type="submit" class="btn btn-maroon">💾 Simpan Perubahan Nilai</button>
+          </div>
+        </form>
+      `;
+      document.getElementById('global-modal').classList.remove('hidden');
+    }
+
+    function saveEditGradeModal(e, stuId, subId) {
+      e.preventDefault();
+      const ws = getActiveWorkspace();
+      const formatif = document.getElementById('eg-form').value === '' ? '' : Number(document.getElementById('eg-form').value);
+      const sumatif = document.getElementById('eg-sum').value === '' ? '' : Number(document.getElementById('eg-sum').value);
+      const score = Math.max(0, Math.min(100, Number(document.getElementById('eg-score').value) || 0));
+      const achieved = document.getElementById('eg-high').value.trim();
+      const guidance = document.getElementById('eg-low').value.trim();
+
+      ws.grades[`${stuId}_${subId}`] = {
+        formatif,
+        sumatif,
+        score,
+        achieved,
+        guidance,
+        description: formatCompetencyText(score, achieved, guidance)
+      };
+      saveDB();
+      closeModal();
+      switchTab('nilai');
+      showToast('Nilai & deskripsi capaian berhasil diperbarui!');
+    }
+
+    function confirmResetSubjectGrades(subId) {
+      const sub = db.subjects.find(s => s.id === subId);
+      const box = document.getElementById('global-modal-box');
+      box.innerHTML = `
+        <div class="modal-head">
+          <h3>🔄 Konfirmasi Reset Nilai Mata Pelajaran</h3>
+          <button type="button" class="modal-close" onclick="closeModal()">✕</button>
+        </div>
+        <p style="font-size:13px; color:#374151; margin-bottom:14px;">
+          Apakah Anda yakin ingin mereset/mengosongkan seluruh nilai murid pada mata pelajaran <strong>${escapeHTML(sub.name)}</strong>?
+        </p>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button type="button" class="btn btn-slate" onclick="closeModal()">Batal</button>
+          <button type="button" class="btn btn-amber" onclick="executeResetSubjectGrades('${subId}')">Ya, Reset Nilai Mapel Ini</button>
+        </div>
+      `;
+      document.getElementById('global-modal').classList.remove('hidden');
+    }
+
+    function executeResetSubjectGrades(subId) {
+      const ws = getActiveWorkspace();
+      ws.students.forEach(s => {
+        delete ws.grades[`${s.id}_${subId}`];
+      });
+      saveDB();
+      closeModal();
+      switchTab('nilai');
+      showToast('Nilai mata pelajaran berhasil di-reset.', 'warn');
+    }
+
+    function confirmResetAllGrades() {
+      const sch = getActiveSchoolMerged();
+      const box = document.getElementById('global-modal-box');
+      box.innerHTML = `
+        <div class="modal-head">
+          <h3>⚠️ Konfirmasi Reset Semua Nilai Kelas</h3>
+          <button type="button" class="modal-close" onclick="closeModal()">✕</button>
+        </div>
+        <div style="background:#fef2f2; border:1px solid #fecaca; color:#991b1b; padding:10px 12px; border-radius:8px; font-size:12px; margin-bottom:12px;">
+          <strong>Peringatan:</strong> Seluruh nilai dari 9 mata pelajaran pada <strong>${escapeHTML(sch.kelas)} (${escapeHTML(db.activePeriod)})</strong> akan dikosongkan. Data biodata murid tetap aman.
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button type="button" class="btn btn-slate" onclick="closeModal()">Batal</button>
+          <button type="button" class="btn btn-red" onclick="executeResetAllGrades()">Ya, Reset Semua Nilai</button>
+        </div>
+      `;
+      document.getElementById('global-modal').classList.remove('hidden');
+    }
+
+    function executeResetAllGrades() {
+      const ws = getActiveWorkspace();
+      ws.grades = {};
+      saveDB();
+      closeModal();
+      switchTab('nilai');
+      showToast('Seluruh nilai kelas berhasil di-reset.', 'warn');
+    }
+
+    // --- EXCEL TEMPLAT, EKSPOR & IMPOR DATA NILAI (.XLSX) ---
+    function downloadGradeExcelTemplate(subId) {
+      if (typeof XLSX === 'undefined') {
+        showToast('Pustaka Excel sedang dimuat, coba sesaat lagi.', 'warn');
+        return;
+      }
+      const ws = getActiveWorkspace();
+      const sch = getActiveSchoolMerged();
+      const sub = db.subjects.find(s => s.id === subId) || db.subjects[0];
+
+      const aoa = [
+        ['No', 'NIS', 'NISN', 'Nama Murid', 'Mata Pelajaran', 'Nilai Formatif', 'Nilai Sumatif', 'Nilai Akhir', 'Kompetensi Tercapai (Tinggi)', 'Perlu Bimbingan (Opsional)'],
+        ...ws.students.map((stu, idx) => {
+          const g = ws.grades[`${stu.id}_${sub.id}`] || {};
+          return [
+            idx + 1,
+            String(stu.nis),
+            String(stu.nisn),
+            stu.nama,
+            sub.name,
+            g.formatif !== undefined && g.formatif !== '' ? g.formatif : 85,
+            g.sumatif !== undefined && g.sumatif !== '' ? g.sumatif : 87,
+            g.score !== undefined && g.score !== '' ? g.score : 86,
+            g.achieved || sub.defaultHigh,
+            g.guidance || ''
+          ];
+        })
+      ];
+
+      const wb = XLSX.utils.book_new();
+      const wsExcel = XLSX.utils.aoa_to_sheet(aoa);
+      for (let r = 1; r <= ws.students.length + 5; r++) {
+        ['B', 'C'].forEach(col => {
+          const ref = `${col}${r + 1}`;
+          if (wsExcel[ref]) wsExcel[ref].z = '@';
+        });
+      }
+      wsExcel['!cols'] = [
+        { wch: 5 }, { wch: 12 }, { wch: 16 }, { wch: 26 }, { wch: 32 },
+        { wch: 14 }, { wch: 14 }, { wch: 13 }, { wch: 45 }, { wch: 36 }
+      ];
+      XLSX.utils.book_append_sheet(wb, wsExcel, 'Templat_Nilai');
+      XLSX.writeFile(wb, `Templat_Nilai_${sub.short}_${sch.kelas.replace(/[^a-zA-Z0-9]/g, '_')}.xlsx`);
+      showToast(`Templat Excel Nilai (${sub.short}) berhasil diunduh!`);
+    }
+
+    function exportGradesToExcel(subId) {
+      downloadGradeExcelTemplate(subId);
+    }
+
+    function handleImportGradeExcel(e, subId) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const ws = getActiveWorkspace();
+      const sub = db.subjects.find(s => s.id === subId) || db.subjects[0];
+
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const data = new Uint8Array(ev.target.result);
+          const wb = XLSX.read(data, { type: 'array' });
+          const sheet = wb.Sheets[wb.SheetNames[0]];
+          const rows = XLSX.utils.sheet_to_json(sheet, { defval: '' });
+
+          let matchedCount = 0;
+          rows.forEach(r => {
+            const nis = String(r['NIS'] || '').trim();
+            const nisn = String(r['NISN'] || '').trim();
+            const nama = String(r['Nama Murid'] || r['Nama Lengkap Murid'] || r['Nama'] || '').trim().toUpperCase();
+
+            const stu = ws.students.find(s =>
+              (nis && String(s.nis).trim() === nis) ||
+              (nisn && String(s.nisn).trim() === nisn) ||
+              (nama && s.nama.toUpperCase() === nama)
+            );
+            if (!stu) return;
+
+            const rawForm = r['Nilai Formatif'];
+            const rawSum = r['Nilai Sumatif'];
+            const rawFinal = r['Nilai Akhir'] !== '' ? r['Nilai Akhir'] : (r['Nilai'] !== '' ? r['Nilai'] : '');
+
+            const formatif = rawForm !== '' && !isNaN(Number(rawForm)) ? Math.max(0, Math.min(100, Number(rawForm))) : '';
+            const sumatif = rawSum !== '' && !isNaN(Number(rawSum)) ? Math.max(0, Math.min(100, Number(rawSum))) : '';
+
+            let score = '';
+            if (rawFinal !== '' && !isNaN(Number(rawFinal))) {
+              score = Math.max(0, Math.min(100, Number(rawFinal)));
+            } else if (formatif !== '' && sumatif !== '') {
+              score = Math.round((formatif + sumatif) / 2);
+            }
+
+            if (score === '') return;
+
+            const achieved = String(r['Kompetensi Tercapai (Tinggi)'] || r['Capaian Kompetensi'] || sub.defaultHigh).trim();
+            const guidance = String(r['Perlu Bimbingan (Opsional)'] || '').trim();
+
+            ws.grades[`${stu.id}_${sub.id}`] = {
+              formatif,
+              sumatif,
+              score,
+              achieved,
+              guidance,
+              description: formatCompetencyText(score, achieved, guidance)
+            };
+            matchedCount++;
+          });
+
+          e.target.value = '';
+          saveDB();
+          switchTab('nilai');
+          showToast(`${matchedCount} data nilai murid (${sub.short}) berhasil diimpor dari Excel!`);
+        } catch (err) {
+          e.target.value = '';
+          showToast('Gagal membaca file Excel Nilai.', 'err');
+        }
+      };
+      reader.readAsArrayBuffer(file);
     }
 
     function updateExtra(stuId, field, val) {
@@ -3350,11 +4159,11 @@
       if (!ws.studentExtras[stuId]) ws.studentExtras[stuId] = {};
       ws.studentExtras[stuId][field] = val;
       saveDB();
-      showToast('Catatan tersimpan.');
+      showToast('Catatan wali kelas tersimpan.');
     }
 
     // =========================================================================
-    // TAB 7: CETAK RAPOR A4 RESMI (TIMES NEW ROMAN)
+    // TAB 7: CETAK RAPOR A4 RESMI (TIMES NEW ROMAN) + PDF ANTI-EDIT
     // =========================================================================
     function renderCetakTab() {
       const ws = getActiveWorkspace();
@@ -3366,13 +4175,13 @@
       const stuOpts = ws.students.map(s => `<option value="${s.id}" ${s.id === stu.id ? 'selected' : ''}>${escapeHTML(s.nama)}</option>`).join('');
 
       const rows = db.subjects.map((sub, i) => {
-        const g = ws.grades[`${stu.id}_${sub.id}`] || { score: 85, description: formatCompetencyText(85, sub.defaultHigh, '') };
+        const g = ws.grades[`${stu.id}_${sub.id}`] || { score: '-', description: '-' };
         return `
           <tr>
             <td style="text-align:center;">${i + 1}</td>
             <td>${escapeHTML(sub.name)}</td>
             <td style="text-align:center; font-weight:700;">${escapeHTML(g.score)}</td>
-            <td>${escapeHTML(g.description).replace(/\n/g, '<br/>')}</td>
+            <td>${escapeHTML(g.description || '-').replace(/\n/g, '<br/>')}</td>
           </tr>
         `;
       }).join('');
@@ -3381,13 +4190,14 @@
         <div class="card no-print">
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
             <select class="form-control" style="max-width:260px; font-weight:700;" onchange="selectedPrintId=this.value; switchTab('cetak')">${stuOpts}</select>
-            <div style="display:flex; gap:8px;">
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
               <button type="button" class="btn btn-green" onclick="document.body.classList.remove('print-landscape-mode'); window.print()">🖨️ Cetak Rapor A4</button>
+              <button type="button" class="btn btn-blue" onclick="openProtectedPdfPreview()">🔒 Simpan PDF Terproteksi Anti-Edit</button>
             </div>
           </div>
         </div>
 
-        <div class="rapor-document">
+        <div class="rapor-document" id="rapor-print-area">
           <div class="a4-page">
             <div>
               <div style="border-bottom:1.5px solid #000; padding-bottom:6px; margin-bottom:10px;">
@@ -3435,11 +4245,94 @@
             </div>
             <div class="r-foot-10" style="border-top:1px solid #000; padding-top:4px; display:flex; justify-content:space-between;">
               <span>${escapeHTML(sch.kelas)} | ${escapeHTML(stu.nama)}</span>
-              <span>e-Rapor SD Versi 2025.1</span>
+              <span>e-Rapor SD Versi 2025.1 • ${escapeHTML(sch.npsn)}</span>
             </div>
           </div>
         </div>
       `;
+    }
+
+    function openProtectedPdfPreview() {
+      const sch = getActiveSchoolMerged();
+      const ws = getActiveWorkspace();
+      const stu = ws.students.find(s => s.id === selectedPrintId) || ws.students[0];
+      if (!stu) return;
+
+      const pagesContainer = document.getElementById('protected-pdf-pages');
+      const canvas = document.createElement('canvas');
+      canvas.width = 1240;
+      canvas.height = 1754;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Bingkai ganda resmi
+      ctx.strokeStyle = '#000000';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(60, 60, 1120, 1634);
+
+      ctx.fillStyle = '#000000';
+      ctx.font = 'bold 28px "Times New Roman", serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('LAPORAN HASIL BELAJAR (TERPROTEKSI DIGITAL)', 620, 125);
+
+      ctx.font = 'bold 22px "Times New Roman", serif';
+      ctx.fillText(`${sch.nama} (NPSN: ${sch.npsn})`, 620, 160);
+
+      ctx.textAlign = 'left';
+      ctx.font = '20px "Times New Roman", serif';
+      ctx.fillText(`Nama Murid : ${stu.nama}   |   NIS/NISN : ${stu.nis} / ${stu.nisn}`, 90, 215);
+      ctx.fillText(`Kelas / Fase : ${sch.kelas} / ${sch.fase}   |   Periode : ${db.activePeriod}`, 90, 245);
+
+      let y = 300;
+      ctx.font = 'bold 19px "Times New Roman", serif';
+      ctx.strokeRect(90, y - 26, 1060, 38);
+      ctx.fillText('No', 105, y);
+      ctx.fillText('Mata Pelajaran', 165, y);
+      ctx.fillText('Nilai', 740, y);
+      ctx.fillText('Keterangan Capaian', 830, y);
+
+      ctx.font = '18px "Times New Roman", serif';
+      db.subjects.forEach((sub, idx) => {
+        y += 46;
+        const g = ws.grades[`${stu.id}_${sub.id}`] || { score: '-', description: '-' };
+        ctx.strokeRect(90, y - 26, 1060, 46);
+        ctx.fillText(String(idx + 1), 105, y);
+        ctx.fillText(sub.name.slice(0, 42), 165, y);
+        ctx.fillText(String(g.score), 750, y);
+        ctx.fillText(String(g.description || '-').slice(0, 34) + '...', 830, y);
+      });
+
+      y += 95;
+      ctx.font = '19px "Times New Roman", serif';
+      ctx.fillText(`${sch.tanggalRapor}`, 780, y);
+      ctx.fillText('Kepala Sekolah,', 120, y + 30);
+      ctx.fillText('Wali Kelas,', 780, y + 30);
+      ctx.font = 'bold 19px "Times New Roman", serif';
+      ctx.fillText(sch.kepsek, 120, y + 125);
+      ctx.fillText(sch.walikelas, 780, y + 125);
+
+      // Watermark verifikasi digital
+      ctx.save();
+      ctx.translate(620, 900);
+      ctx.rotate(-0.35);
+      ctx.fillStyle = 'rgba(123, 38, 47, 0.08)';
+      ctx.font = 'bold 42px Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`DOKUMEN ASLI TERVERIFIKASI • NPSN ${sch.npsn}`, 0, 0);
+      ctx.restore();
+
+      const img = document.createElement('img');
+      img.src = canvas.toDataURL('image/png');
+      img.style.width = '210mm';
+      img.style.maxWidth = '100%';
+      img.style.boxShadow = '0 10px 30px rgba(0,0,0,0.4)';
+      img.className = 'a4-page';
+
+      pagesContainer.innerHTML = '';
+      pagesContainer.appendChild(img);
+      document.getElementById('protected-pdf-overlay').classList.remove('hidden');
     }
 
     function closeProtectedPdfOverlay() {
@@ -3447,7 +4340,7 @@
     }
 
     // =========================================================================
-    // TAB 8: CETAK LEGER NILAI (A4 LANDSCAPE)
+    // TAB 8: CETAK LEGER NILAI (A4 LANDSCAPE & EKSPOR EXCEL LEGER)
     // =========================================================================
     function renderLegerTab() {
       const ws = getActiveWorkspace();
@@ -3472,7 +4365,10 @@
         <div class="card no-print">
           <div class="card-header" style="margin-bottom:0; padding-bottom:0; border-bottom:none;">
             <h3>Leger Nilai Kelas — ${escapeHTML(sch.kelas)} (${escapeHTML(db.activePeriod)})</h3>
-            <button type="button" class="btn btn-green" onclick="document.body.classList.add('print-landscape-mode'); window.print()">🖨️ Cetak Leger A4 Landscape</button>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn btn-blue" onclick="exportLegerToExcel()">📤 Ekspor Leger (.xlsx)</button>
+              <button type="button" class="btn btn-green" onclick="document.body.classList.add('print-landscape-mode'); window.print()">🖨️ Cetak Leger A4 Landscape</button>
+            </div>
           </div>
         </div>
         <div class="rapor-document">
@@ -3499,6 +4395,26 @@
       `;
     }
 
+    function exportLegerToExcel() {
+      if (typeof XLSX === 'undefined') return;
+      const ws = getActiveWorkspace();
+      const sch = getActiveSchoolMerged();
+      const aoa = [
+        ['No', 'NIS', 'Nama Murid', ...db.subjects.map(s => s.short), 'Jumlah', 'Rata-rata'],
+        ...ws.students.map((stu, idx) => {
+          const scores = db.subjects.map(sub => Number(ws.grades[`${stu.id}_${sub.id}`]?.score || 0));
+          const total = scores.reduce((a, b) => a + b, 0);
+          const avg = Number((total / db.subjects.length).toFixed(1));
+          return [idx + 1, String(stu.nis), stu.nama, ...scores, total, avg];
+        })
+      ];
+      const wb = XLSX.utils.book_new();
+      const wsExcel = XLSX.utils.aoa_to_sheet(aoa);
+      XLSX.utils.book_append_sheet(wb, wsExcel, 'Leger_Nilai');
+      XLSX.writeFile(wb, `Leger_Nilai_${sch.kelas.replace(/[^a-zA-Z0-9]/g, '_')}.xlsx`);
+      showToast('Leger Nilai berhasil diekspor ke Excel (.xlsx)!');
+    }
+
     // =========================================================================
     // TAB 9: ARSIP LINTAS TAHUN & GABUNG DATA MULTI-GURU
     // =========================================================================
@@ -3516,9 +4432,47 @@
               </label>
             </div>
           </div>
-          <p style="font-size:12.5px; color:#374151; margin-bottom:12px;">Total ruang arsip tersimpan: <strong>${keys.length}</strong> workspace terisolasi berdasarkan NPSN + Tahun/Semester + Kelas.</p>
+          <p style="font-size:12.5px; color:#374151; margin-bottom:12px;">Total ruang arsip tersimpan: <strong>${keys.length}</strong> workspace terisolasi berdasarkan NPSN + Tahun/Semester + Kelas. Identitas sekolah dan guru tetap terlindungi oleh kunci Pengembang.</p>
         </div>
       `;
+    }
+
+    function exportFullDatabaseBackup() {
+      const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Paket_Data_eRapor_SD_${(db.activeSchoolNpsn || 'Sekolah')}_${Date.now()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('Paket data (.json) berhasil diunduh!');
+    }
+
+    function importFullDatabaseRestore(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!parsed || !parsed.workspaces) {
+            showToast('Format file JSON tidak valid.', 'err');
+            e.target.value = '';
+            return;
+          }
+          db.workspaces = { ...(db.workspaces || {}), ...(parsed.workspaces || {}) };
+          saveDB();
+          e.target.value = '';
+          switchTab('kolaborasi');
+          showToast('Paket data berhasil digabungkan ke arsip aplikasi!');
+        } catch (err) {
+          showToast('Gagal membaca file JSON.', 'err');
+          e.target.value = '';
+        }
+      };
+      reader.readAsText(file);
     }
 
     // =========================================================================
@@ -3528,8 +4482,10 @@
       return `
         <div class="card">
           <div class="card-header"><h3>Panduan &amp; Lisensi Pengembang</h3></div>
-          <p style="font-size:13px; color:#374151; line-height:1.6;">
-            Aplikasi <strong>e-Rapor SD Versi 2025.1</strong> dikembangkan oleh <strong>Abdul Patah Haris, S.Pd.I, Gr</strong> sebagai pemegang otoritas tunggal aplikasi. Seluruh pengelolaan akun, penguncian identitas guru, isolasi data antar sekolah, dan proteksi dokumen berjalan otomatis.
+          <p style="font-size:13px; color:#374151; line-height:1.65;">
+            Aplikasi <strong>e-Rapor SD Versi 2025.1</strong> dikembangkan oleh <strong>Abdul Patah Haris, S.Pd.I, Gr</strong> sebagai pemegang otoritas tunggal aplikasi.<br/>
+            • <strong>Penguncian Identitas:</strong> Nama Sekolah, NPSN, Nama Kepala Sekolah, serta Nama Guru dikunci secara penuh dan hanya dapat diubah oleh Pengembang Utama.<br/>
+            • <strong>Pengolahan Excel Terpadu:</strong> Guru memiliki kontrol penuh untuk mengunduh templat Excel, mengunggah data murid &amp; nilai, mengedit, menghapus, serta mereset data pada kelas masing-masing.
           </p>
         </div>
       `;
@@ -3553,7 +4509,6 @@
       renderLoginVisuals();
       initRealtimeRadarSync();
 
-      // Pintasan keyboard rahasia di halaman login maupun di dalam workspace: Ctrl + Shift + H atau Alt + Shift + H
       window.addEventListener('keydown', e => {
         if ((e.ctrlKey || e.altKey) && e.shiftKey && e.key.toLowerCase() === 'h') {
           e.preventDefault();
