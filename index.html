@@ -1601,7 +1601,7 @@
 
       <div class="sidebar-dev-foot">
         <div>Pengembang Aplikasi:</div>
-        <strong style="color:#ffffff;">Abdul Patah Haris, S.Pd.I, Gr</strong>
+        <strong style="color:#ffffff;">Abdul Patah Haris, S.Pd.I., Gr.</strong>
         <div style="margin-top:3px; color:#94a3b8;">Otoritas penuh dikendalikan langsung oleh Pengembang.</div>
       </div>
     </aside>
@@ -1643,7 +1643,7 @@
           altUsername: 'abdulharis',
           password: 'haris2025',
           masterKey: 'HARIS2025',
-          fullName: 'Abdul Patah Haris, S.Pd.I, Gr',
+          fullName: 'Abdul Patah Haris, S.Pd.I., Gr.',
           role: 'Pengembang Aplikasi'
         },
         schoolsList: [
@@ -1656,9 +1656,9 @@
             kecamatan: 'Perbaungan',
             kabupaten: 'Serdang Bedagai',
             provinsi: 'Sumatera Utara',
-            kepsek: 'PAINI WIDDAD, S.Pd',
+            kepsek: 'PAINI WIDDAD, S.Pd.',
             nipKepsek: '19701220 199403 2 005',
-            walikelas: 'Siti Rahmah, S.Pd',
+            walikelas: 'Siti Rahmah, S.Pd.',
             nipWalikelas: '19840425 201407 2 004',
             kelas: 'Kelas IV (Empat)',
             fase: 'B',
@@ -1674,9 +1674,9 @@
             kecamatan: 'Perbaungan',
             kabupaten: 'Serdang Bedagai',
             provinsi: 'Sumatera Utara',
-            kepsek: 'Drs. Ahmad Fauzi, M.Pd',
+            kepsek: 'Drs. Ahmad Fauzi, M.Pd.',
             nipKepsek: '19680514 199203 1 004',
-            walikelas: 'Rina Marlina, S.Pd',
+            walikelas: 'Rina Marlina, S.Pd.SD.',
             nipWalikelas: '19870910 201504 2 002',
             kelas: 'Kelas IV (Empat)',
             fase: 'B',
@@ -1693,9 +1693,9 @@
           kecamatan: 'Perbaungan',
           kabupaten: 'Serdang Bedagai',
           provinsi: 'Sumatera Utara',
-          kepsek: 'PAINI WIDDAD, S.Pd',
+          kepsek: 'PAINI WIDDAD, S.Pd.',
           nipKepsek: '19701220 199403 2 005',
-          walikelas: 'Siti Rahmah, S.Pd',
+          walikelas: 'Siti Rahmah, S.Pd.',
           nipWalikelas: '19840425 201407 2 004',
           kelas: 'Kelas IV (Empat)',
           fase: 'B',
@@ -1709,7 +1709,7 @@
         users: [
           {
             id: 'usr-guru-aktif',
-            fullName: 'Siti Rahmah, S.Pd',
+            fullName: 'Siti Rahmah, S.Pd.',
             nip: '19840425 201407 2 004',
             username: 'guru',
             password: '123456',
@@ -1735,7 +1735,7 @@
           {
             time: 'Sistem Aktif • TA 2025/2026',
             username: 'pengembang',
-            status: 'Otoritas Tunggal Abdul Patah Haris, S.Pd.I, Gr Siap',
+            status: 'Otoritas Tunggal Abdul Patah Haris, S.Pd.I., Gr. Siap',
             ok: true
           }
         ],
@@ -1899,6 +1899,18 @@
         res += `\nPerlu bimbingan dalam hal ${g}.`;
       }
       return res;
+    }
+
+    // Helper pembakuan penulisan gelar akademik agar 'd' pada S.Pd. / M.Pd. selalu kecil (tidak S.PD.)
+    function normalizeAcademicTitle(nameStr) {
+      if (!nameStr) return '';
+      return String(nameStr)
+        .replace(/\bS\.?\s*PD\.?\s*SD\.?/gi, 'S.Pd.SD.')
+        .replace(/\bS\.?\s*PD\.?\s*I\b/gi, 'S.Pd.I')
+        .replace(/\bS\.?\s*PD\.?/gi, 'S.Pd.')
+        .replace(/\bM\.?\s*PD\.?/gi, 'M.Pd.')
+        .replace(/\.\./g, '.')
+        .trim();
     }
 
     function saveDB() {
@@ -2225,7 +2237,7 @@
     // =========================================================================
     function openPanduanModal() {
       const box = document.getElementById('global-modal-box');
-      const devName = db?.developer?.fullName || 'Abdul Patah Haris, S.Pd.I, Gr';
+      const devName = db?.developer?.fullName || 'Abdul Patah Haris, S.Pd.I., Gr.';
       const schoolName = db?.school?.nama || 'Satuan Pendidikan';
 
       box.innerHTML = `
@@ -2264,7 +2276,7 @@
 
     function openResetPasswordModal() {
       const box = document.getElementById('global-modal-box');
-      const devName = db?.developer?.fullName || 'Abdul Patah Haris, S.Pd.I, Gr';
+      const devName = db?.developer?.fullName || 'Abdul Patah Haris, S.Pd.I., Gr.';
 
       box.innerHTML = `
         <div class="modal-head">
@@ -2376,7 +2388,7 @@
     // =========================================================================
     function openSecretDevGate() {
       const box = document.getElementById('global-modal-box');
-      const devName = db?.developer?.fullName || 'Abdul Patah Haris, S.Pd.I, Gr';
+      const devName = db?.developer?.fullName || 'Abdul Patah Haris, S.Pd.I., Gr.';
       box.innerHTML = `
         <div class="modal-head" style="border-bottom-color:#fde68a;">
           <h3 style="color:#78350f;">🔐 Gerbang Ruang Rahasia Pengembang</h3>
@@ -2560,12 +2572,12 @@
     // =========================================================================
     const TAB_META = {
       dashboard: ['Dashboard', 'Ringkasan data murid, ketuntasan nilai rapor, dan status lisensi pengembang'],
-      otorisasi: ['Ruang Rahasia Pengembang', 'Kendali tunggal Abdul Patah Haris, S.Pd.I, Gr atas kredensial, reset password & sekolah baku'],
+      otorisasi: ['Ruang Rahasia Pengembang', 'Kendali tunggal Abdul Patah Haris, S.Pd.I., Gr. atas kredensial, reset password & sekolah baku'],
       foto_logo: ['Data Sekolah, Foto & Logo', 'Kelola identitas pelengkap sekolah aktif, foto gedung sekolah, dan gambar logo e-Rapor SD'],
       siswa: ['Data Murid', 'Kelola biodata lengkap murid untuk sampul, halaman identitas, dan laporan hasil belajar'],
       nilai: ['Input Nilai & Capaian (9 Mapel)', 'Pengolahan nilai 9 mata pelajaran Kurikulum Merdeka, kokurikuler (P5), ekskul, dan absensi'],
       cetak: ['Cetak Rapor Resmi (A4)', 'Pratinjau & cetak per murid maupun Cetak Semua Rapor (1 Kelas) ukuran A4 (Times New Roman)'],
-      panduan: ['Panduan & Lisensi Pengembang', 'Prosedur penggunaan resmi dan hak cipta pengembang Abdul Patah Haris, S.Pd.I, Gr']
+      panduan: ['Panduan & Lisensi Pengembang', 'Prosedur penggunaan resmi dan hak cipta pengembang Abdul Patah Haris, S.Pd.I., Gr.']
     };
 
     function switchTab(tab) {
@@ -2642,7 +2654,7 @@
           <div class="stat-box">
             <div class="s-label">Pengguna Diizinkan Pengembang</div>
             <div class="s-val">${aktifUsers}</div>
-            <div class="s-sub">Otorisasi oleh Abdul Patah Haris, S.Pd.I, Gr</div>
+            <div class="s-sub">Otorisasi oleh Abdul Patah Haris, S.Pd.I., Gr.</div>
           </div>
           <div class="stat-box">
             <div class="s-label">Satuan Pendidikan Terdaftar</div>
@@ -2656,14 +2668,14 @@
             <h3>Informasi Otorisasi &amp; Hak Cipta Pengembang</h3>
           </div>
           <p style="font-size:12.5px; color:#374151; line-height:1.6;">
-            Aplikasi <strong>e-Rapor SD Versi 2025.1</strong> untuk <strong>${escapeHTML(db.school.nama)}</strong> dikembangkan dan dikelola langsung oleh <strong>Abdul Patah Haris, S.Pd.I, Gr</strong>. Seluruh pemberian izin pengguna baru, pengaturan sandi, reset password, maupun penggantian nama sekolah dikendalikan secara eksklusif melalui <strong>Ruang Rahasia Pengembang</strong>.
+            Aplikasi <strong>e-Rapor SD Versi 2025.1</strong> untuk <strong>${escapeHTML(db.school.nama)}</strong> dikembangkan dan dikelola langsung oleh <strong>Abdul Patah Haris, S.Pd.I., Gr.</strong> Seluruh pemberian izin pengguna baru, pengaturan sandi, reset password, maupun penggantian nama sekolah dikendalikan secara eksklusif melalui <strong>Ruang Rahasia Pengembang</strong>.
           </p>
         </div>
       `;
     }
 
     // =========================================================================
-    // TAB 2: RUANG RAHASIA PENGEMBANG (ABDUL PATAH HARIS, S.PD.I, GR)
+    // TAB 2: RUANG RAHASIA PENGEMBANG (ABDUL PATAH HARIS, S.Pd.I., Gr.)
     // - Kredensial Pengembang Terbuka
     // - Username & Password Semua Pengguna (Termasuk Tamu) Terlihat Jelas
     // - Reset Password Instan & Antrean Permohonan Reset Password
@@ -2773,7 +2785,7 @@
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
             <div>
               <div style="font-size:11px; font-weight:800; color:#fde68a; text-transform:uppercase; letter-spacing:0.6px;">🔐 Ruang Rahasia Pengembang Aplikasi • Otoritas Tunggal</div>
-              <h3 style="font-size:18px; color:#ffffff; margin-top:2px;">Abdul Patah Haris, S.Pd.I, Gr</h3>
+              <h3 style="font-size:18px; color:#ffffff; margin-top:2px;">Abdul Patah Haris, S.Pd.I., Gr.</h3>
               <p style="font-size:12px; color:#fef3c7; margin-top:3px;">Kendali penuh atas kredensial akun (termasuk Tamu), reset password pengguna, serta pengaturan daftar nama sekolah (tanpa peran Administrator Sekolah).</p>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:8px;">
@@ -2787,7 +2799,7 @@
         <!-- KARTU KREDENSIAL LOGIN UTAMA PENGEMBANG -->
         <div class="card" style="border:2px solid #f59e0b; background:#fffbeb;">
           <div class="card-header" style="border-bottom-color:#fde68a;">
-            <h3 style="color:#78350f;">🛡️ Kartu Kredensial Login Utama Pengembang (Abdul Patah Haris, S.Pd.I, Gr)</h3>
+            <h3 style="color:#78350f;">🛡️ Kartu Kredensial Login Utama Pengembang (Abdul Patah Haris, S.Pd.I., Gr.)</h3>
             <button type="button" class="btn btn-sm btn-maroon" onclick="copyTextSafe('${escapeHTML(devCredString)}', 'Kredensial Utama Pengembang')">📋 Salin Kredensial Pengembang</button>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:16px; align-items:center;">
@@ -2996,7 +3008,7 @@
         <form onsubmit="saveUserAccount(event, '${u ? u.id : ''}')" class="form-grid">
           <div class="form-group full">
             <label>Nama Lengkap &amp; Gelar *</label>
-            <input type="text" id="uf-name" class="form-control" required value="${u ? escapeHTML(u.fullName) : ''}" placeholder="Contoh: Siti Rahmah, S.Pd" />
+            <input type="text" id="uf-name" class="form-control" required value="${u ? escapeHTML(u.fullName) : ''}" placeholder="Contoh: Siti Aminah, S.Pd." />
           </div>
           <div class="form-group">
             <label>NIP / NUPTK</label>
@@ -3040,7 +3052,7 @@
 
     function saveUserAccount(e, editId) {
       e.preventDefault();
-      const fullName = document.getElementById('uf-name').value.trim();
+      const fullName = normalizeAcademicTitle(document.getElementById('uf-name').value.trim());
       const nip = document.getElementById('uf-nip').value.trim();
       const role = document.getElementById('uf-role').value;
       const kelas = document.getElementById('uf-kelas').value.trim();
@@ -3150,7 +3162,7 @@
           </div>
           <div class="form-group">
             <label>Nama Kepala Sekolah *</label>
-            <input type="text" id="si-kepsek" class="form-control" required value="${s ? escapeHTML(s.kepsek) : ''}" />
+            <input type="text" id="si-kepsek" class="form-control" required value="${s ? escapeHTML(s.kepsek) : ''}" placeholder="Contoh: PAINI WIDDAD, S.Pd." />
           </div>
           <div class="form-group">
             <label>NIP Kepala Sekolah</label>
@@ -3158,7 +3170,7 @@
           </div>
           <div class="form-group">
             <label>Nama Wali Kelas *</label>
-            <input type="text" id="si-wali" class="form-control" required value="${s ? escapeHTML(s.walikelas) : ''}" />
+            <input type="text" id="si-wali" class="form-control" required value="${s ? escapeHTML(s.walikelas) : ''}" placeholder="Contoh: Siti Aminah, S.Pd." />
           </div>
           <div class="form-group">
             <label>NIP Wali Kelas</label>
@@ -3185,9 +3197,9 @@
         kecamatan: document.getElementById('si-kec').value.trim(),
         kabupaten: document.getElementById('si-kab').value.trim(),
         provinsi: document.getElementById('si-prov').value.trim(),
-        kepsek: document.getElementById('si-kepsek').value.trim(),
+        kepsek: normalizeAcademicTitle(document.getElementById('si-kepsek').value.trim()),
         nipKepsek: document.getElementById('si-nip-kepsek').value.trim(),
-        walikelas: document.getElementById('si-wali').value.trim(),
+        walikelas: normalizeAcademicTitle(document.getElementById('si-wali').value.trim()),
         nipWalikelas: document.getElementById('si-nip-wali').value.trim(),
         kelas: db.school.kelas || 'Kelas IV (Empat)',
         fase: db.school.fase || 'B',
@@ -3349,14 +3361,14 @@
               <input type="text" id="sc-nama" class="form-control" readonly
                 style="background:#f3f4f6; color:#374151; font-weight:700; cursor:not-allowed;"
                 value="${escapeHTML(s.nama)}" />
-              <span style="font-size:10.5px; color:#991b1b; font-weight:600;">🔒 Data Baku - Hanya dapat diubah oleh Pengembang Abdul Patah Haris, S.Pd.I, Gr</span>
+              <span style="font-size:10.5px; color:#991b1b; font-weight:600;">🔒 Data Baku - Hanya dapat diubah oleh Pengembang Abdul Patah Haris, S.Pd.I., Gr.</span>
             </div>
             <div class="form-group">
               <label>NPSN (Data Baku) *</label>
               <input type="text" id="sc-npsn" class="form-control" readonly
                 style="background:#f3f4f6; color:#374151; font-weight:700; cursor:not-allowed;"
                 value="${escapeHTML(s.npsn)}" />
-              <span style="font-size:10.5px; color:#991b1b; font-weight:600;">🔒 Data Baku - Hanya dapat diubah oleh Pengembang Abdul Patah Haris, S.Pd.I, Gr</span>
+              <span style="font-size:10.5px; color:#991b1b; font-weight:600;">🔒 Data Baku - Hanya dapat diubah oleh Pengembang Abdul Patah Haris, S.Pd.I., Gr.</span>
             </div>
             <div class="form-group">
               <label>Alamat Jalan Sekolah *</label>
@@ -3453,9 +3465,9 @@
       db.school.kecamatan = document.getElementById('sc-kec').value.trim();
       db.school.kabupaten = document.getElementById('sc-kab').value.trim();
       db.school.provinsi = document.getElementById('sc-prov').value.trim();
-      db.school.kepsek = document.getElementById('sc-kepsek').value.trim();
+      db.school.kepsek = normalizeAcademicTitle(document.getElementById('sc-kepsek').value.trim());
       db.school.nipKepsek = document.getElementById('sc-nip-kepsek').value.trim();
-      db.school.walikelas = document.getElementById('sc-wali').value.trim();
+      db.school.walikelas = normalizeAcademicTitle(document.getElementById('sc-wali').value.trim());
       db.school.nipWalikelas = document.getElementById('sc-nip-wali').value.trim();
       db.school.kelas = document.getElementById('sc-kelas').value.trim();
       db.school.fase = document.getElementById('sc-fase').value;
@@ -3525,10 +3537,19 @@
         <div class="card">
           <div class="card-header">
             <h3>Daftar Murid (${db.students.length} Murid)</h3>
-            <div style="display:flex; flex-wrap:wrap; gap:8px;">
-              <input type="text" class="form-control" style="width:220px;" placeholder="Cari nama murid / NIS / NISN..." value="${escapeHTML(studentSearch)}" oninput="studentSearch=this.value; switchTab('siswa')" />
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+              <input type="text" class="form-control" style="width:210px;" placeholder="Cari nama murid / NIS / NISN..." value="${escapeHTML(studentSearch)}" oninput="studentSearch=this.value; switchTab('siswa')" />
+              <button type="button" class="btn btn-slate" onclick="downloadStudentTemplateCSV()" title="Unduh format file templat Excel/CSV sebelum mengisi data murid">⬇️ Unduh Templat Data Murid (.csv)</button>
+              <label class="btn btn-green" style="cursor:pointer;" title="Unggah file CSV yang sudah diisi sesuai templat">
+                ⬆️ Unggah Data Murid (.csv)
+                <input type="file" accept=".csv,text/csv" class="hidden" onchange="handleStudentCSVUpload(event)" />
+              </label>
               <button type="button" class="btn btn-maroon" onclick="openStudentFormModal()">+ Tambah Murid</button>
             </div>
+          </div>
+
+          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px 14px; margin-bottom:14px; font-size:11.5px; color:#334155;">
+            <strong>💡 Petunjuk Impor Massal Data Murid:</strong> Unduh terlebih dahulu <strong>Templat Data Murid (.csv)</strong>, buka di Microsoft Excel / Google Sheets, isi data sesuai kolom (jangan mengubah baris judul header), simpan sebagai <strong>CSV (Comma delimited)</strong>, lalu klik <strong>Unggah Data Murid (.csv)</strong>.
           </div>
 
           <div class="table-wrap">
@@ -3550,6 +3571,192 @@
           </div>
         </div>
       `;
+    }
+
+    // =========================================================================
+    // HELPER PARSER & GENERATOR CSV TEMPLAT DATA MURID DAN NILAI
+    // =========================================================================
+    function triggerCSVDownload(filename, csvRows) {
+      const content = '\uFEFF' + csvRows.join('\r\n');
+      const blob = new Blob([content], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function escapeCSVCell(val) {
+      const str = String(val === null || val === undefined ? '' : val);
+      if (str.includes('"') || str.includes(',') || str.includes(';') || str.includes('\n')) {
+        return `"${str.replace(/"/g, '""')}"`;
+      }
+      return str;
+    }
+
+    function parseCSVLines(text) {
+      const cleanText = String(text || '').replace(/^\uFEFF/, '');
+      const firstLine = cleanText.split(/\r?\n/)[0] || '';
+      const semiCount = (firstLine.match(/;/g) || []).length;
+      const commaCount = (firstLine.match(/,/g) || []).length;
+      const delim = semiCount > commaCount ? ';' : ',';
+
+      const rows = [];
+      let row = [];
+      let cur = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < cleanText.length; i++) {
+        const ch = cleanText[i];
+        const next = cleanText[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            cur += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            cur += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === delim) {
+            row.push(cur.trim());
+            cur = '';
+          } else if (ch === '\r' && next === '\n') {
+            row.push(cur.trim());
+            if (row.some(c => c !== '')) rows.push(row);
+            row = [];
+            cur = '';
+            i++;
+          } else if (ch === '\n' || ch === '\r') {
+            row.push(cur.trim());
+            if (row.some(c => c !== '')) rows.push(row);
+            row = [];
+            cur = '';
+          } else {
+            cur += ch;
+          }
+        }
+      }
+      if (cur.length > 0 || row.length > 0) {
+        row.push(cur.trim());
+        if (row.some(c => c !== '')) rows.push(row);
+      }
+      return rows;
+    }
+
+    function downloadStudentTemplateCSV() {
+      const headers = [
+        'No', 'Nama_Murid', 'NIS', 'NISN', 'Tempat_Tanggal_Lahir',
+        'Jenis_Kelamin', 'Agama', 'Pendidikan_Sebelumnya', 'Alamat_Murid',
+        'Nama_Ayah', 'Nama_Ibu', 'Pekerjaan_Ayah', 'Pekerjaan_Ibu', 'Wali_Murid'
+      ];
+      const csvRows = [headers.join(',')];
+      if (db.students.length) {
+        db.students.forEach((s, idx) => {
+          csvRows.push([
+            idx + 1, s.nama, s.nis, s.nisn, s.ttl, s.jk, s.agama,
+            s.pendidikanSebelumnya, s.alamat, s.ayah, s.ibu,
+            s.pekerjaanAyah, s.pekerjaanIbu, s.wali || '-'
+          ].map(escapeCSVCell).join(','));
+        });
+      } else {
+        csvRows.push([
+          1, 'CONTOH NAMA MURID', '6104', '3181891530', 'Perbaungan, 10 Januari 2016',
+          'Laki-laki', 'Islam', 'TK Negeri Pembina', 'Jl. Pendidikan No. 1',
+          'Nama Ayah', 'Nama Ibu', 'Wiraswasta', 'Ibu Rumah Tangga', '-'
+        ].map(escapeCSVCell).join(','));
+      }
+      triggerCSVDownload(`Templat_Data_Murid_${db.school.kelas.replace(/\s+/g, '_')}.csv`, csvRows);
+      showToast('Templat Data Murid (.csv) berhasil diunduh!');
+    }
+
+    function handleStudentCSVUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const rows = parseCSVLines(ev.target.result);
+        if (rows.length < 2) {
+          showToast('File CSV kosong atau tidak memiliki baris data murid.', 'err');
+          e.target.value = '';
+          return;
+        }
+        const header = rows[0].map(h => h.toLowerCase().replace(/\s+/g, '_'));
+        const idxNama = header.findIndex(h => h.includes('nama_murid') || h === 'nama' || h.includes('nama_siswa'));
+        const idxNis = header.findIndex(h => h === 'nis');
+        const idxNisn = header.findIndex(h => h === 'nisn');
+
+        if (idxNama === -1 || idxNisn === -1) {
+          showToast('Format templat salah! Pastikan kolom "Nama_Murid" dan "NISN" tersedia sesuai templat.', 'err');
+          e.target.value = '';
+          return;
+        }
+
+        const idxTtl = header.findIndex(h => h.includes('tempat') || h === 'ttl');
+        const idxJk = header.findIndex(h => h.includes('jenis_kelamin') || h === 'jk');
+        const idxAgama = header.findIndex(h => h.includes('agama'));
+        const idxPend = header.findIndex(h => h.includes('pendidikan'));
+        const idxAlamat = header.findIndex(h => h.includes('alamat'));
+        const idxAyah = header.findIndex(h => h.includes('ayah') && !h.includes('pekerjaan'));
+        const idxIbu = header.findIndex(h => h.includes('ibu') && !h.includes('pekerjaan'));
+        const idxPAyah = header.findIndex(h => h.includes('pekerjaan_ayah'));
+        const idxPIbu = header.findIndex(h => h.includes('pekerjaan_ibu'));
+        const idxWali = header.findIndex(h => h.includes('wali'));
+
+        let added = 0;
+        let updated = 0;
+        let skipped = 0;
+
+        for (let r = 1; r < rows.length; r++) {
+          const cols = rows[r];
+          const nama = (cols[idxNama] || '').trim().toUpperCase();
+          const nisn = (cols[idxNisn] || '').trim();
+          const nis = idxNis !== -1 ? (cols[idxNis] || '').trim() : String(6100 + r);
+
+          if (!nama || !nisn) {
+            skipped++;
+            continue;
+          }
+
+          const existingIdx = db.students.findIndex(s => s.nisn === nisn || (nis && s.nis === nis));
+          const stuPayload = {
+            id: existingIdx !== -1 ? db.students[existingIdx].id : 'stu-' + Date.now() + '-' + r,
+            nama,
+            nis: nis || '-',
+            nisn,
+            ttl: idxTtl !== -1 && cols[idxTtl] ? cols[idxTtl] : '-',
+            jk: idxJk !== -1 && cols[idxJk] ? (cols[idxJk].toLowerCase().startsWith('p') ? 'Perempuan' : 'Laki-laki') : 'Laki-laki',
+            agama: idxAgama !== -1 && cols[idxAgama] ? cols[idxAgama] : 'Islam',
+            pendidikanSebelumnya: idxPend !== -1 && cols[idxPend] ? cols[idxPend] : 'TK',
+            alamat: idxAlamat !== -1 && cols[idxAlamat] ? cols[idxAlamat] : '-',
+            ayah: idxAyah !== -1 && cols[idxAyah] ? cols[idxAyah] : '-',
+            ibu: idxIbu !== -1 && cols[idxIbu] ? cols[idxIbu] : '-',
+            pekerjaanAyah: idxPAyah !== -1 && cols[idxPAyah] ? cols[idxPAyah] : '-',
+            pekerjaanIbu: idxPIbu !== -1 && cols[idxPIbu] ? cols[idxPIbu] : '-',
+            wali: idxWali !== -1 && cols[idxWali] ? cols[idxWali] : '-'
+          };
+
+          if (existingIdx !== -1) {
+            db.students[existingIdx] = stuPayload;
+            updated++;
+          } else {
+            db.students.push(stuPayload);
+            added++;
+          }
+        }
+
+        saveDB();
+        e.target.value = '';
+        switchTab('siswa');
+        showToast(`Impor Data Murid selesai: ${added} ditambah, ${updated} diperbarui${skipped ? `, ${skipped} dilewati` : ''}.`);
+      };
+      reader.readAsText(file);
     }
 
     function openStudentFormModal(stuId = null) {
@@ -3745,11 +3952,22 @@
           <div class="card-header">
             <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
               <label style="font-size:12px; font-weight:800;">Pilih Nama Murid:</label>
-              <select class="form-control" style="min-width:260px; font-weight:700;" onchange="selectedStudentId=this.value; switchTab('nilai')">
+              <select class="form-control" style="min-width:250px; font-weight:700;" onchange="selectedStudentId=this.value; switchTab('nilai')">
                 ${stuOptions}
               </select>
             </div>
-            <button type="button" class="btn btn-green" onclick="selectedPrintId='${stu.id}'; printDocMode='rapor3'; switchTab('cetak')">🖨️ Pratinjau Cetak Rapor Murid Ini</button>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+              <button type="button" class="btn btn-slate" onclick="downloadGradesTemplateCSV()" title="Unduh templat nilai yang sudah berisi daftar Nama Murid & NISN kelas ini">⬇️ Unduh Templat Nilai (.csv)</button>
+              <label class="btn btn-blue" style="cursor:pointer;" title="Unggah file nilai CSV sesuai templat">
+                ⬆️ Unggah File Nilai (.csv)
+                <input type="file" accept=".csv,text/csv" class="hidden" onchange="handleGradesCSVUpload(event)" />
+              </label>
+              <button type="button" class="btn btn-green" onclick="selectedPrintId='${stu.id}'; printDocMode='rapor3'; switchTab('cetak')">🖨️ Pratinjau Cetak Rapor Murid Ini</button>
+            </div>
+          </div>
+
+          <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:10px 14px; margin-bottom:14px; font-size:11.5px; color:#1e3a8a;">
+            <strong>💡 Pengisian Nilai Massal Tanpa Salah NISN:</strong> Klik <strong>Unduh Templat Nilai (.csv)</strong> untuk mendapatkan file yang sudah berisi daftar <strong>Nama Murid &amp; NISN</strong> kelas aktif beserta kolom 9 mata pelajaran, kokurikuler, ekskul, absensi, dan catatan wali kelas. Isi angkanya (0–100), lalu klik <strong>Unggah File Nilai (.csv)</strong>.
           </div>
 
           <div class="table-wrap">
@@ -3860,6 +4078,147 @@
       ext.ekskul[idx][field] = value;
       saveDB();
       showToast('Data ekstrakurikuler tersimpan.');
+    }
+
+    function downloadGradesTemplateCSV() {
+      const mapelCodes = [
+        'Nilai_Agama', 'Nilai_Pancasila', 'Nilai_B_Indonesia', 'Nilai_Matematika',
+        'Nilai_IPAS', 'Nilai_PJOK', 'Nilai_Seni_Budaya', 'Nilai_B_Inggris', 'Nilai_Muatan_Lokal'
+      ];
+      const headers = [
+        'No', 'NIS', 'NISN', 'Nama_Murid',
+        ...mapelCodes,
+        'Sakit', 'Izin', 'Tanpa_Keterangan',
+        'Ekskul_1', 'Ket_Ekskul_1', 'Ekskul_2', 'Ket_Ekskul_2',
+        'Kokurikuler_P5', 'Catatan_Wali_Kelas', 'Keputusan_Kenaikan'
+      ];
+      const csvRows = [headers.join(',')];
+
+      db.students.forEach((stu, idx) => {
+        const scores = db.subjects.map(sub => {
+          const g = db.grades[`${stu.id}_${sub.id}`];
+          return g && g.score !== undefined ? g.score : 85;
+        });
+        const ext = getStudentExtra(stu.id);
+        csvRows.push([
+          idx + 1,
+          stu.nis,
+          stu.nisn,
+          stu.nama,
+          ...scores,
+          ext.sakit || 0,
+          ext.izin || 0,
+          ext.alpha || 0,
+          ext.ekskul[0]?.nama || '',
+          ext.ekskul[0]?.keterangan || '',
+          ext.ekskul[1]?.nama || '',
+          ext.ekskul[1]?.keterangan || '',
+          ext.kokurikuler || '',
+          ext.catatanWali || '',
+          ext.kenaikan || 'Naik ke kelas V (Lima)'
+        ].map(escapeCSVCell).join(','));
+      });
+
+      triggerCSVDownload(`Templat_Nilai_Rapor_${db.school.kelas.replace(/\s+/g, '_')}.csv`, csvRows);
+      showToast('Templat Nilai Rapor (.csv) berhasil diunduh!');
+    }
+
+    function handleGradesCSVUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const rows = parseCSVLines(ev.target.result);
+        if (rows.length < 2) {
+          showToast('File CSV nilai kosong atau tidak memiliki data.', 'err');
+          e.target.value = '';
+          return;
+        }
+        const header = rows[0].map(h => h.toLowerCase().replace(/\s+/g, '_'));
+        const idxNisn = header.findIndex(h => h === 'nisn');
+        const idxNis = header.findIndex(h => h === 'nis');
+        const idxNama = header.findIndex(h => h.includes('nama_murid') || h === 'nama');
+
+        if (idxNisn === -1 && idxNama === -1) {
+          showToast('Format templat salah! Pastikan kolom "NISN" atau "Nama_Murid" ada sesuai templat.', 'err');
+          e.target.value = '';
+          return;
+        }
+
+        const mapelKeys = [
+          'nilai_agama', 'nilai_pancasila', 'nilai_b_indonesia', 'nilai_matematika',
+          'nilai_ipas', 'nilai_pjok', 'nilai_seni_budaya', 'nilai_b_inggris', 'nilai_muatan_lokal'
+        ];
+        const mapelColIndices = mapelKeys.map(k => header.findIndex(h => h.includes(k)));
+
+        const idxSakit = header.findIndex(h => h === 'sakit');
+        const idxIzin = header.findIndex(h => h === 'izin');
+        const idxAlpha = header.findIndex(h => h.includes('tanpa_keterangan') || h === 'alpha');
+        const idxEks1 = header.findIndex(h => h === 'ekskul_1');
+        const idxKetEks1 = header.findIndex(h => h === 'ket_ekskul_1');
+        const idxEks2 = header.findIndex(h => h === 'ekskul_2');
+        const idxKetEks2 = header.findIndex(h => h === 'ket_ekskul_2');
+        const idxKoku = header.findIndex(h => h.includes('kokurikuler'));
+        const idxCatatan = header.findIndex(h => h.includes('catatan'));
+        const idxNaik = header.findIndex(h => h.includes('keputusan') || h.includes('kenaikan'));
+
+        let matchedStudents = 0;
+        let notFoundCount = 0;
+
+        for (let r = 1; r < rows.length; r++) {
+          const cols = rows[r];
+          const nisn = idxNisn !== -1 ? (cols[idxNisn] || '').trim() : '';
+          const nis = idxNis !== -1 ? (cols[idxNis] || '').trim() : '';
+          const nama = idxNama !== -1 ? (cols[idxNama] || '').trim().toUpperCase() : '';
+
+          const stu = db.students.find(s =>
+            (nisn && s.nisn === nisn) ||
+            (nis && s.nis === nis) ||
+            (nama && s.nama.toUpperCase() === nama)
+          );
+
+          if (!stu) {
+            notFoundCount++;
+            continue;
+          }
+
+          db.subjects.forEach((sub, mIdx) => {
+            const colIdx = mapelColIndices[mIdx];
+            if (colIdx !== -1 && cols[colIdx] !== undefined && cols[colIdx] !== '') {
+              const rawVal = Number(String(cols[colIdx]).replace(',', '.'));
+              if (!isNaN(rawVal)) {
+                const clamped = Math.max(0, Math.min(100, Math.round(rawVal)));
+                const key = `${stu.id}_${sub.id}`;
+                const prev = db.grades[key] || { achieved: sub.defaultHigh, guidance: '' };
+                db.grades[key] = {
+                  score: clamped,
+                  achieved: prev.achieved || sub.defaultHigh,
+                  guidance: prev.guidance || '',
+                  description: formatCompetencyText(clamped, prev.achieved || sub.defaultHigh, prev.guidance || '')
+                };
+              }
+            }
+          });
+
+          const ext = getStudentExtra(stu.id);
+          if (idxSakit !== -1 && cols[idxSakit] !== '') ext.sakit = Math.max(0, parseInt(cols[idxSakit], 10) || 0);
+          if (idxIzin !== -1 && cols[idxIzin] !== '') ext.izin = Math.max(0, parseInt(cols[idxIzin], 10) || 0);
+          if (idxAlpha !== -1 && cols[idxAlpha] !== '') ext.alpha = Math.max(0, parseInt(cols[idxAlpha], 10) || 0);
+          if (idxEks1 !== -1 && cols[idxEks1]) ext.ekskul[0] = { nama: cols[idxEks1], keterangan: idxKetEks1 !== -1 ? (cols[idxKetEks1] || 'Baik') : 'Baik' };
+          if (idxEks2 !== -1 && cols[idxEks2]) ext.ekskul[1] = { nama: cols[idxEks2], keterangan: idxKetEks2 !== -1 ? (cols[idxKetEks2] || 'Baik') : 'Baik' };
+          if (idxKoku !== -1 && cols[idxKoku]) ext.kokurikuler = cols[idxKoku];
+          if (idxCatatan !== -1 && cols[idxCatatan]) ext.catatanWali = cols[idxCatatan];
+          if (idxNaik !== -1 && cols[idxNaik]) ext.kenaikan = cols[idxNaik];
+
+          matchedStudents++;
+        }
+
+        saveDB();
+        e.target.value = '';
+        switchTab('nilai');
+        showToast(`Impor Nilai berhasil untuk ${matchedStudents} murid${notFoundCount ? ` (${notFoundCount} NISN tidak cocok)` : ''}!`);
+      };
+      reader.readAsText(file);
     }
 
     // =========================================================================
@@ -4038,7 +4397,7 @@
               <div>${escapeHTML(sch.tanggalRapor)}</div>
               <div>Kepala Sekolah,</div>
               <div style="height:64px;"></div>
-              <div style="font-weight:700; text-decoration:underline; text-transform:uppercase;">${escapeHTML(sch.kepsek)}</div>
+              <div style="font-weight:700; text-decoration:underline;">${escapeHTML(normalizeAcademicTitle(sch.kepsek))}</div>
               <div>NIP. ${escapeHTML(sch.nipKepsek)}</div>
             </div>
           </div>
@@ -4322,7 +4681,7 @@
                   <div>${escapeHTML(sch.tanggalRapor)}</div>
                   <div>Wali Kelas,</div>
                   <div style="height:78px;"></div>
-                  <div style="font-weight:700; text-decoration:underline; text-transform:uppercase;">${escapeHTML(sch.walikelas)}</div>
+                  <div style="font-weight:700; text-decoration:underline;">${escapeHTML(normalizeAcademicTitle(sch.walikelas))}</div>
                   <div>NIP. ${escapeHTML(sch.nipWalikelas)}</div>
                 </div>
               </div>
@@ -4331,7 +4690,7 @@
                 <div>Mengetahui,</div>
                 <div>Kepala Sekolah ${escapeHTML(sch.nama)},</div>
                 <div style="height:78px;"></div>
-                <div style="font-weight:700; text-decoration:underline; text-transform:uppercase;">${escapeHTML(sch.kepsek)}</div>
+                <div style="font-weight:700; text-decoration:underline;">${escapeHTML(normalizeAcademicTitle(sch.kepsek))}</div>
                 <div>NIP. ${escapeHTML(sch.nipKepsek)}</div>
               </div>
             </div>
@@ -4353,13 +4712,13 @@
           <div style="font-size:13px; color:#374151; line-height:1.65; display:flex; flex-direction:column; gap:12px;">
             <div style="background:#fff1f2; border:1px solid #fecdd3; border-radius:10px; padding:14px 16px;">
               <div style="font-size:11px; font-weight:800; color:#881337; text-transform:uppercase;">Pengembang Utama &amp; Pemegang Otoritas Tunggal</div>
-              <div style="font-size:16px; font-weight:800; color:#5a1820; margin-top:2px;">Abdul Patah Haris, S.Pd.I, Gr</div>
+              <div style="font-size:16px; font-weight:800; color:#5a1820; margin-top:2px;">Abdul Patah Haris, S.Pd.I., Gr.</div>
               <div style="font-size:12px; color:#4b5563; margin-top:2px;">Aplikasi Laporan Hasil Belajar Jenjang SD • ${escapeHTML(db.school.nama)}</div>
             </div>
 
             <p>
               <strong>1. Ketentuan Otorisasi Penggunaan:</strong><br/>
-              Aplikasi ini dikembangkan dan dikelola langsung oleh <strong>Abdul Patah Haris, S.Pd.I, Gr</strong>. Seluruh pemberian izin pengguna baru, tampilan kredensial akun, reset password, maupun pengaturan daftar sekolah diatur secara terpusat melalui <em>Ruang Rahasia Pengembang</em>. Tidak ada peran Administrator Sekolah.
+              Aplikasi ini dikembangkan dan dikelola langsung oleh <strong>Abdul Patah Haris, S.Pd.I., Gr.</strong> Seluruh pemberian izin pengguna baru, tampilan kredensial akun, reset password, maupun pengaturan daftar sekolah diatur secara terpusat melalui <em>Ruang Rahasia Pengembang</em>. Tidak ada peran Administrator Sekolah.
             </p>
 
             <p>
@@ -4379,6 +4738,16 @@
     // =========================================================================
     // INISIALISASI APLIKASI
     // =========================================================================
+    function normalizeAcademicTitles(str) {
+      if (!str || typeof str !== 'string') return str;
+      return str
+        .replace(/,\s*S\.?PD\.?I\.?(?:\s*,?\s*GR\.?)?/gi, (match) => {
+          return /GR/i.test(match) ? ', S.Pd.I., Gr.' : ', S.Pd.I.';
+        })
+        .replace(/,\s*S\.?PD\.?(?![a-zA-Z])/gi, ', S.Pd.')
+        .replace(/,\s*M\.?PD\.?(?![a-zA-Z])/gi, ', M.Pd.');
+    }
+
     function initApp() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -4392,6 +4761,22 @@
         populateInitialSampleGrades(db);
         saveDB();
       }
+      // Migrasi otomatis perbaikan gelar S.PD -> S.Pd. pada data yang sudah tersimpan di browser
+      if (db.school) {
+        db.school.kepsek = normalizeAcademicTitle(db.school.kepsek);
+        db.school.walikelas = normalizeAcademicTitle(db.school.walikelas);
+      }
+      if (Array.isArray(db.schoolsList)) {
+        db.schoolsList.forEach(s => {
+          s.kepsek = normalizeAcademicTitle(s.kepsek);
+          s.walikelas = normalizeAcademicTitle(s.walikelas);
+        });
+      }
+      if (Array.isArray(db.users)) {
+        db.users.forEach(u => {
+          u.fullName = normalizeAcademicTitle(u.fullName);
+        });
+      }
       if (!db.developer.masterKey) db.developer.masterKey = 'HARIS2025';
       if (!db.loginLogs) db.loginLogs = [];
       if (!db.resetRequests) db.resetRequests = [];
@@ -4399,6 +4784,7 @@
         db.schoolsList = getDefaultData().schoolsList;
         db.activeSchoolId = db.schoolsList[0].id;
       }
+      saveDB();
 
       renderTwhLogo();
       renderErapor3DLogo();
