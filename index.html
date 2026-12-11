@@ -3665,7 +3665,7 @@
           <div class="form-group"><label>Jenis Kelamin</label><select id="st-jk" class="form-control"><option value="Laki-laki" ${!s || s.jk === 'Laki-laki' ? 'selected' : ''}>Laki-laki</option><option value="Perempuan" ${s && s.jk === 'Perempuan' ? 'selected' : ''}>Perempuan</option></select></div>
           <div class="form-group"><label>Agama</label><input type="text" id="st-agama" class="form-control" value="${s ? escapeHTML(s.agama) : 'Islam'}" /></div>
           <div class="form-group"><label>Pendidikan Sebelumnya</label><input type="text" id="st-pend" class="form-control" value="${s ? escapeHTML(s.pendidikanSebelumnya || 'TK') : 'TK'}" /></div>
-          <div class="form-group full"><label>Alamat Peserta Didik</label><input type="text" id="st-alamat" class="form-control" value="${s ? escapeHTML(s.alamat) : 'Perbaungan'}" /></div>
+          <div class="form-group full"><label>Alamat Murid</label><input type="text" id="st-alamat" class="form-control" value="${s ? escapeHTML(s.alamat) : 'Perbaungan'}" /></div>
           <div class="form-group"><label>Nama Ayah</label><input type="text" id="st-ayah" class="form-control" value="${s ? escapeHTML(s.ayah) : ''}" /></div>
           <div class="form-group"><label>Nama Ibu</label><input type="text" id="st-ibu" class="form-control" value="${s ? escapeHTML(s.ibu) : ''}" /></div>
           <div class="form-group"><label>Pekerjaan Ayah</label><input type="text" id="st-pk-ayah" class="form-control" value="${s ? escapeHTML(s.pekerjaanAyah || 'Wiraswasta') : 'Wiraswasta'}" /></div>
@@ -5058,7 +5058,7 @@
           <div class="a4-page a4-cover" style="text-align:center;">
             <div style="margin-top:24px;">
               <div style="font-size:15pt; font-weight:700; letter-spacing:1px;">RAPOR</div>
-              <div style="font-size:15pt; font-weight:700; letter-spacing:1px; margin-top:4px;">PESERTA DIDIK</div>
+              <div style="font-size:15pt; font-weight:700; letter-spacing:1px; margin-top:4px;">Muris</div>
               <div style="font-size:15pt; font-weight:700; letter-spacing:1px; margin-top:4px;">SEKOLAH DASAR (SD)</div>
             </div>
 
@@ -5075,7 +5075,7 @@
             </div>
 
             <div style="margin:16px auto; width:82%;">
-              <div style="font-size:12pt; margin-bottom:6px;">Nama Peserta Didik:</div>
+              <div style="font-size:12pt; margin-bottom:6px;">Nama Murid:</div>
               <div style="border:1.5px solid #000000; padding:10px 14px; font-size:14pt; font-weight:700; letter-spacing:0.5px;">
                 ${escapeHTML(stu.nama)}
               </div>
@@ -5091,18 +5091,18 @@
             </div>
           </div>
 
-          <!-- HALAMAN 2: IDENTITAS PESERTA DIDIK -->
+          <!-- HALAMAN 2: IDENTITAS Murid -->
           <div class="a4-page">
             <div>
-              <div class="r-title-13" style="text-align:center; margin-bottom:18px;">IDENTITAS PESERTA DIDIK</div>
+              <div class="r-title-13" style="text-align:center; margin-bottom:18px;">IDENTITAS Murid</div>
               <table class="meta-grid r-body-115" style="line-height:1.75;">
-                <tr><td style="width:28px;">1.</td><td style="width:210px;">Nama Peserta Didik</td><td style="width:14px;">:</td><td><strong>${escapeHTML(stu.nama)}</strong></td></tr>
+                <tr><td style="width:28px;">1.</td><td style="width:210px;">Nama Murid</td><td style="width:14px;">:</td><td><strong>${escapeHTML(stu.nama)}</strong></td></tr>
                 <tr><td>2.</td><td>NIS / NISN</td><td>:</td><td>${escapeHTML(stu.nis)} / ${escapeHTML(stu.nisn)}</td></tr>
                 <tr><td>3.</td><td>Tempat, Tanggal Lahir</td><td>:</td><td>${escapeHTML(stu.ttl)}</td></tr>
                 <tr><td>4.</td><td>Jenis Kelamin</td><td>:</td><td>${escapeHTML(stu.jk)}</td></tr>
                 <tr><td>5.</td><td>Agama</td><td>:</td><td>${escapeHTML(stu.agama)}</td></tr>
                 <tr><td>6.</td><td>Pendidikan Sebelumnya</td><td>:</td><td>${escapeHTML(stu.pendidikanSebelumnya || 'TK')}</td></tr>
-                <tr><td>7.</td><td>Alamat Peserta Didik</td><td>:</td><td>${escapeHTML(stu.alamat)}</td></tr>
+                <tr><td>7.</td><td>Alamat Murid</td><td>:</td><td>${escapeHTML(stu.alamat)}</td></tr>
                 <tr><td>8.</td><td colspan="3"><strong>Nama Orang Tua</strong></td></tr>
                 <tr><td></td><td style="padding-left:14px;">a. Ayah</td><td>:</td><td>${escapeHTML(stu.ayah)}</td></tr>
                 <tr><td></td><td style="padding-left:14px;">b. Ibu</td><td>:</td><td>${escapeHTML(stu.ibu)}</td></tr>
@@ -5110,7 +5110,7 @@
                 <tr><td></td><td style="padding-left:14px;">a. Ayah</td><td>:</td><td>${escapeHTML(stu.pekerjaanAyah || '-')}</td></tr>
                 <tr><td></td><td style="padding-left:14px;">b. Ibu</td><td>:</td><td>${escapeHTML(stu.pekerjaanIbu || '-')}</td></tr>
                 <tr><td>10.</td><td>Alamat Orang Tua</td><td>:</td><td>${escapeHTML(stu.alamatOrtu || stu.alamat)}</td></tr>
-                <tr><td>11.</td><td colspan="3"><strong>Wali Peserta Didik</strong></td></tr>
+                <tr><td>11.</td><td colspan="3"><strong>Wali Murid</strong></td></tr>
                 <tr><td></td><td style="padding-left:14px;">a. Nama</td><td>:</td><td>${escapeHTML(stu.wali || '-')}</td></tr>
                 <tr><td></td><td style="padding-left:14px;">b. Pekerjaan</td><td>:</td><td>${escapeHTML(stu.pekerjaanWali || '-')}</td></tr>
                 <tr><td></td><td style="padding-left:14px;">c. Alamat</td><td>:</td><td>${escapeHTML(stu.alamatWali || '-')}</td></tr>
@@ -5131,7 +5131,7 @@
             </div>
             <div class="r-foot-10" style="border-top:1px solid #000; padding-top:4px; display:flex; justify-content:space-between;">
               <span>${escapeHTML(sch.nama)} (NPSN: ${escapeHTML(sch.npsn)})</span>
-              <span>Identitas Peserta Didik • ${escapeHTML(stu.nama)}</span>
+              <span>Identitas Murid • ${escapeHTML(stu.nama)}</span>
             </div>
           </div>
 
@@ -5140,7 +5140,7 @@
             <div>
               <div style="border-bottom:1.5px solid #000; padding-bottom:6px; margin-bottom:10px;">
                 <table class="meta-grid r-body-115">
-                  <tr><td>Nama Peserta Didik</td><td>: <strong>${escapeHTML(stu.nama)}</strong></td><td>Kelas</td><td>: ${escapeHTML(sch.kelas)}</td></tr>
+                  <tr><td>Nama Murid</td><td>: <strong>${escapeHTML(stu.nama)}</strong></td><td>Kelas</td><td>: ${escapeHTML(sch.kelas)}</td></tr>
                   <tr><td>NIS / NISN</td><td>: ${escapeHTML(stu.nis)} / ${escapeHTML(stu.nisn)}</td><td>Fase</td><td>: ${escapeHTML(sch.fase)}</td></tr>
                   <tr><td>Nama Sekolah</td><td>: <strong>${escapeHTML(sch.nama)}</strong></td><td>Tahun / Semester</td><td>: ${escapeHTML(db.activePeriod)}</td></tr>
                   <tr><td>Alamat Sekolah</td><td colspan="3">: ${escapeHTML(sch.alamat)}, Kec. ${escapeHTML(sch.kecamatan)}, ${escapeHTML(sch.kabupaten)}</td></tr>
@@ -5189,7 +5189,7 @@
               </div>
 
               <div style="margin-top:10px;" class="box-outline r-table-11">
-                <strong>Keputusan:</strong> Berdasarkan pencapaian seluruh kompetensi pada semester ini, peserta didik dinyatakan: <strong>${escapeHTML(ext.kenaikan || 'Naik ke kelas berikutnya')}</strong>.
+                <strong>Keputusan:</strong> Berdasarkan pencapaian seluruh kompetensi pada semester ini, Murid dinyatakan: <strong>${escapeHTML(ext.kenaikan || 'Naik ke kelas berikutnya')}</strong>.
               </div>
 
               <div class="ttd-grid r-body-115">
@@ -5501,7 +5501,7 @@
               <li><strong>Penguncian Identitas Mutlak:</strong> Nama Satuan Pendidikan, NPSN, Nama Kepala Sekolah, serta Nama Guru dikunci secara penuh dan hanya dapat diubah oleh Pengembang Utama.</li>
               <li><strong>Integrasi Microsoft Excel (.xlsx):</strong> Mendukung unduh templat dan unggah massal untuk Data Murid (dengan format teks aman NIS/NISN), Tujuan Pembelajaran (TP) keseluruhan 9 mata pelajaran sekaligus, serta Nilai Rapor keseluruhan mata pelajaran.</li>
               <li><strong>Penyederhanaan Nilai Rapor:</strong> Guru cukup mengisi satu angka Nilai Rapor (0–100) untuk masing-masing mata pelajaran, sedangkan narasi capaian kompetensi dirangkai otomatis dari TP.</li>
-              <li><strong>Cetak Rapor A4 Resmi &amp; PDF Terproteksi Anti-Edit:</strong> Format dokumen A4 menggunakan huruf baku Times New Roman (11pt–12pt) lengkap dengan Sampul, Identitas Peserta Didik, Laporan Hasil Belajar, Leger Nilai A4 Landscape, serta mode rasterisasi citra terenkripsi anti-ubah.</li>
+              <li><strong>Cetak Rapor A4 Resmi &amp; PDF Terproteksi Anti-Edit:</strong> Format dokumen A4 menggunakan huruf baku Times New Roman (11pt–12pt) lengkap dengan Sampul, Identitas Murid, Laporan Hasil Belajar, Leger Nilai A4 Landscape, serta mode rasterisasi citra terenkripsi anti-ubah.</li>
             </ul>
           </div>
         </div>
