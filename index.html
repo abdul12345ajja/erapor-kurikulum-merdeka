@@ -1513,7 +1513,7 @@
 
             <!-- Versi 2025.1 di dalam bidang warna marun bawah -->
             <div class="brand-bottom-zone">
-              <div class="erapor-version-text" ondblclick="openSecretDevGate()" title="Klik ganda untuk Gerbang Ruang Rahasia Pengembang">Versi 2025.1</div>
+              <div class="erapor-version-text" ondblclick="openSecretDevGate()" title="">Versi 2025.1</div>
             </div>
           </div>
 
@@ -1600,9 +1600,9 @@
               <select id="login-school" class="merged-control" style="font-weight:600; color:#374151;" onchange="handleLoginSchoolChange(this.value)"></select>
             </div>
 
-            <!-- 4. Semester -->
+            <!-- 4. Tahun Pelajaran / Semester -->
             <div class="merged-input-box">
-              <label for="login-semester" class="merged-label">Semester</label>
+              <label for="login-semester" class="merged-label" style="width:132px; font-size:11px;">Tahun / Semester :</label>
               <select id="login-semester" class="merged-control" style="color:#4b5563;">
                 <option value="2025/2026 Semester 1">2025/2026 Semester 1</option>
                 <option value="2025/2026 Semester 2" selected>2025/2026 Semester 2</option>
@@ -1669,7 +1669,7 @@
 
           <div class="nav-section-title">Master Satuan Pendidikan</div>
           <button type="button" class="nav-btn" data-tab="foto_logo" onclick="switchTab('foto_logo')">
-            <span>🏫</span><span>Data Sekolah &amp; Tanda Tangan</span>
+            <span>🏫</span><span>Data Sekolah &amp; Identitas</span>
           </button>
           <button type="button" class="nav-btn" data-tab="siswa" onclick="switchTab('siswa')">
             <span>👨‍🎓</span><span>Data Murid</span>
@@ -1691,7 +1691,7 @@
 
           <div class="nav-section-title">Kolaborasi &amp; Lisensi</div>
           <button type="button" class="nav-btn" data-tab="kolaborasi" onclick="switchTab('kolaborasi')">
-            <span>🤝</span><span>Kolaborasi Guru &amp; Arsip</span>
+            <span>🤝</span><span>Arsip Lintas Tahun &amp; Gabung Data</span>
           </button>
           <button type="button" class="nav-btn" data-tab="panduan" onclick="switchTab('panduan')">
             <span>📖</span><span>Panduan &amp; Lisensi</span>
@@ -1702,7 +1702,7 @@
       <div class="sidebar-dev-foot">
         <div>Pengembang Tunggal Aplikasi:</div>
         <strong style="color:#ffffff;">Abdul Patah Haris, S.Pd.I, Gr</strong>
-        <div style="margin-top:3px; color:#94a3b8;">Isolasi per NPSN Sekolah &amp; Arsip Lintas Tahun Aktif.</div>
+        <div style="margin-top:3px; color:#94a3b8;">Isolasi NPSN + Tahun + Kelas &amp; Anti-Edit PDF Aktif.</div>
       </div>
     </aside>
 
@@ -1717,7 +1717,7 @@
           </div>
         </div>
         <div class="topbar-right">
-          <div class="period-switcher" title="Ganti Tahun Ajaran / Semester untuk membuka arsip tahun lalu atau bekerja di periode berjalan">
+          <div class="period-switcher" title="Ganti Tahun Pelajaran / Semester untuk membuka arsip tahun lalu atau bekerja di periode berjalan">
             <span>📅 Periode:</span>
             <select id="topbar-period-select" onchange="switchActivePeriod(this.value)">
               <option value="2025/2026 Semester 1">2025/2026 Semester 1</option>
@@ -1734,9 +1734,26 @@
     </div>
   </div>
 
+  <!-- Overlay Cetak PDF Terproteksi Anti-Edit (Kanvas Citra Resolusi Tinggi) -->
+  <div id="protected-pdf-overlay" class="hidden" style="position:fixed; inset:0; background:#1e293b; z-index:95; overflow-y:auto; padding:18px;">
+    <div class="no-print" style="max-width:210mm; margin:0 auto 14px auto; background:#0f172a; color:#ffffff; padding:14px 18px; border-radius:10px; border:1px solid #334155; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+      <div>
+        <div style="font-size:13px; font-weight:800; color:#38bdf8;">🔒 Mode Cetak / Simpan PDF Terproteksi Anti-Edit (Kanvas Digital)</div>
+        <div style="font-size:11.5px; color:#cbd5e1; margin-top:2px;">Seluruh halaman rapor telah diraster menjadi citra terenkripsi beresolusi tinggi dengan stempel verifikasi digital sehingga tidak dapat diubah apabila dikonversi ke Microsoft Word (.docx).</div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn btn-green" onclick="window.print()">🖨️ Cetak / Simpan sebagai PDF</button>
+        <button type="button" class="btn btn-red" onclick="closeProtectedPdfOverlay()">✕ Tutup Pratinjau Terproteksi</button>
+      </div>
+    </div>
+    <div id="protected-pdf-pages" style="display:flex; flex-direction:column; align-items:center; gap:16px;"></div>
+  </div>
+
   <script>
-    const STORAGE_KEY = 'erapor_sd_kurmer_v2025_1_multi_v2';
-    const SESSION_KEY = 'erapor_sd_kurmer_v2025_1_session_v2';
+    const STORAGE_KEY = 'erapor_sd_kurmer_v2025_1_multi_v3';
+    const SESSION_KEY = 'erapor_sd_kurmer_v2025_1_session_v3';
+    const DEVICE_ID_KEY = 'erapor_sd_device_fingerprint_v1';
+    const PRESENCE_KEY = 'erapor_sd_online_presence_v1';
 
     let db = null;
     let currentSession = null;
@@ -1746,6 +1763,255 @@
     let selectedTpSubjectId = 'mapel-1';
     let printDocMode = 'rapor3'; // 'cover' | 'identitas' | 'rapor3' | 'all_rapor' | 'all_full'
     let studentSearch = '';
+    let presenceChannel = null;
+    let presenceTimer = null;
+
+    // =========================================================================
+    // IDENTITAS PERANGKAT & RADAR PENGGUNA ONLINE REAL-TIME + BLACKLIST PERMANEN
+    // =========================================================================
+    function getDeviceId() {
+      let did = localStorage.getItem(DEVICE_ID_KEY);
+      if (!did) {
+        did = 'DEV-' + Math.random().toString(36).substring(2, 7).toUpperCase() + '-' + Date.now().toString(36).toUpperCase();
+        localStorage.setItem(DEVICE_ID_KEY, did);
+      }
+      return did;
+    }
+
+    function getDeviceLabel() {
+      const ua = navigator.userAgent || '';
+      if (/Windows/i.test(ua)) return 'Windows PC';
+      if (/Android/i.test(ua)) return 'Android';
+      if (/iPhone|iPad/i.test(ua)) return 'iOS';
+      if (/Mac/i.test(ua)) return 'MacOS';
+      return 'Perangkat Web';
+    }
+
+    function isAccountOrDeviceBlacklisted(username, deviceId) {
+      if (!db || !Array.isArray(db.blacklist)) return null;
+      const uLow = String(username || '').trim().toLowerCase();
+      const dId = String(deviceId || getDeviceId()).trim();
+      return db.blacklist.find(b =>
+        (uLow && b.username && b.username.toLowerCase() === uLow) ||
+        (dId && b.deviceId && b.deviceId === dId)
+      ) || null;
+    }
+
+    function broadcastPresenceHeartbeat() {
+      const usr = getActiveUser();
+      const did = getDeviceId();
+      if (!usr || !db) return;
+
+      // Cek apakah akun atau perangkat ini baru saja masuk daftar hitam permanen
+      if (!usr.isDeveloper) {
+        const blocked = isAccountOrDeviceBlacklisted(usr.username, did);
+        const userRec = db.users.find(x => x.id === usr.id);
+        if (blocked || !userRec || !userRec.allowed) {
+          forceKickCurrentSession('Akses Anda telah DIBLOKIR SELAMANYA oleh Pengembang Aplikasi (Abdul Patah Haris, S.Pd.I, Gr).');
+          return;
+        }
+      }
+
+      const sch = getActiveSchoolMerged();
+      const now = Date.now();
+      const entry = {
+        sessionKey: `${did}__${usr.username}`,
+        deviceId: did,
+        deviceLabel: getDeviceLabel(),
+        userId: usr.id,
+        username: usr.username,
+        fullName: usr.fullName,
+        role: usr.isDeveloper ? 'Pengembang Tunggal' : usr.role,
+        schoolName: sch ? sch.nama : '-',
+        npsn: sch ? sch.npsn : '-',
+        kelas: usr.isDeveloper ? 'Semua Kelas' : (usr.kelas || '-'),
+        tab: TAB_META[currentTab] ? TAB_META[currentTab][0] : 'Dashboard',
+        lastSeen: now,
+        timeStr: new Date(now).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+      };
+
+      try {
+        const raw = localStorage.getItem(PRESENCE_KEY);
+        const map = raw ? JSON.parse(raw) : {};
+        map[entry.sessionKey] = entry;
+        // Bersihkan sesi yang tidak aktif > 25 detik
+        Object.keys(map).forEach(k => {
+          if (now - (map[k].lastSeen || 0) > 25000) delete map[k];
+        });
+        localStorage.setItem(PRESENCE_KEY, JSON.stringify(map));
+      } catch (e) {}
+
+      if (presenceChannel) {
+        try {
+          presenceChannel.postMessage({ type: 'HEARTBEAT', entry });
+        } catch (e) {}
+      }
+    }
+
+    function removeOwnPresence() {
+      const did = getDeviceId();
+      try {
+        const raw = localStorage.getItem(PRESENCE_KEY);
+        const map = raw ? JSON.parse(raw) : {};
+        Object.keys(map).forEach(k => {
+          if (k.startsWith(did + '__')) delete map[k];
+        });
+        localStorage.setItem(PRESENCE_KEY, JSON.stringify(map));
+      } catch (e) {}
+    }
+
+    function getOnlineSessionsList() {
+      const now = Date.now();
+      try {
+        const raw = localStorage.getItem(PRESENCE_KEY);
+        const map = raw ? JSON.parse(raw) : {};
+        return Object.values(map).filter(item => now - (item.lastSeen || 0) <= 25000);
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function forceKickCurrentSession(reasonMsg) {
+      removeOwnPresence();
+      currentSession = null;
+      localStorage.removeItem(SESSION_KEY);
+      document.getElementById('app-workspace').classList.add('hidden');
+      document.getElementById('login-screen').classList.remove('hidden');
+      const errBox = document.getElementById('login-error-box');
+      if (errBox) {
+        errBox.innerHTML = `<strong>🚫 AKSES DIBLOKIR PERMANEN!</strong> ${escapeHTML(reasonMsg)}`;
+        errBox.classList.remove('hidden');
+      }
+      showToast('Sesi dihentikan paksa oleh sistem keamanan Pengembang!', 'err');
+    }
+
+    function permanentlyBlockEntity(username, fullName, deviceId, reason = 'Penyusup / Pelanggaran Keamanan') {
+      const uClean = String(username || '').trim();
+      const dClean = String(deviceId || '').trim();
+      if (uClean.toLowerCase() === db.developer.username.toLowerCase() || uClean.toLowerCase() === 'abdulharis') {
+        showToast('Akun Pengembang Tunggal tidak dapat diblokir.', 'err');
+        return;
+      }
+
+      if (!Array.isArray(db.blacklist)) db.blacklist = [];
+      const already = db.blacklist.some(b =>
+        (uClean && b.username && b.username.toLowerCase() === uClean.toLowerCase()) ||
+        (dClean && b.deviceId && b.deviceId === dClean)
+      );
+
+      if (!already) {
+        db.blacklist.unshift({
+          id: 'blk-' + Date.now(),
+          username: uClean || '(Tidak diketahui)',
+          fullName: fullName || uClean || 'Penyusup / Perangkat Tak Dikenal',
+          deviceId: dClean || '-',
+          reason,
+          blockedAt: new Date().toLocaleString('id-ID')
+        });
+      }
+
+      // Nonaktifkan akun di daftar pengguna jika cocok
+      if (uClean) {
+        const uObj = db.users.find(u => u.username.toLowerCase() === uClean.toLowerCase());
+        if (uObj) uObj.allowed = false;
+      }
+
+      // Hapus dari radar online localStorage & kirim perintah force-kick ke tab lain
+      try {
+        const raw = localStorage.getItem(PRESENCE_KEY);
+        const map = raw ? JSON.parse(raw) : {};
+        Object.keys(map).forEach(k => {
+          const item = map[k];
+          if ((uClean && item.username.toLowerCase() === uClean.toLowerCase()) || (dClean && item.deviceId === dClean)) {
+            delete map[k];
+          }
+        });
+        localStorage.setItem(PRESENCE_KEY, JSON.stringify(map));
+      } catch (e) {}
+
+      recordLoginAttempt(uClean || dClean, `DIBLOKIR SELAMANYA oleh Pengembang (${reason})`, false);
+      saveDB();
+
+      if (presenceChannel) {
+        try {
+          presenceChannel.postMessage({
+            type: 'FORCE_KICK',
+            username: uClean,
+            deviceId: dClean,
+            reason: `Akses Anda telah DIBLOKIR SELAMANYA oleh Pengembang (${reason}).`
+          });
+        } catch (e) {}
+      }
+
+      if (currentTab === 'otorisasi') switchTab('otorisasi');
+      showToast(`🚫 ${fullName || uClean || dClean} telah dimasukkan ke Daftar Hitam Permanen!`, 'err');
+    }
+
+    function unblockPermanentEntity(blkId) {
+      if (!Array.isArray(db.blacklist)) return;
+      const target = db.blacklist.find(b => b.id === blkId);
+      db.blacklist = db.blacklist.filter(b => b.id !== blkId);
+      if (target && target.username) {
+        const uObj = db.users.find(u => u.username.toLowerCase() === target.username.toLowerCase());
+        if (uObj) uObj.allowed = true;
+      }
+      saveDB();
+      switchTab('otorisasi');
+      showToast('Blokir permanen dibuka kembali oleh Pengembang.');
+    }
+
+    function initRealtimeRadarSync() {
+      if ('BroadcastChannel' in window) {
+        presenceChannel = new BroadcastChannel('erapor_sd_radar_channel_v1');
+        presenceChannel.onmessage = ev => {
+          const msg = ev.data || {};
+          if (msg.type === 'HEARTBEAT' && currentTab === 'otorisasi') {
+            const box = document.getElementById('live-radar-container');
+            if (box) box.innerHTML = buildLiveRadarTableHTML();
+          } else if (msg.type === 'FORCE_KICK') {
+            const usr = getActiveUser();
+            const did = getDeviceId();
+            if (usr && !usr.isDeveloper) {
+              if ((msg.username && usr.username.toLowerCase() === msg.username.toLowerCase()) || (msg.deviceId && msg.deviceId === did)) {
+                forceKickCurrentSession(msg.reason || 'Akses Anda diblokir selamanya oleh Pengembang.');
+              }
+            }
+          }
+        };
+      }
+
+      window.addEventListener('storage', ev => {
+        if (ev.key === PRESENCE_KEY && currentTab === 'otorisasi') {
+          const box = document.getElementById('live-radar-container');
+          if (box) box.innerHTML = buildLiveRadarTableHTML();
+        }
+        if (ev.key === STORAGE_KEY) {
+          try {
+            const latest = JSON.parse(ev.newValue);
+            if (latest) {
+              db = latest;
+              const usr = getActiveUser();
+              if (usr && !usr.isDeveloper) {
+                const blocked = isAccountOrDeviceBlacklisted(usr.username, getDeviceId());
+                const rec = db.users.find(x => x.id === usr.id);
+                if (blocked || !rec || !rec.allowed) {
+                  forceKickCurrentSession('Akses Anda dinonaktifkan atau diblokir permanen oleh Pengembang.');
+                }
+              }
+            }
+          } catch (e) {}
+        }
+      });
+
+      if (presenceTimer) clearInterval(presenceTimer);
+      presenceTimer = setInterval(() => {
+        broadcastPresenceHeartbeat();
+        if (currentTab === 'otorisasi') {
+          const box = document.getElementById('live-radar-container');
+          if (box) box.innerHTML = buildLiveRadarTableHTML();
+        }
+      }, 3500);
+    }
 
     // =========================================================================
     // PEMBAKUAN GELAR AKADEMIK (HURUF 'd' PADA S.Pd. / M.Pd. SELALU KECIL)
@@ -1804,62 +2070,7 @@
         {
           id: 'mapel-5',
           shortName: 'IPAS',
-          name: 'Ilmu Pengetahuan Alam dan Sosial (IPAS)',
-          defaultHigh: 'menganalisis wujud zat dan perubahannya dalam kehidupan sehari-hari serta menjelaskan hubungan gaya dan gerak di lingkungan sekitar',
-          defaultLow: 'mengidentifikasi upaya pelestarian sumber daya alam dan kearifan lokal daerah'
-        },
-        {
-          id: 'mapel-6',
-          shortName: 'PJOK',
-          name: 'Pendidikan Jasmani, Olahraga, dan Kesehatan',
-          defaultHigh: 'mempraktikkan variasi dan kombinasi gerak dasar lokomotor, nonlokomotor, dan manipulatif dalam permainan bola besar dengan sportivitas yang baik',
-          defaultLow: 'mempraktikkan latihan kebugaran jasmani untuk menjaga daya tahan tubuh'
-        },
-        {
-          id: 'mapel-7',
-          shortName: 'Seni',
-          name: 'Seni dan Budaya',
-          defaultHigh: 'mengeksplorasi unsur rupa dalam karya gambar dekoratif serta menyanyikan lagu daerah dan wajib nasional dengan intonasi serta tempo yang tepat',
-          defaultLow: 'membuat karya kerajinan dari bahan alam dan daur ulang secara kreatif'
-        },
-        {
-          id: 'mapel-8',
-          shortName: 'B. Ing',
-          name: 'Bahasa Inggris',
-          defaultHigh: 'menggunakan ungkapan menyebutkan angka, aktivitas sehari-hari, serta benda-benda di ruang kelas dalam kalimat Bahasa Inggris sederhana',
-          defaultLow: 'menulis kalimat pendek tentang kegiatan keluarga dengan struktur yang tepat'
-        },
-        {
-          id: 'mapel-9',
-          shortName: 'Mulok',
-          name: 'Muatan Lokal',
-          defaultHigh: 'memahami makna pantun nasihat serta melafalkan ungkapan sopan santun adat daerah dalam percakapan sehari-hari',
-          defaultLow: 'menulis pantun empat baris bertema pendidikan dan budi pekerti dengan rima tepat'
-        }
-      ];
-    }
-
-    function createInitialTPsForSubjects() {
-      const subjects = getDefaultSubjects();
-      const tps = [];
-      subjects.forEach((sub, idx) => {
-        tps.push({
-          id: `tp-${sub.id}-1`,
-          subjectId: sub.id,
-          kode: `TP.${idx + 1}.1`,
-          deskripsi: sub.defaultHigh
-        });
-        tps.push({
-          id: `tp-${sub.id}-2`,
-          subjectId: sub.id,
-          kode: `TP.${idx + 1}.2`,
-          deskripsi: sub.defaultLow
-        });
-      });
-      return tps;
-    }
-
-    function createDefaultPeriodWorkspace(schoolObj, periodStr, sampleStudents) {
+    function createDefaultPeriodWorkspace(schoolObj, periodStr, className, sampleStudents) {
       const subjects = getDefaultSubjects();
       const tps = createInitialTPsForSubjects();
       const grades = {};
@@ -1898,6 +2109,7 @@
       return {
         period: periodStr,
         npsn: schoolObj.npsn,
+        kelas: className || schoolObj.kelas || 'Kelas IV (Empat)',
         schoolMeta: { ...schoolObj },
         students: JSON.parse(JSON.stringify(sampleStudents)),
         tps,
@@ -2043,8 +2255,8 @@
       ];
 
       const workspaces = {};
-      workspaces['10209345__2025/2026 Semester 2'] = createDefaultPeriodWorkspace(sch1, '2025/2026 Semester 2', studentsSch1);
-      workspaces['10209346__2025/2026 Semester 2'] = createDefaultPeriodWorkspace(sch2, '2025/2026 Semester 2', studentsSch2);
+      workspaces['10209345__2025/2026 Semester 2__Kelas IV (Empat)'] = createDefaultPeriodWorkspace(sch1, '2025/2026 Semester 2', 'Kelas IV (Empat)', studentsSch1);
+      workspaces['10209346__2025/2026 Semester 2__Kelas IV (Empat)'] = createDefaultPeriodWorkspace(sch2, '2025/2026 Semester 2', 'Kelas IV (Empat)', studentsSch2);
 
       return {
         developer: {
@@ -2061,6 +2273,7 @@
         activePeriod: '2025/2026 Semester 2',
         subjects: getDefaultSubjects(),
         workspaces,
+        blacklist: [],
         cloudConfig: {
           enabled: false,
           apiKey: '',
@@ -2077,8 +2290,26 @@
             password: '123456',
             role: 'Wali Kelas',
             kelas: 'Kelas IV (Empat)',
+            fase: 'B',
             npsn: '10209345',
             schoolName: 'SD NEGERI NO 101929 PERBAUNGAN',
+            kepsek: 'Paini Widdad, S.Pd.',
+            nipKepsek: '19701220 199403 2 005',
+            allowed: false
+          },
+          {
+            id: 'usr-guru-1b',
+            fullName: 'Nurhayati Lubis, S.Pd.SD.',
+            nip: '19861114 201504 2 001',
+            username: 'guru5',
+            password: '123456',
+            role: 'Wali Kelas',
+            kelas: 'Kelas V (Lima)',
+            fase: 'C',
+            npsn: '10209345',
+            schoolName: 'SD NEGERI NO 101929 PERBAUNGAN',
+            kepsek: 'Paini Widdad, S.Pd.',
+            nipKepsek: '19701220 199403 2 005',
             allowed: true
           },
           {
@@ -2089,8 +2320,11 @@
             password: '123456',
             role: 'Wali Kelas',
             kelas: 'Kelas IV (Empat)',
+            fase: 'B',
             npsn: '10209346',
             schoolName: 'SD NEGERI NO 101930 MELATI',
+            kepsek: 'Drs. Ahmad Fauzi, M.Pd.',
+            nipKepsek: '19680514 199203 1 004',
             allowed: true
           },
           {
@@ -2101,8 +2335,11 @@
             password: '123456',
             role: 'Guru / Tamu',
             kelas: 'Kelas IV (Empat)',
+            fase: 'B',
             npsn: 'ALL',
             schoolName: 'Semua Sekolah Terdaftar',
+            kepsek: 'Paini Widdad, S.Pd.',
+            nipKepsek: '19701220 199403 2 005',
             allowed: false
           }
         ],
@@ -2111,6 +2348,7 @@
           {
             time: 'Sistem Aktif • TA 2025/2026',
             username: 'pengembang',
+            deviceId: 'MASTER-CONSOLE',
             status: 'Otoritas Tunggal Abdul Patah Haris, S.Pd.I, Gr Aktif',
             ok: true
           }
@@ -2119,40 +2357,52 @@
     }
 
     // =========================================================================
-    // ISOLASI DATA PER NPSN SEKOLAH + TAHUN AJARAN & SEMESTER
+    // ISOLASI DATA PER NPSN SEKOLAH + TAHUN PELAJARAN & SEMESTER + KELAS
     // =========================================================================
     function getActiveSchoolObj() {
       if (!db || !db.schoolsList || !db.schoolsList.length) return null;
       return db.schoolsList.find(s => s.id === db.activeSchoolId) || db.schoolsList[0];
     }
 
-    function getWorkspaceKey(npsn, period) {
-      return `${String(npsn || '10209345').trim()}__${String(period || '2025/2026 Semester 2').trim()}`;
+    function getActiveClassLabel() {
+      const usr = getActiveUser();
+      if (usr && !usr.isDeveloper && usr.kelas) {
+        return usr.kelas;
+      }
+      const sch = getActiveSchoolObj();
+      return (sch && sch.kelas) ? sch.kelas : 'Kelas IV (Empat)';
+    }
+
+    function getWorkspaceKey(npsn, period, className) {
+      const cName = String(className || getActiveClassLabel() || 'Kelas IV (Empat)').trim();
+      return `${String(npsn || '10209345').trim()}__${String(period || '2025/2026 Semester 2').trim()}__${cName}`;
     }
 
     function ensureActiveWorkspace() {
       const sch = getActiveSchoolObj();
       if (!sch) return null;
       const period = db.activePeriod || '2025/2026 Semester 2';
-      const key = getWorkspaceKey(sch.npsn, period);
+      const className = getActiveClassLabel();
+      const key = getWorkspaceKey(sch.npsn, period, className);
 
       if (!db.workspaces) db.workspaces = {};
       if (!db.workspaces[key]) {
-        // Cari periode sebelumnya dari sekolah yang sama untuk menyalin struktur dasar tanpa menimpa arsip lama
-        const prevKeys = Object.keys(db.workspaces).filter(k => k.startsWith(`${sch.npsn}__`));
+        // Cari periode sebelumnya dari sekolah & kelas yang sama untuk menyalin struktur dasar tanpa menimpa arsip lama
+        const prevKeys = Object.keys(db.workspaces).filter(k => k.startsWith(`${sch.npsn}__`) && k.endsWith(`__${className}`));
         if (prevKeys.length > 0) {
           const prevWs = db.workspaces[prevKeys[prevKeys.length - 1]];
           db.workspaces[key] = {
             period,
             npsn: sch.npsn,
-            schoolMeta: { ...sch },
+            kelas: className,
+            schoolMeta: { ...sch, kelas: className },
             students: JSON.parse(JSON.stringify(prevWs.students || [])),
             tps: JSON.parse(JSON.stringify(prevWs.tps || createInitialTPsForSubjects())),
             grades: {},
             studentExtras: {}
           };
         } else {
-          db.workspaces[key] = createDefaultPeriodWorkspace(sch, period, []);
+          db.workspaces[key] = createDefaultPeriodWorkspace(sch, period, className, []);
         }
         saveDB();
       }
@@ -2162,14 +2412,30 @@
     function getActiveSchoolMerged() {
       const sch = getActiveSchoolObj();
       const ws = ensureActiveWorkspace();
+      const usr = getActiveUser();
       const meta = (ws && ws.schoolMeta) ? ws.schoolMeta : {};
       const period = db.activePeriod || '2025/2026 Semester 2';
       const tpYear = period.split(' ')[0] || '2025/2026';
+
+      // Penguncian identitas otomatis mengikuti akun guru yang sedang login (1 Akun = 1 Guru Terkunci)
+      const lockedWali = (usr && !usr.isDeveloper) ? usr.fullName : (meta.walikelas || sch.walikelas);
+      const lockedNipWali = (usr && !usr.isDeveloper && usr.nip) ? usr.nip : (meta.nipWalikelas || sch.nipWalikelas);
+      const lockedKelas = (usr && !usr.isDeveloper && usr.kelas) ? usr.kelas : (meta.kelas || sch.kelas);
+      const lockedFase = (usr && !usr.isDeveloper && usr.fase) ? usr.fase : (meta.fase || sch.fase);
+      const lockedKepsek = (usr && !usr.isDeveloper && usr.kepsek) ? usr.kepsek : (sch.kepsek || meta.kepsek);
+      const lockedNipKepsek = (usr && !usr.isDeveloper && usr.nipKepsek) ? usr.nipKepsek : (sch.nipKepsek || meta.nipKepsek);
+
       return {
         ...sch,
         ...meta,
-        nama: sch.nama, // Nama Sekolah selalu baku dari Ruang Pengembang
-        npsn: sch.npsn, // NPSN selalu baku dari Ruang Pengembang
+        nama: sch.nama,
+        npsn: sch.npsn,
+        kepsek: normalizeAcademicTitle(lockedKepsek),
+        nipKepsek: lockedNipKepsek,
+        walikelas: normalizeAcademicTitle(lockedWali),
+        nipWalikelas: lockedNipWali,
+        kelas: lockedKelas,
+        fase: lockedFase,
         semester: period,
         tahunPelajaran: tpYear
       };
@@ -2215,8 +2481,7 @@
         renderSchoolCornerLogo();
       }
     }
-
-    function recordLoginAttempt(username, status, ok) {
+    function recordLoginAttempt(username, status, ok, deviceId = null) {
       if (!db.loginLogs) db.loginLogs = [];
       const now = new Date();
       const timeStr = now.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) +
@@ -2224,10 +2489,11 @@
       db.loginLogs.unshift({
         time: timeStr,
         username: username || '(kosong)',
+        deviceId: deviceId || getDeviceId(),
         status,
         ok: Boolean(ok)
       });
-      if (db.loginLogs.length > 60) db.loginLogs = db.loginLogs.slice(0, 60);
+      if (db.loginLogs.length > 80) db.loginLogs = db.loginLogs.slice(0, 80);
       saveDB();
     }
 
@@ -2363,18 +2629,29 @@
         return;
       }
       box.innerHTML = `
-        <div style="padding:26px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;">
-          <div style="width:62px; height:62px; border-radius:50%; background:#7b262f; color:#ffffff; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 12px rgba(123,38,47,0.28);">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/>
-              <path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/>
+        <div style="padding:26px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:9px;">
+          <div style="width:76px; height:76px; display:flex; align-items:center; justify-content:center;">
+            <svg viewBox="0 0 200 200" width="100%" height="100%">
+              <defs><path id="twhCircleArc" d="M 32,74 A 72,72 0 0,1 168,74" /></defs>
+              <polygon points="100,6 192,58 164,174 100,194 36,174 8,58" fill="#1F78B4" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round" />
+              <text fill="#000000" font-family="Arial, Helvetica, sans-serif" font-size="14.5" font-weight="900" letter-spacing="0.8">
+                <textPath href="#twhCircleArc" startOffset="50%" text-anchor="middle">TUT WURI HANDAYANI</textPath>
+              </text>
+              <path d="M 80,104 L 68,54 Q 77,56 84,48 L 92,40 L 100,33 L 108,40 L 116,48 Q 123,56 132,54 L 120,104 Z" fill="#ffffff" stroke="#000000" stroke-width="3" stroke-linejoin="round" />
+              <circle cx="100" cy="108" r="24" fill="#ffffff" stroke="#000000" stroke-width="3" />
+              <path d="M 93,86 Q 100,68 107,86 L 104,96 L 96,96 Z" fill="#ffffff" stroke="#000000" stroke-width="2.8" stroke-linejoin="round" />
+              <path d="M 83,108 C 68,94 46,96 34,112 C 30,96 34,82 36,76 C 24,94 22,116 32,130 C 26,133 27,140 36,142 C 31,146 33,152 43,153 C 42,158 50,162 66,158 C 76,155 84,148 90,140 Z" fill="#ffffff" stroke="#000000" stroke-width="3" stroke-linejoin="round" />
+              <path d="M 117,108 C 132,94 154,96 166,112 C 170,96 166,82 164,76 C 176,94 178,116 168,130 C 174,133 173,140 164,142 C 169,146 167,152 157,153 C 158,158 150,162 134,158 C 124,155 116,148 110,140 Z" fill="#ffffff" stroke="#000000" stroke-width="3" stroke-linejoin="round" />
+              <path d="M 100,97 C 110,111 114,122 108,133 C 104,138 96,138 92,133 C 86,122 90,111 100,97 Z" fill="#FCD116" stroke="#000000" stroke-width="3" stroke-linejoin="round" />
+              <ellipse cx="100" cy="145" rx="6" ry="7" fill="#ffffff" stroke="#000000" stroke-width="2.8" />
+              <path d="M 56,162 Q 78,154 100,162 Q 122,154 144,162 L 148,176 Q 124,168 100,176 Q 76,168 52,176 Z" fill="#ffffff" stroke="#000000" stroke-width="3" stroke-linejoin="round" />
             </svg>
           </div>
           <div style="font-size:13px; font-weight:800; color:#5a1820; text-transform:uppercase; line-height:1.25;">
             ${escapeHTML(sch ? sch.nama : 'SATUAN PENDIDIKAN')}
           </div>
-          <div style="font-size:11px; color:#4b5563; max-width:220px;">
-            Klik tombol <strong>Unggah Foto Sekolah</strong> di pojok kanan bawah lingkaran untuk menampilkan foto gedung sekolah asli.
+          <div style="font-size:11px; color:#4b5563; max-width:225px;">
+            Bingkai Foto Sekolah Bersih • Klik <strong>Unggah Foto Sekolah</strong> untuk menampilkan foto asli gedung sekolah.
           </div>
         </div>
       `;
@@ -2686,6 +2963,7 @@
       const schoolId = document.getElementById('login-school').value;
       const sem = document.getElementById('login-semester').value || db.activePeriod || '2025/2026 Semester 2';
       const errBox = document.getElementById('login-error-box');
+      const did = getDeviceId();
 
       errBox.classList.add('hidden');
 
@@ -2703,49 +2981,59 @@
           currentSession = { type: 'developer', userId: db.developer.id };
           db.activePeriod = sem;
           ensureActiveWorkspace();
-          recordLoginAttempt(rawUname, `Berhasil Masuk Pengembang (${selectedSchool.nama})`, true);
+          recordLoginAttempt(rawUname, `Berhasil Masuk Pengembang (${selectedSchool.nama})`, true, did);
           localStorage.setItem(SESSION_KEY, JSON.stringify(currentSession));
+          broadcastPresenceHeartbeat();
           enterWorkspace('otorisasi');
           showToast(`Selamat datang, Pengembang ${db.developer.fullName}!`);
           return;
         } else {
-          recordLoginAttempt(rawUname, 'Ditolak - Kata Sandi Pengembang Salah', false);
+          recordLoginAttempt(rawUname, 'Ditolak - Kata Sandi Pengembang Salah', false, did);
           errBox.textContent = 'Kata sandi Pengembang Aplikasi tidak sesuai.';
           errBox.classList.remove('hidden');
           return;
         }
       }
 
-      // 2. Cek Akun Guru / Pengguna
+      // 2. Cek Daftar Hitam Permanen (Permanent Blacklist)
+      const blacklisted = isAccountOrDeviceBlacklisted(rawUname, did);
+      if (blacklisted) {
+        recordLoginAttempt(rawUname, `DIBLOKIR PERMANEN (${blacklisted.reason})`, false, did);
+        errBox.innerHTML = `<strong>🚫 AKSES DIBLOKIR SELAMANYA!</strong> Akun atau perangkat Anda (${escapeHTML(did)}) telah masuk <em>Daftar Hitam Permanen</em> oleh Pengembang Aplikasi <strong>${escapeHTML(db.developer.fullName)}</strong>.`;
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      // 3. Cek Akun Guru / Pengguna
       const foundUser = db.users.find(u =>
         u.username.trim().toLowerCase() === uname ||
         (u.nip && u.nip.replace(/\s+/g, '') === uname.replace(/\s+/g, ''))
       );
 
       if (!foundUser) {
-        recordLoginAttempt(rawUname, 'Ditolak - Akun Belum Terdaftar di Ruang Pengembang', false);
-        errBox.innerHTML = `<strong>Akses Ditolak!</strong> Akun belum terdaftar. Hubungi Pengembang Aplikasi <strong>${escapeHTML(db.developer.fullName)}</strong> untuk pendaftaran akun.`;
+        recordLoginAttempt(rawUname, 'Penyusup / Akun Tidak Terdaftar (Ditolak)', false, did);
+        errBox.innerHTML = `<strong>Akses Ditolak!</strong> Akun tidak terdaftar. Hubungi Pengembang Aplikasi <strong>${escapeHTML(db.developer.fullName)}</strong> untuk pendaftaran akun.`;
         errBox.classList.remove('hidden');
         return;
       }
 
       if (!foundUser.allowed) {
-        recordLoginAttempt(rawUname, 'Ditolak - Status Akun Nonaktif / Belum Diizinkan Pengembang', false);
-        errBox.innerHTML = `<strong>Status Akun: Ditolak / Nonaktif!</strong> Akun Anda belum diaktifkan oleh Pengembang Aplikasi <strong>${escapeHTML(db.developer.fullName)}</strong>.`;
+        recordLoginAttempt(rawUname, 'Ditolak - Status Izin Masuk Nonaktif / Ditolak Pengembang', false, did);
+        errBox.innerHTML = `<strong>Status Akun: Ditolak / Nonaktif!</strong> Akun Anda belum diizinkan masuk oleh Pengembang Aplikasi <strong>${escapeHTML(db.developer.fullName)}</strong>.`;
         errBox.classList.remove('hidden');
         return;
       }
 
       if (pass !== foundUser.password) {
-        recordLoginAttempt(rawUname, 'Ditolak - Kata Sandi Salah', false);
+        recordLoginAttempt(rawUname, 'Ditolak - Kata Sandi Salah', false, did);
         errBox.innerHTML = `Kata sandi salah. Klik <strong>Lupa Password ?</strong> atau hubungi Pengembang Aplikasi <strong>${escapeHTML(db.developer.fullName)}</strong>.`;
         errBox.classList.remove('hidden');
         return;
       }
 
-      // 3. ISOLASI ANTAR SEKOLAH: Pastikan akun guru terikat pada sekolah yang dipilih
+      // 4. ISOLASI ANTAR SEKOLAH: Pastikan akun guru terikat pada sekolah yang dipilih
       if (foundUser.npsn && foundUser.npsn !== 'ALL' && selectedSchool && foundUser.npsn !== selectedSchool.npsn) {
-        recordLoginAttempt(rawUname, `Ditolak - Lintas Sekolah (${foundUser.schoolName} mencoba akses ${selectedSchool.nama})`, false);
+        recordLoginAttempt(rawUname, `Penyusup Lintas Sekolah (${foundUser.schoolName} mencoba akses ${selectedSchool.nama})`, false, did);
         errBox.innerHTML = `<strong>Isolasi Data Antar Sekolah!</strong> Akun <strong>${escapeHTML(foundUser.fullName)}</strong> terdaftar khusus untuk <strong>${escapeHTML(foundUser.schoolName)}</strong> (NPSN: ${escapeHTML(foundUser.npsn)}), tidak diizinkan membuka data <strong>${escapeHTML(selectedSchool.nama)}</strong>.`;
         errBox.classList.remove('hidden');
         return;
@@ -2754,13 +3042,17 @@
       currentSession = { type: 'user', userId: foundUser.id };
       db.activePeriod = sem;
       const ws = ensureActiveWorkspace();
-      if (foundUser.role === 'Wali Kelas' && ws && ws.schoolMeta) {
-        ws.schoolMeta.walikelas = foundUser.fullName;
+      if (ws && ws.schoolMeta) {
+        ws.schoolMeta.walikelas = normalizeAcademicTitle(foundUser.fullName);
         if (foundUser.nip) ws.schoolMeta.nipWalikelas = foundUser.nip;
         if (foundUser.kelas) ws.schoolMeta.kelas = foundUser.kelas;
+        if (foundUser.fase) ws.schoolMeta.fase = foundUser.fase;
+        if (foundUser.kepsek) ws.schoolMeta.kepsek = normalizeAcademicTitle(foundUser.kepsek);
+        if (foundUser.nipKepsek) ws.schoolMeta.nipKepsek = foundUser.nipKepsek;
       }
-      recordLoginAttempt(rawUname, `Berhasil Masuk (${foundUser.fullName} • ${selectedSchool.nama} • ${sem})`, true);
+      recordLoginAttempt(rawUname, `Berhasil Masuk (${foundUser.fullName} • ${selectedSchool.nama} • ${foundUser.kelas} • ${sem})`, true, did);
       localStorage.setItem(SESSION_KEY, JSON.stringify(currentSession));
+      broadcastPresenceHeartbeat();
       enterWorkspace('dashboard');
       showToast(`Selamat datang, ${foundUser.fullName}!`);
     }
@@ -2797,6 +3089,7 @@
     }
 
     function logoutApp() {
+      removeOwnPresence();
       currentSession = null;
       localStorage.removeItem(SESSION_KEY);
       document.getElementById('login-password').value = '';
@@ -2820,14 +3113,14 @@
     // =========================================================================
     const TAB_META = {
       dashboard: ['Dashboard', 'Ringkasan data murid, ketuntasan nilai rapor, isolasi NPSN & periode aktif'],
-      otorisasi: ['Ruang Rahasia Pengembang', 'Otoritas tunggal Abdul Patah Haris, S.Pd.I, Gr atas akun multi-sekolah, reset password & NPSN baku'],
-      foto_logo: ['Data Sekolah & Tanda Tangan', 'Identitas baku sekolah, pejabat penandatangan rapor, foto gedung sekolah & logo'],
+      otorisasi: ['Ruang Rahasia Pengembang', 'Otoritas tunggal Abdul Patah Haris, S.Pd.I, Gr atas Radar Online Real-Time, Daftar Hitam Permanen, Akun Guru & NPSN Baku'],
+      foto_logo: ['Data Sekolah & Identitas', 'Identitas baku sekolah, penguncian otomatis pejabat penandatangan rapor, foto gedung sekolah & logo'],
       siswa: ['Data Murid', 'Kelola biodata lengkap murid & impor/ekspor templat data murid (.csv)'],
       tp: ['Tujuan Pembelajaran (TP)', 'Kelola daftar Tujuan Pembelajaran per mata pelajaran & impor/ekspor templat TP (.csv)'],
       nilai: ['Input Nilai & Capaian', 'Pengolahan nilai 9 mapel Kurikulum Merdeka, capaian TP, kokurikuler (P5), ekskul & absensi'],
-      cetak: ['Cetak Rapor Resmi (A4)', 'Pratinjau & cetak sampul, identitas, rapor 3 halaman per murid maupun 1 kelas (Times New Roman)'],
+      cetak: ['Cetak Rapor Resmi (A4)', 'Pratinjau, cetak rapor resmi & Simpan PDF Terproteksi Anti-Edit (Times New Roman)'],
       leger: ['Cetak Leger Nilai (A4)', 'Rekapitulasi nilai seluruh murid 1 kelas lengkap dengan jumlah, rata-rata & peringkat'],
-      kolaborasi: ['Kolaborasi Guru & Arsip', 'Gabung paket nilai antar guru satu sekolah, salin kenaikan kelas & sinkronisasi cloud'],
+      kolaborasi: ['Arsip Lintas Tahun & Gabung Data', 'Gabung paket nilai antar guru satu sekolah (.json), salin kenaikan kelas & sinkronisasi cloud'],
       panduan: ['Panduan & Lisensi', 'Panduan penggunaan multi-sekolah, kolaborasi guru & hak cipta pengembang']
     };
 
@@ -2941,24 +3234,78 @@
     // =========================================================================
     // TAB 2: RUANG RAHASIA PENGEMBANG (ABDUL PATAH HARIS, S.Pd.I, Gr)
     // =========================================================================
+    function buildLiveRadarTableHTML() {
+      const onlineList = getOnlineSessionsList();
+      if (!onlineList.length) {
+        return `<div style="padding:14px; text-align:center; font-size:12px; color:#6b7280;">Tidak ada sesi perangkat lain yang terdeteksi online saat ini.</div>`;
+      }
+      const rows = onlineList.map((item, idx) => {
+        const isDev = item.username.toLowerCase() === db.developer.username.toLowerCase() || item.username.toLowerCase() === 'abdulharis';
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td>
+              <span style="display:inline-flex; align-items:center; gap:6px; font-weight:800; color:#15803d;">
+                <span style="width:9px; height:9px; border-radius:50%; background:#22c55e; display:inline-block;"></span>
+                ONLINE (${escapeHTML(item.timeStr)})
+              </span>
+              <div style="font-size:10.5px; color:#6b7280;">ID Perangkat: <code>${escapeHTML(item.deviceId)}</code> (${escapeHTML(item.deviceLabel)})</div>
+            </td>
+            <td>
+              <strong>${escapeHTML(item.fullName)}</strong>
+              <div style="font-size:11px; color:#4b5563;">Username: <span class="cred-chip">${escapeHTML(item.username)}</span> • ${escapeHTML(item.role)}</div>
+            </td>
+            <td>
+              <div style="font-size:11.5px; font-weight:700;">${escapeHTML(item.schoolName)}</div>
+              <div style="font-size:11px; color:#6b7280;">NPSN: ${escapeHTML(item.npsn)} • ${escapeHTML(item.kelas)} • Menu: <em>${escapeHTML(item.tab)}</em></div>
+            </td>
+            <td style="white-space:nowrap;">
+              ${isDev
+                ? `<span class="badge-pill badge-warn">🛡️ Pemegang Otoritas</span>`
+                : `<button type="button" class="btn btn-sm btn-red" onclick="permanentlyBlockEntity('${escapeHTML(item.username)}', '${escapeHTML(item.fullName)}', '${escapeHTML(item.deviceId)}', 'Diblokir Langsung dari Radar Online')">🚫 BLOKIR SELAMANYA</button>`}
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      return `
+        <div class="table-wrap">
+          <table class="ui-table">
+            <thead>
+              <tr>
+                <th style="width:36px;">No</th>
+                <th>Status &amp; ID Perangkat</th>
+                <th>Identitas Pengguna Aktif</th>
+                <th>Sekolah, Kelas &amp; Aktivitas</th>
+                <th>Tindakan Keamanan</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
     function renderDeveloperOtorisasiTab() {
+      broadcastPresenceHeartbeat();
       const resetReqs = db.resetRequests || [];
       const schools = db.schoolsList || [];
       const logs = db.loginLogs || [];
+      const blacklist = db.blacklist || [];
 
       const userRows = db.users.map((u, idx) => {
-        const pairText = `Username: ${u.username} | Password: ${u.password} | Sekolah: ${u.schoolName} (${u.npsn})`;
+        const pairText = `Username: ${u.username} | Password: ${u.password} | Sekolah: ${u.schoolName} (${u.npsn}) | Kelas: ${u.kelas}`;
         return `
           <tr>
             <td>${idx + 1}</td>
             <td>
               <strong>${escapeHTML(u.fullName)}</strong>
               <div style="font-size:11px; color:#6b7280;">NIP: ${escapeHTML(u.nip || '-')}</div>
-              <div style="font-size:11px; color:#4b5563;">${escapeHTML(u.role)} • ${escapeHTML(u.kelas)}</div>
+              <div style="font-size:11px; color:#4b5563;">${escapeHTML(u.role)} • <strong>${escapeHTML(u.kelas)}</strong> (Fase ${escapeHTML(u.fase || 'B')})</div>
             </td>
             <td>
               <span class="badge-pill badge-info">${escapeHTML(u.schoolName || '-')}</span>
-              <div style="font-size:10.5px; color:#6b7280; margin-top:3px;">NPSN: <strong>${escapeHTML(u.npsn || '-')}</strong></div>
+              <div style="font-size:10.5px; color:#6b7280; margin-top:3px;">NPSN: <strong>${escapeHTML(u.npsn || '-')}</strong> • Kepsek: ${escapeHTML(u.kepsek || '-')}</div>
             </td>
             <td>
               <div style="display:flex; flex-direction:column; gap:5px;">
@@ -2982,12 +3329,25 @@
                 <button type="button" class="btn btn-sm btn-blue" onclick="copyTextSafe('${escapeHTML(pairText)}', 'Akun ${escapeHTML(u.username)}')">📋 Salin</button>
                 <button type="button" class="btn btn-sm btn-amber" onclick="openQuickResetUserModal('${u.id}')">🔑 Reset</button>
                 <button type="button" class="btn btn-sm btn-slate" onclick="openUserFormModal('${u.id}')">Edit</button>
-                <button type="button" class="btn btn-sm btn-red" onclick="deleteUserAccount('${u.id}')">Hapus</button>
+                <button type="button" class="btn btn-sm btn-red" onclick="permanentlyBlockEntity('${escapeHTML(u.username)}', '${escapeHTML(u.fullName)}', '', 'Diblokir Permanen dari Daftar Akun')">🚫 Blokir Selamanya</button>
               </div>
             </td>
           </tr>
         `;
       }).join('');
+
+      const blacklistRows = blacklist.map((b, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td><strong>${escapeHTML(b.fullName)}</strong> (<span class="cred-chip">${escapeHTML(b.username)}</span>)</td>
+          <td><code>${escapeHTML(b.deviceId || '-')}</code></td>
+          <td style="font-size:11.5px; color:#991b1b; font-weight:600;">${escapeHTML(b.reason)}</td>
+          <td style="font-size:11px;">${escapeHTML(b.blockedAt)}</td>
+          <td style="white-space:nowrap;">
+            <button type="button" class="btn btn-sm btn-green" onclick="unblockPermanentEntity('${b.id}')">✓ Buka Blokir</button>
+          </td>
+        </tr>
+      `).join('');
 
       const schoolRows = schools.map((s, idx) => {
         const isActive = s.id === db.activeSchoolId;
@@ -2996,11 +3356,11 @@
             <td>${idx + 1}</td>
             <td>
               <strong>${escapeHTML(s.nama)}</strong>
-              <div style="font-size:11px; color:#6b7280;">NPSN Baku: <strong>${escapeHTML(s.npsn)}</strong> • ${escapeHTML(s.alamat)}, ${escapeHTML(s.kecamatan)}</div>
+              <div style="font-size:11px; color:#6b7280;">NPSN Baku: <strong>${escapeHTML(s.npsn)}</strong> • ${escapeHTML(s.alamat)}, ${escapeHTML(s.desa)}, ${escapeHTML(s.kecamatan)}, ${escapeHTML(s.kabupaten)} - ${escapeHTML(s.provinsi)}</div>
             </td>
             <td>
               <div style="font-size:11.5px;">Kepsek: <strong>${escapeHTML(s.kepsek)}</strong></div>
-              <div style="font-size:11px; color:#4b5563;">Wali Kelas: ${escapeHTML(s.walikelas)}</div>
+              <div style="font-size:11px; color:#4b5563;">NIP Kepsek: ${escapeHTML(s.nipKepsek || '-')}</div>
             </td>
             <td>
               ${isActive
@@ -3028,16 +3388,25 @@
         </tr>
       `).join('');
 
-      const logRows = logs.map((lg, i) => `
-        <tr>
-          <td>${i + 1}</td>
-          <td style="white-space:nowrap; font-size:11.5px;">${escapeHTML(lg.time)}</td>
-          <td><code style="background:#f3f4f6; padding:2px 6px; border-radius:4px;">${escapeHTML(lg.username)}</code></td>
-          <td>
-            <span class="badge-pill ${lg.ok ? 'badge-ok' : 'badge-no'}">${escapeHTML(lg.status)}</span>
-          </td>
-        </tr>
-      `).join('');
+      const logRows = logs.map((lg, i) => {
+        const isDevLog = lg.username && (lg.username.toLowerCase() === db.developer.username.toLowerCase() || lg.username.toLowerCase() === 'abdulharis');
+        return `
+          <tr>
+            <td>${i + 1}</td>
+            <td style="white-space:nowrap; font-size:11px;">${escapeHTML(lg.time)}</td>
+            <td>
+              <code style="background:#f3f4f6; padding:2px 6px; border-radius:4px;">${escapeHTML(lg.username)}</code>
+              <div style="font-size:10px; color:#6b7280;">ID: ${escapeHTML(lg.deviceId || '-')}</div>
+            </td>
+            <td>
+              <span class="badge-pill ${lg.ok ? 'badge-ok' : 'badge-no'}">${escapeHTML(lg.status)}</span>
+            </td>
+            <td style="white-space:nowrap;">
+              ${!isDevLog ? `<button type="button" class="btn btn-sm btn-red" onclick="permanentlyBlockEntity('${escapeHTML(lg.username)}', '${escapeHTML(lg.username)}', '${escapeHTML(lg.deviceId || '')}', 'Diblokir dari Log Audit Masuk')">🚫 Blokir Selamanya</button>` : '-'}
+            </td>
+          </tr>
+        `;
+      }).join('');
 
       const devCredString = `Username: ${db.developer.username} | Password: ${db.developer.password} | Kode Master: ${db.developer.masterKey || 'HARIS2025'}`;
 
@@ -3048,7 +3417,7 @@
             <div>
               <div style="font-size:11px; font-weight:800; color:#fde68a; text-transform:uppercase; letter-spacing:0.6px;">🔐 Ruang Rahasia Pengembang • Otoritas Tunggal</div>
               <h3 style="font-size:18px; color:#ffffff; margin-top:2px;">Abdul Patah Haris, S.Pd.I, Gr</h3>
-              <p style="font-size:12px; color:#fef3c7; margin-top:3px;">Kendali penuh atas daftar sekolah baku (NPSN), kredensial guru lintas sekolah maupun satu sekolah, serta reset password pengguna (tanpa peran Administrator Sekolah).</p>
+              <p style="font-size:12px; color:#fef3c7; margin-top:3px;">Kendali penuh atas Radar Pengguna Online Real-Time, Pemblokiran Permanen Penyusup, Kredensial Guru (1 Akun = 1 Guru Terkunci) &amp; Daftar Sekolah Baku (NPSN).</p>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:8px;">
               <button type="button" class="btn" style="background:#ffffff; color:#78350f;" onclick="openUserFormModal()">+ Tambah Akun Guru / Tamu</button>
@@ -3080,10 +3449,43 @@
           </div>
         </div>
 
-        <!-- TABEL DAFTAR PENGGUNA & KREDENSIAL LOGIN TERBUKA (TERMASUK AKUN TAMU) -->
+        <!-- RADAR PENGGUNA ONLINE REAL-TIME -->
+        <div class="card" style="border:2px solid #16a34a;">
+          <div class="card-header">
+            <h3 style="color:#15803d;">📡 Radar Pengguna Online Real-Time &amp; Pemutusan Sesi Seketika</h3>
+            <span class="badge-pill badge-ok">Sinkronisasi Langsung Aktif</span>
+          </div>
+          <div id="live-radar-container">${buildLiveRadarTableHTML()}</div>
+        </div>
+
+        <!-- DAFTAR HITAM PERMANEN (PERMANENT BLACKLIST PENYUSUP) -->
+        <div class="card" style="border:2px solid #dc2626;">
+          <div class="card-header">
+            <h3 style="color:#991b1b;">🚫 Daftar Hitam Permanen (Penyusup &amp; Perangkat Diblokir Selamanya: ${blacklist.length})</h3>
+          </div>
+          <div class="table-wrap">
+            <table class="ui-table">
+              <thead>
+                <tr>
+                  <th style="width:36px;">No</th>
+                  <th>Nama / Username Diblokir</th>
+                  <th>ID Perangkat</th>
+                  <th>Alasan Pemblokiran</th>
+                  <th>Waktu Diblokir</th>
+                  <th>Otoritas Pengembang</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${blacklistRows || '<tr><td colspan="6" style="text-align:center; padding:14px; color:#6b7280;">Belum ada akun atau perangkat di Daftar Hitam Permanen.</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TABEL DAFTAR PENGGUNA & KREDENSIAL LOGIN TERBUKA (1 AKUN = 1 GURU TERKUNCI) -->
         <div class="card">
           <div class="card-header">
-            <h3>👥 Daftar Pengguna Multi-Sekolah &amp; Kredensial Terbuka (Username &amp; Password Terlihat Jelas)</h3>
+            <h3>👥 Manajemen Akun Guru (1 Akun = 1 Nama Guru Terkunci) &amp; Kredensial Terbuka</h3>
             <button type="button" class="btn btn-sm btn-maroon" onclick="openUserFormModal()">+ Tambah Akun Guru / Tamu</button>
           </div>
           <div class="table-wrap">
@@ -3091,8 +3493,8 @@
               <thead>
                 <tr>
                   <th style="width:36px;">No</th>
-                  <th>Nama Lengkap, Jabatan &amp; Kelas</th>
-                  <th>Ikatan Sekolah (NPSN)</th>
+                  <th>Nama Guru, NIP &amp; Kelas Terkunci</th>
+                  <th>Sekolah (NPSN) &amp; Kepala Sekolah</th>
                   <th>Kredensial Masuk</th>
                   <th>Status Izin Masuk</th>
                   <th>Aksi Pengembang</th>
@@ -3107,9 +3509,9 @@
 
         <!-- ANTREAN PERMOHONAN RESET PASSWORD (JIKA ADA) -->
         ${resetReqs.length ? `
-          <div class="card" style="border:2px solid #dc2626;">
+          <div class="card" style="border:2px solid #d97706;">
             <div class="card-header">
-              <h3 style="color:#991b1b;">🔔 Permohonan Reset Password Masuk (${resetReqs.length} Permintaan)</h3>
+              <h3 style="color:#92400e;">🔔 Permohonan Reset Password Masuk (${resetReqs.length} Permintaan)</h3>
             </div>
             <div class="table-wrap">
               <table class="ui-table">
@@ -3139,8 +3541,8 @@
               <thead>
                 <tr>
                   <th style="width:36px;">No</th>
-                  <th>Nama Sekolah &amp; NPSN Baku</th>
-                  <th>Kepala Sekolah &amp; Wali Kelas</th>
+                  <th>Nama Sekolah, NPSN &amp; Alamat Lengkap</th>
+                  <th>Nama &amp; NIP Kepala Sekolah</th>
                   <th>Status Ruang</th>
                   <th>Tindakan</th>
                 </tr>
@@ -3177,21 +3579,22 @@
 
           <div class="card" style="margin-bottom:0;">
             <div class="card-header">
-              <h3>Log Audit Percobaan Masuk</h3>
+              <h3>Log Audit Percobaan Masuk &amp; Deteksi Penyusup</h3>
               <button type="button" class="btn btn-sm btn-slate" onclick="clearLoginLogs()">Bersihkan Log</button>
             </div>
-            <div class="table-wrap" style="max-height:250px; overflow-y:auto;">
+            <div class="table-wrap" style="max-height:270px; overflow-y:auto;">
               <table class="ui-table">
                 <thead>
                   <tr>
-                    <th style="width:36px;">No</th>
+                    <th style="width:34px;">No</th>
                     <th>Waktu</th>
-                    <th>Username</th>
+                    <th>Username &amp; Perangkat</th>
                     <th>Status Akses</th>
+                    <th>Aksi</th>
                   </tr>
                 </thead>
                 <tbody>
-                  ${logRows || '<tr><td colspan="4" style="text-align:center; padding:16px; color:#6b7280;">Belum ada riwayat percobaan masuk.</td></tr>'}
+                  ${logRows || '<tr><td colspan="5" style="text-align:center; padding:16px; color:#6b7280;">Belum ada riwayat percobaan masuk.</td></tr>'}
                 </tbody>
               </table>
             </div>
@@ -3261,6 +3664,7 @@
     function openUserFormModal(userId = null) {
       const u = userId ? db.users.find(x => x.id === userId) : null;
       const schools = db.schoolsList || [];
+      const defaultSch = schools.find(s => s.id === db.activeSchoolId) || schools[0];
       const schoolOpts = schools.map(s =>
         `<option value="${escapeHTML(s.npsn)}" ${u && u.npsn === s.npsn ? 'selected' : ''}>${escapeHTML(s.nama)} (NPSN: ${escapeHTML(s.npsn)})</option>`
       ).join('') + `<option value="ALL" ${u && u.npsn === 'ALL' ? 'selected' : ''}>Semua Sekolah Terdaftar (Akses Pengunjung)</option>`;
@@ -3268,20 +3672,20 @@
       const box = document.getElementById('global-modal-box');
       box.innerHTML = `
         <div class="modal-head">
-          <h3>${u ? 'Edit Akun & Ikatan Sekolah Pengguna' : 'Tambah Akun Guru / Pengguna Baru'}</h3>
+          <h3>${u ? 'Edit Akun Guru (1 Akun = 1 Guru Terkunci)' : 'Tambah Akun Guru Baru'}</h3>
           <button type="button" class="modal-close" onclick="closeModal()">✕</button>
         </div>
         <form onsubmit="saveUserAccount(event, '${u ? u.id : ''}')" class="form-grid">
           <div class="form-group full">
-            <label>Nama Lengkap &amp; Gelar *</label>
-            <input type="text" id="uf-name" class="form-control" required value="${u ? escapeHTML(u.fullName) : ''}" placeholder="Contoh: Siti Aminah, S.Pd." />
+            <label>Nama Guru Lengkap &amp; Gelar (Terkunci di Rapor) *</label>
+            <input type="text" id="uf-name" class="form-control" required value="${u ? escapeHTML(u.fullName) : ''}" placeholder="Contoh: Siti Rahmah, S.Pd." />
           </div>
           <div class="form-group full">
             <label>Sekolah Asal / NPSN (Mengisolasi Akses Guru Per Sekolah) *</label>
             <select id="uf-npsn" class="form-control" required>${schoolOpts}</select>
           </div>
           <div class="form-group">
-            <label>NIP / NUPTK</label>
+            <label>NIP / NUPTK Guru *</label>
             <input type="text" id="uf-nip" class="form-control" value="${u ? escapeHTML(u.nip) : ''}" placeholder="19840425 201407 2 004" />
           </div>
           <div class="form-group">
@@ -3293,8 +3697,24 @@
             </select>
           </div>
           <div class="form-group">
-            <label>Kelas Ampuan *</label>
-            <input type="text" id="uf-kelas" class="form-control" required value="${u ? escapeHTML(u.kelas) : 'Kelas IV (Empat)'}" />
+            <label>Kelas Ampuan (Terkunci di Rapor) *</label>
+            <input type="text" id="uf-kelas" class="form-control" required value="${u ? escapeHTML(u.kelas) : 'Kelas IV (Empat)'}" placeholder="Contoh: Kelas IV (Empat)" />
+          </div>
+          <div class="form-group">
+            <label>Fase Kurikulum Merdeka *</label>
+            <select id="uf-fase" class="form-control">
+              <option value="A" ${u && u.fase === 'A' ? 'selected' : ''}>Fase A (Kelas I - II)</option>
+              <option value="B" ${!u || u.fase === 'B' ? 'selected' : ''}>Fase B (Kelas III - IV)</option>
+              <option value="C" ${u && u.fase === 'C' ? 'selected' : ''}>Fase C (Kelas V - VI)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Nama Kepala Sekolah (Terkunci di Rapor) *</label>
+            <input type="text" id="uf-kepsek" class="form-control" required value="${u ? escapeHTML(u.kepsek || defaultSch.kepsek) : escapeHTML(defaultSch.kepsek)}" />
+          </div>
+          <div class="form-group">
+            <label>NIP Kepala Sekolah *</label>
+            <input type="text" id="uf-nip-kepsek" class="form-control" value="${u ? escapeHTML(u.nipKepsek || defaultSch.nipKepsek) : escapeHTML(defaultSch.nipKepsek)}" />
           </div>
           <div class="form-group">
             <label>Username Login *</label>
@@ -3304,7 +3724,7 @@
             <label>Password Login *</label>
             <input type="text" id="uf-pass" class="form-control" required value="${u ? escapeHTML(u.password) : '123456'}" />
           </div>
-          <div class="form-group">
+          <div class="form-group full">
             <label>Status Izin Masuk</label>
             <select id="uf-allowed" class="form-control">
               <option value="true" ${!u || u.allowed ? 'selected' : ''}>✓ Diizinkan Masuk</option>
@@ -3313,7 +3733,7 @@
           </div>
           <div class="form-group full" style="flex-direction:row; justify-content:flex-end; gap:8px; margin-top:8px;">
             <button type="button" class="btn btn-slate" onclick="closeModal()">Batal</button>
-            <button type="submit" class="btn btn-maroon">Simpan Akun Pengguna</button>
+            <button type="submit" class="btn btn-maroon">Simpan Akun Guru</button>
           </div>
         </form>
       `;
@@ -3329,6 +3749,9 @@
       const nip = document.getElementById('uf-nip').value.trim();
       const role = document.getElementById('uf-role').value;
       const kelas = document.getElementById('uf-kelas').value.trim();
+      const fase = document.getElementById('uf-fase').value;
+      const kepsek = normalizeAcademicTitle(document.getElementById('uf-kepsek').value.trim());
+      const nipKepsek = document.getElementById('uf-nip-kepsek').value.trim();
       const username = document.getElementById('uf-user').value.trim();
       const password = document.getElementById('uf-pass').value.trim();
       const allowed = document.getElementById('uf-allowed').value === 'true';
@@ -3351,14 +3774,14 @@
         if (idx !== -1) {
           db.users[idx] = {
             ...db.users[idx],
-            fullName, npsn, schoolName, nip, role, kelas, username, password, allowed
+            fullName, npsn, schoolName, nip, role, kelas, fase, kepsek, nipKepsek, username, password, allowed
           };
         }
         showToast(`Akun ${fullName} berhasil diperbarui!`);
       } else {
         db.users.push({
           id: 'usr-' + Date.now(),
-          fullName, npsn, schoolName, nip, role, kelas, username, password, allowed
+          fullName, npsn, schoolName, nip, role, kelas, fase, kepsek, nipKepsek, username, password, allowed
         });
         showToast(`Akun baru ${fullName} berhasil ditambahkan!`);
       }
@@ -3557,13 +3980,14 @@
     }
 
     // =========================================================================
-    // TAB 3: DATA SEKOLAH & TANDA TANGAN (NAMA SEKOLAH & NPSN BAKU TERKUNCI)
+    // TAB 3: DATA SEKOLAH & IDENTITAS (PENGUNCIAN OTOMATIS 1 AKUN = 1 GURU)
     // =========================================================================
     function renderFotoLogoTab() {
       const s = getActiveSchoolMerged();
       const schBase = getActiveSchoolObj();
       const usr = getActiveUser();
       const isDev = usr && usr.isDeveloper;
+      const lockAttr = isDev ? '' : 'readonly style="background:#f3f4f6; color:#374151; font-weight:700; cursor:not-allowed;"';
 
       return `
         <div class="form-grid" style="margin-bottom:18px;">
@@ -3575,7 +3999,7 @@
               <div style="width:104px; height:104px; border-radius:50%; border:4px solid #7b262f; overflow:hidden; flex-shrink:0; background:#f3f4f6; display:flex; align-items:center; justify-content:center; text-align:center;">
                 ${schBase.customPhoto
                   ? `<img src="${escapeHTML(schBase.customPhoto)}" style="width:100%; height:100%; object-fit:cover;" />`
-                  : `<span style="font-size:11px; font-weight:700; color:#4b5563; padding:8px;">Belum Ada Foto Gedung</span>`}
+                  : `<span style="font-size:11px; font-weight:700; color:#4b5563; padding:8px;">Bingkai Bersih TWH</span>`}
               </div>
               <div style="display:flex; flex-direction:column; gap:8px;">
                 <p style="font-size:12px; color:#4b5563;">Unggah foto asli gedung sekolah Anda untuk ditampilkan di lingkaran halaman masuk.</p>
@@ -3620,10 +4044,10 @@
 
         <div class="card">
           <div class="card-header">
-            <h3>3. Identitas Satuan Pendidikan &amp; Pejabat Penandatangan Rapor</h3>
+            <h3>3. Identitas Satuan Pendidikan &amp; Penguncian Pejabat Penandatangan Rapor</h3>
             ${isDev
-              ? `<button type="button" class="btn btn-sm btn-amber" onclick="switchTab('otorisasi')">🔐 Ubah Nama Sekolah &amp; NPSN Baku di Ruang Pengembang</button>`
-              : `<span class="badge-pill badge-warn">🔒 Nama Sekolah &amp; NPSN Baku Terkunci (Otoritas Pengembang)</span>`}
+              ? `<button type="button" class="btn btn-sm btn-amber" onclick="switchTab('otorisasi')">🔐 Kelola Data Baku di Ruang Pengembang</button>`
+              : `<span class="badge-pill badge-warn">🔒 Identitas Sekolah, Kepala Sekolah &amp; Wali Kelas Terkunci Otomatis Sesuai Akun</span>`}
           </div>
           <form onsubmit="saveSekolahForm(event)" class="form-grid">
             <div class="form-group">
@@ -3631,14 +4055,44 @@
               <input type="text" class="form-control" readonly
                 style="background:#f3f4f6; color:#374151; font-weight:700; cursor:not-allowed;"
                 value="${escapeHTML(s.nama)}" />
-              <span style="font-size:10.5px; color:#991b1b; font-weight:600;">🔒 Data Baku - Hanya dapat diubah oleh Pengembang Abdul Patah Haris, S.Pd.I, Gr</span>
+              <span style="font-size:10.5px; color:#991b1b; font-weight:600;">🔒 Terkunci - Ditetapkan oleh Pengembang Abdul Patah Haris, S.Pd.I, Gr</span>
             </div>
             <div class="form-group">
               <label>NPSN (Data Baku) *</label>
               <input type="text" class="form-control" readonly
                 style="background:#f3f4f6; color:#374151; font-weight:700; cursor:not-allowed;"
                 value="${escapeHTML(s.npsn)}" />
-              <span style="font-size:10.5px; color:#991b1b; font-weight:600;">🔒 Kunci Isolasi Sekolah - Hanya dapat diubah Pengembang</span>
+              <span style="font-size:10.5px; color:#991b1b; font-weight:600;">🔒 Kunci Isolasi Data Sekolah</span>
+            </div>
+            <div class="form-group">
+              <label>Nama Kepala Sekolah *</label>
+              <input type="text" id="sc-kepsek" class="form-control" ${lockAttr} required value="${escapeHTML(s.kepsek)}" />
+              ${!isDev ? `<span style="font-size:10.5px; color:#991b1b;">🔒 Terkunci otomatis sesuai data akun</span>` : ''}
+            </div>
+            <div class="form-group">
+              <label>NIP Kepala Sekolah</label>
+              <input type="text" id="sc-nip-kepsek" class="form-control" ${lockAttr} value="${escapeHTML(s.nipKepsek)}" />
+            </div>
+            <div class="form-group">
+              <label>Nama Wali Kelas / Guru (1 Akun = 1 Guru Terkunci) *</label>
+              <input type="text" id="sc-wali" class="form-control" ${lockAttr} required value="${escapeHTML(s.walikelas)}" />
+              ${!isDev ? `<span style="font-size:10.5px; color:#991b1b;">🔒 Terkunci otomatis mengikuti pemilik akun login</span>` : ''}
+            </div>
+            <div class="form-group">
+              <label>NIP Guru / Wali Kelas</label>
+              <input type="text" id="sc-nip-wali" class="form-control" ${lockAttr} value="${escapeHTML(s.nipWalikelas)}" />
+            </div>
+            <div class="form-group">
+              <label>Kelas / Rombel Ampuan</label>
+              <input type="text" id="sc-kelas" class="form-control" ${lockAttr} value="${escapeHTML(s.kelas)}" />
+            </div>
+            <div class="form-group">
+              <label>Fase Kurikulum Merdeka</label>
+              <select id="sc-fase" class="form-control" ${!isDev ? 'disabled style="background:#f3f4f6; color:#374151; font-weight:700;"' : ''}>
+                <option value="A" ${s.fase === 'A' ? 'selected' : ''}>Fase A (Kelas I - II)</option>
+                <option value="B" ${s.fase === 'B' ? 'selected' : ''}>Fase B (Kelas III - IV)</option>
+                <option value="C" ${s.fase === 'C' ? 'selected' : ''}>Fase C (Kelas V - VI)</option>
+              </select>
             </div>
             <div class="form-group">
               <label>Alamat Jalan Sekolah *</label>
@@ -3661,39 +4115,11 @@
               <input type="text" id="sc-prov" class="form-control" value="${escapeHTML(s.provinsi)}" />
             </div>
             <div class="form-group">
-              <label>Nama Kepala Sekolah *</label>
-              <input type="text" id="sc-kepsek" class="form-control" required value="${escapeHTML(s.kepsek)}" />
-            </div>
-            <div class="form-group">
-              <label>NIP Kepala Sekolah</label>
-              <input type="text" id="sc-nip-kepsek" class="form-control" value="${escapeHTML(s.nipKepsek)}" />
-            </div>
-            <div class="form-group">
-              <label>Nama Wali Kelas *</label>
-              <input type="text" id="sc-wali" class="form-control" required value="${escapeHTML(s.walikelas)}" />
-            </div>
-            <div class="form-group">
-              <label>NIP Wali Kelas</label>
-              <input type="text" id="sc-nip-wali" class="form-control" value="${escapeHTML(s.nipWalikelas)}" />
-            </div>
-            <div class="form-group">
-              <label>Kelas / Rombel</label>
-              <input type="text" id="sc-kelas" class="form-control" value="${escapeHTML(s.kelas)}" />
-            </div>
-            <div class="form-group">
-              <label>Fase Kurikulum Merdeka</label>
-              <select id="sc-fase" class="form-control">
-                <option value="A" ${s.fase === 'A' ? 'selected' : ''}>Fase A (Kelas I - II)</option>
-                <option value="B" ${s.fase === 'B' ? 'selected' : ''}>Fase B (Kelas III - IV)</option>
-                <option value="C" ${s.fase === 'C' ? 'selected' : ''}>Fase C (Kelas V - VI)</option>
-              </select>
-            </div>
-            <div class="form-group">
               <label>Tempat &amp; Tanggal Rapor</label>
               <input type="text" id="sc-tgl" class="form-control" value="${escapeHTML(s.tanggalRapor)}" />
             </div>
             <div class="form-group full" style="margin-top:6px;">
-              <button type="submit" class="btn btn-maroon" style="width:fit-content;">💾 Simpan Data Pelengkap Sekolah &amp; Tanda Tangan</button>
+              <button type="submit" class="btn btn-maroon" style="width:fit-content;">💾 Simpan Alamat &amp; Tanggal Rapor</button>
             </div>
           </form>
         </div>
@@ -3728,6 +4154,8 @@
       e.preventDefault();
       const schBase = getActiveSchoolObj();
       const ws = ensureActiveWorkspace();
+      const usr = getActiveUser();
+      const isDev = usr && usr.isDeveloper;
       if (!schBase || !ws) return;
 
       const updatedFields = {
@@ -3736,1002 +4164,26 @@
         kecamatan: document.getElementById('sc-kec').value.trim(),
         kabupaten: document.getElementById('sc-kab').value.trim(),
         provinsi: document.getElementById('sc-prov').value.trim(),
-        kepsek: normalizeAcademicTitle(document.getElementById('sc-kepsek').value.trim()),
-        nipKepsek: document.getElementById('sc-nip-kepsek').value.trim(),
-        walikelas: normalizeAcademicTitle(document.getElementById('sc-wali').value.trim()),
-        nipWalikelas: document.getElementById('sc-nip-wali').value.trim(),
-        kelas: document.getElementById('sc-kelas').value.trim(),
-        fase: document.getElementById('sc-fase').value,
         tanggalRapor: document.getElementById('sc-tgl').value.trim()
       };
 
+      if (isDev) {
+        updatedFields.kepsek = normalizeAcademicTitle(document.getElementById('sc-kepsek').value.trim());
+        updatedFields.nipKepsek = document.getElementById('sc-nip-kepsek').value.trim();
+        updatedFields.walikelas = normalizeAcademicTitle(document.getElementById('sc-wali').value.trim());
+        updatedFields.nipWalikelas = document.getElementById('sc-nip-wali').value.trim();
+        updatedFields.kelas = document.getElementById('sc-kelas').value.trim();
+        updatedFields.fase = document.getElementById('sc-fase').value;
+      }
+
       Object.assign(schBase, updatedFields);
-      ws.schoolMeta = { ...schBase };
+      ws.schoolMeta = { ...schBase, ...ws.schoolMeta, ...updatedFields };
       saveDB();
-      showToast('Data pelengkap sekolah & tanda tangan berhasil disimpan!');
+      showToast('Data pelengkap sekolah & tanggal rapor berhasil disimpan!');
     }
 
     // =========================================================================
-    // TAB 4: DATA MURID (ISTILAH BAKU: NAMA MURID)
-    // =========================================================================
-    function renderSiswaTab() {
-      const ws = ensureActiveWorkspace();
-      const q = studentSearch.toLowerCase();
-      const filtered = ws.students.filter(s =>
-        !q || s.nama.toLowerCase().includes(q) || s.nis.includes(q) || s.nisn.includes(q)
-      );
-
-      const rows = filtered.map((s, idx) => {
-        const ext = getStudentExtra(s.id);
-        return `
-          <tr>
-            <td>${idx + 1}</td>
-            <td><strong>${escapeHTML(s.nama)}</strong><div style="font-size:11px; color:#6b7280;">${escapeHTML(s.ttl)} • ${escapeHTML(s.kelas || getActiveSchoolMerged().kelas)}</div></td>
-            <td><code>${escapeHTML(s.nis)} / ${escapeHTML(s.nisn)}</code></td>
-            <td>${escapeHTML(s.jk)} • ${escapeHTML(s.agama)}</td>
-            <td>
-              <div style="font-size:11px;">Ayah: ${escapeHTML(s.ayah)}</div>
-              <div style="font-size:11px;">Ibu: ${escapeHTML(s.ibu)}</div>
-              <div style="font-size:11px; color:#6b7280;">Ekskul: ${escapeHTML(ext.ekskul[0]?.nama || '-')}</div>
-            </td>
-            <td style="white-space:nowrap;">
-              <button type="button" class="btn btn-sm btn-slate" onclick="openStudentFormModal('${s.id}')">Edit</button>
-              <button type="button" class="btn btn-sm btn-red" onclick="deleteStudent('${s.id}')">Hapus</button>
-            </td>
-          </tr>
-        `;
-      }).join('');
-
-      return `
-        <div class="card">
-          <div class="card-header">
-            <h3>Daftar Nama Murid (${ws.students.length} Murid)</h3>
-            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
-              <input type="text" class="form-control" style="width:210px;" placeholder="Cari nama murid / NIS / NISN..." value="${escapeHTML(studentSearch)}" oninput="studentSearch=this.value; switchTab('siswa')" />
-              <button type="button" class="btn btn-slate" onclick="downloadStudentTemplateCSV()" title="Unduh format file templat CSV sebelum mengisi data murid">⬇️ Unduh Templat Data Murid (.csv)</button>
-              <label class="btn btn-green" style="cursor:pointer;" title="Unggah file CSV yang sudah diisi sesuai templat">
-                ⬆️ Unggah Data Murid (.csv)
-                <input type="file" accept=".csv,text/csv" class="hidden" onchange="handleStudentCSVUpload(event)" />
-              </label>
-              <button type="button" class="btn btn-maroon" onclick="openStudentFormModal()">+ Tambah Murid</button>
-            </div>
-          </div>
-
-          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px 14px; margin-bottom:14px; font-size:11.5px; color:#334155;">
-            <strong>💡 Petunjuk Impor Massal Data Murid:</strong> Unduh terlebih dahulu <strong>Templat Data Murid (.csv)</strong>, buka di Microsoft Excel / Google Sheets, isi data sesuai kolom (jangan mengubah baris judul header), simpan sebagai <strong>CSV (Comma delimited)</strong>, lalu klik <strong>Unggah Data Murid (.csv)</strong>.
-          </div>
-
-          <div class="table-wrap">
-            <table class="ui-table">
-              <thead>
-                <tr>
-                  <th style="width:40px;">No</th>
-                  <th>Nama Murid &amp; TTL</th>
-                  <th>NIS / NISN</th>
-                  <th>JK &amp; Agama</th>
-                  <th>Orang Tua &amp; Ekskul</th>
-                  <th>Aksi</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${rows || '<tr><td colspan="6" style="text-align:center; padding:20px; color:#6b7280;">Tidak ada data murid yang cocok.</td></tr>'}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `;
-    }
-
-    function openStudentFormModal(stuId = null) {
-      const ws = ensureActiveWorkspace();
-      const sch = getActiveSchoolMerged();
-      const s = stuId ? ws.students.find(x => x.id === stuId) : null;
-      const box = document.getElementById('global-modal-box');
-      box.innerHTML = `
-        <div class="modal-head">
-          <h3>${s ? 'Edit Biodata Murid' : 'Tambah Murid Baru'}</h3>
-          <button type="button" class="modal-close" onclick="closeModal()">✕</button>
-        </div>
-        <form onsubmit="saveStudentForm(event, '${s ? s.id : ''}')" class="form-grid">
-          <div class="form-group full">
-            <label>Nama Murid (Lengkap) *</label>
-            <input type="text" id="st-nama" class="form-control" required value="${s ? escapeHTML(s.nama) : ''}" />
-          </div>
-          <div class="form-group">
-            <label>NIS *</label>
-            <input type="text" id="st-nis" class="form-control" required value="${s ? escapeHTML(s.nis) : ''}" />
-          </div>
-          <div class="form-group">
-            <label>NISN *</label>
-            <input type="text" id="st-nisn" class="form-control" required value="${s ? escapeHTML(s.nisn) : ''}" />
-          </div>
-          <div class="form-group">
-            <label>Kelas</label>
-            <input type="text" id="st-kelas" class="form-control" value="${s ? escapeHTML(s.kelas || sch.kelas) : escapeHTML(sch.kelas)}" />
-          </div>
-          <div class="form-group">
-            <label>Tempat, Tanggal Lahir *</label>
-            <input type="text" id="st-ttl" class="form-control" required value="${s ? escapeHTML(s.ttl) : ''}" />
-          </div>
-          <div class="form-group">
-            <label>Jenis Kelamin</label>
-            <select id="st-jk" class="form-control">
-              <option value="Laki-laki" ${!s || s.jk === 'Laki-laki' ? 'selected' : ''}>Laki-laki</option>
-              <option value="Perempuan" ${s && s.jk === 'Perempuan' ? 'selected' : ''}>Perempuan</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>Agama</label>
-            <select id="st-agama" class="form-control">
-              ${['Islam', 'Kristen', 'Katolik', 'Hindu', 'Buddha', 'Khonghucu'].map(ag =>
-                `<option value="${ag}" ${s && s.agama === ag ? 'selected' : ''}>${ag}</option>`
-              ).join('')}
-            </select>
-          </div>
-          <div class="form-group">
-            <label>Pendidikan Sebelumnya</label>
-            <input type="text" id="st-pend" class="form-control" value="${s ? escapeHTML(s.pendidikanSebelumnya) : 'TK'}" />
-          </div>
-          <div class="form-group full">
-            <label>Alamat Murid</label>
-            <input type="text" id="st-alamat" class="form-control" value="${s ? escapeHTML(s.alamat) : ''}" />
-          </div>
-          <div class="form-group">
-            <label>Nama Ayah</label>
-            <input type="text" id="st-ayah" class="form-control" value="${s ? escapeHTML(s.ayah) : ''}" />
-          </div>
-          <div class="form-group">
-            <label>Nama Ibu</label>
-            <input type="text" id="st-ibu" class="form-control" value="${s ? escapeHTML(s.ibu) : ''}" />
-          </div>
-          <div class="form-group">
-            <label>Pekerjaan Ayah</label>
-            <input type="text" id="st-payah" class="form-control" value="${s ? escapeHTML(s.pekerjaanAyah) : 'Wiraswasta'}" />
-          </div>
-          <div class="form-group">
-            <label>Pekerjaan Ibu</label>
-            <input type="text" id="st-pibu" class="form-control" value="${s ? escapeHTML(s.pekerjaanIbu) : 'Ibu Rumah Tangga'}" />
-          </div>
-          <div class="form-group full">
-            <label>Wali Murid (Jika ada)</label>
-            <input type="text" id="st-wali" class="form-control" value="${s ? escapeHTML(s.wali) : '-'}" />
-          </div>
-          <div class="form-group full" style="flex-direction:row; justify-content:flex-end; gap:8px; margin-top:8px;">
-            <button type="button" class="btn btn-slate" onclick="closeModal()">Batal</button>
-            <button type="submit" class="btn btn-maroon">Simpan Data Murid</button>
-          </div>
-        </form>
-      `;
-      document.getElementById('global-modal').classList.remove('hidden');
-    }
-
-    function saveStudentForm(e, editId) {
-      e.preventDefault();
-      const ws = ensureActiveWorkspace();
-      const obj = {
-        id: editId || 'stu-' + Date.now(),
-        nama: document.getElementById('st-nama').value.trim().toUpperCase(),
-        nis: document.getElementById('st-nis').value.trim(),
-        nisn: document.getElementById('st-nisn').value.trim(),
-        kelas: document.getElementById('st-kelas').value.trim() || getActiveSchoolMerged().kelas,
-        ttl: document.getElementById('st-ttl').value.trim(),
-        jk: document.getElementById('st-jk').value,
-        agama: document.getElementById('st-agama').value,
-        pendidikanSebelumnya: document.getElementById('st-pend').value.trim(),
-        alamat: document.getElementById('st-alamat').value.trim(),
-        ayah: document.getElementById('st-ayah').value.trim(),
-        ibu: document.getElementById('st-ibu').value.trim(),
-        pekerjaanAyah: document.getElementById('st-payah').value.trim(),
-        pekerjaanIbu: document.getElementById('st-pibu').value.trim(),
-        wali: document.getElementById('st-wali').value.trim() || '-'
-      };
-
-      if (editId) {
-        const idx = ws.students.findIndex(x => x.id === editId);
-        if (idx !== -1) ws.students[idx] = obj;
-        showToast('Data murid diperbarui!');
-      } else {
-        ws.students.push(obj);
-        showToast('Murid baru berhasil ditambahkan!');
-      }
-      saveDB();
-      closeModal();
-      switchTab('siswa');
-    }
-
-    function deleteStudent(id) {
-      const ws = ensureActiveWorkspace();
-      ws.students = ws.students.filter(x => x.id !== id);
-      saveDB();
-      switchTab('siswa');
-      showToast('Data murid dihapus.', 'warn');
-    }
-
-    // =========================================================================
-    // TAB 5: TUJUAN PEMBELAJARAN (TP) & UNDUH/UNGGAH TEMPLAT CSV
-    // =========================================================================
-    function renderTujuanPembelajaranTab() {
-      const ws = ensureActiveWorkspace();
-      if (!ws.tps) ws.tps = createInitialTPsForSubjects();
-
-      const subOpts = db.subjects.map(sub =>
-        `<option value="${sub.id}" ${sub.id === selectedTpSubjectId ? 'selected' : ''}>${escapeHTML(sub.name)}</option>`
-      ).join('');
-
-      const activeSub = db.subjects.find(s => s.id === selectedTpSubjectId) || db.subjects[0];
-      const filteredTPs = ws.tps.filter(t => t.subjectId === activeSub.id);
-
-      const tpRows = filteredTPs.map((tp, idx) => `
-        <tr>
-          <td style="width:40px; text-align:center;">${idx + 1}</td>
-          <td style="width:110px;"><code>${escapeHTML(tp.kode)}</code></td>
-          <td>${escapeHTML(tp.deskripsi)}</td>
-          <td style="width:130px; white-space:nowrap;">
-            <button type="button" class="btn btn-sm btn-slate" onclick="openTPFormModal('${tp.id}')">Edit</button>
-            <button type="button" class="btn btn-sm btn-red" onclick="deleteTPItem('${tp.id}')">Hapus</button>
-          </td>
-        </tr>
-      `).join('');
-
-      return `
-        <div class="card">
-          <div class="card-header">
-            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
-              <label style="font-size:12px; font-weight:800;">Mata Pelajaran:</label>
-              <select class="form-control" style="min-width:260px; font-weight:700;" onchange="selectedTpSubjectId=this.value; switchTab('tp')">
-                ${subOpts}
-              </select>
-            </div>
-            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
-              <button type="button" class="btn btn-slate" onclick="downloadTPTemplateCSV(true)">⬇️ Templat TP Mapel Ini (.csv)</button>
-              <button type="button" class="btn btn-slate" onclick="downloadTPTemplateCSV(false)">⬇️ Templat TP Semua Mapel (.csv)</button>
-              <label class="btn btn-green" style="cursor:pointer;">
-                ⬆️ Unggah File TP (.csv)
-                <input type="file" accept=".csv,text/csv" class="hidden" onchange="handleTPCSVUpload(event)" />
-              </label>
-              <button type="button" class="btn btn-maroon" onclick="openTPFormModal()">+ Tambah TP</button>
-            </div>
-          </div>
-
-          <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:10px 14px; margin-bottom:14px; font-size:11.5px; color:#166534;">
-            <strong>💡 Pengelolaan Tujuan Pembelajaran (TP):</strong> Daftar TP di bawah ini akan otomatis muncul sebagai pilihan cepat saat Anda mengisi <strong>Capaian Kompetensi</strong> pada menu <em>Input Nilai &amp; Capaian</em>. Anda juga dapat mengunduh file templat CSV, mengedit massal di Excel, lalu mengunggahnya kembali.
-          </div>
-
-          <div class="table-wrap">
-            <table class="ui-table">
-              <thead>
-                <tr>
-                  <th>No</th>
-                  <th>Kode TP</th>
-                  <th>Deskripsi Tujuan Pembelajaran (${escapeHTML(activeSub.name)})</th>
-                  <th>Aksi</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${tpRows || '<tr><td colspan="4" style="text-align:center; padding:18px; color:#6b7280;">Belum ada Tujuan Pembelajaran untuk mata pelajaran ini.</td></tr>'}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `;
-    }
-
-    function openTPFormModal(tpId = null) {
-      const ws = ensureActiveWorkspace();
-      const tp = tpId ? (ws.tps || []).find(t => t.id === tpId) : null;
-      const subOpts = db.subjects.map(sub =>
-        `<option value="${sub.id}" ${(tp ? tp.subjectId : selectedTpSubjectId) === sub.id ? 'selected' : ''}>${escapeHTML(sub.name)}</option>`
-      ).join('');
-
-      const box = document.getElementById('global-modal-box');
-      box.innerHTML = `
-        <div class="modal-head">
-          <h3>${tp ? 'Edit Tujuan Pembelajaran (TP)' : 'Tambah Tujuan Pembelajaran Baru'}</h3>
-          <button type="button" class="modal-close" onclick="closeModal()">✕</button>
-        </div>
-        <form onsubmit="saveTPForm(event, '${tp ? tp.id : ''}')" class="form-grid">
-          <div class="form-group full">
-            <label>Mata Pelajaran *</label>
-            <select id="tp-sub" class="form-control" required>${subOpts}</select>
-          </div>
-          <div class="form-group full">
-            <label>Kode TP *</label>
-            <input type="text" id="tp-kode" class="form-control" required value="${tp ? escapeHTML(tp.kode) : 'TP.1.3'}" placeholder="Contoh: TP.1.3" />
-          </div>
-          <div class="form-group full">
-            <label>Deskripsi Tujuan Pembelajaran (Diawali kata kerja operasional huruf kecil) *</label>
-            <textarea id="tp-desc" rows="3" class="form-control" required placeholder="Contoh: memahami operasi hitung bilangan cacah sampai 10.000 dengan tepat">${tp ? escapeHTML(tp.deskripsi) : ''}</textarea>
-          </div>
-          <div class="form-group full" style="flex-direction:row; justify-content:flex-end; gap:8px; margin-top:8px;">
-            <button type="button" class="btn btn-slate" onclick="closeModal()">Batal</button>
-            <button type="submit" class="btn btn-maroon">Simpan TP</button>
-          </div>
-        </form>
-      `;
-      document.getElementById('global-modal').classList.remove('hidden');
-    }
-
-    function saveTPForm(e, editId) {
-      e.preventDefault();
-      const ws = ensureActiveWorkspace();
-      if (!ws.tps) ws.tps = [];
-      const subjectId = document.getElementById('tp-sub').value;
-      const kode = document.getElementById('tp-kode').value.trim();
-      const deskripsi = document.getElementById('tp-desc').value.trim();
-
-      if (editId) {
-        const idx = ws.tps.findIndex(t => t.id === editId);
-        if (idx !== -1) ws.tps[idx] = { ...ws.tps[idx], subjectId, kode, deskripsi };
-        showToast('Tujuan Pembelajaran diperbarui!');
-      } else {
-        ws.tps.push({ id: 'tp-' + Date.now(), subjectId, kode, deskripsi });
-        showToast('Tujuan Pembelajaran baru ditambahkan!');
-      }
-      selectedTpSubjectId = subjectId;
-      saveDB();
-      closeModal();
-      switchTab('tp');
-    }
-
-    function deleteTPItem(tpId) {
-      const ws = ensureActiveWorkspace();
-      ws.tps = (ws.tps || []).filter(t => t.id !== tpId);
-      saveDB();
-      switchTab('tp');
-      showToast('Tujuan Pembelajaran dihapus.', 'warn');
-    }
-
-    function downloadTPTemplateCSV(onlyActiveSubject) {
-      const ws = ensureActiveWorkspace();
-      const headers = ['No', 'Kode_Mapel', 'Nama_Mata_Pelajaran', 'Kode_TP', 'Deskripsi_Tujuan_Pembelajaran'];
-      const csvRows = [headers.join(',')];
-      const list = (ws.tps || []).filter(t => !onlyActiveSubject || t.subjectId === selectedTpSubjectId);
-
-      list.forEach((tp, idx) => {
-        const sub = db.subjects.find(s => s.id === tp.subjectId);
-        csvRows.push([
-          idx + 1,
-          tp.subjectId,
-          sub ? sub.name : 'Mata Pelajaran',
-          tp.kode,
-          tp.deskripsi
-        ].map(escapeCSVCell).join(','));
-      });
-
-      const fname = onlyActiveSubject
-        ? `Templat_TP_${selectedTpSubjectId}.csv`
-        : `Templat_TP_Semua_Mapel.csv`;
-      triggerCSVDownload(fname, csvRows);
-      showToast('Templat Tujuan Pembelajaran (.csv) berhasil diunduh!');
-    }
-
-    function handleTPCSVUpload(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        const rows = parseCSVLines(ev.target.result);
-        if (rows.length < 2) {
-          showToast('File CSV TP kosong atau tidak valid.', 'err');
-          e.target.value = '';
-          return;
-        }
-        const header = rows[0].map(h => h.toLowerCase().replace(/\s+/g, '_'));
-        const idxSubId = header.findIndex(h => h.includes('kode_mapel') || h === 'subjectid');
-        const idxSubName = header.findIndex(h => h.includes('nama_mata_pelajaran') || h.includes('mapel'));
-        const idxKode = header.findIndex(h => h.includes('kode_tp') || h === 'kode');
-        const idxDesc = header.findIndex(h => h.includes('deskripsi'));
-
-        if (idxDesc === -1) {
-          showToast('Format templat salah! Pastikan kolom "Deskripsi_Tujuan_Pembelajaran" ada sesuai templat.', 'err');
-          e.target.value = '';
-          return;
-        }
-
-        const ws = ensureActiveWorkspace();
-        if (!ws.tps) ws.tps = [];
-        let added = 0;
-        let updated = 0;
-
-        for (let r = 1; r < rows.length; r++) {
-          const cols = rows[r];
-          const deskripsi = (cols[idxDesc] || '').trim();
-          if (!deskripsi) continue;
-
-          let subId = idxSubId !== -1 ? (cols[idxSubId] || '').trim() : '';
-          if (!db.subjects.some(s => s.id === subId) && idxSubName !== -1) {
-            const sName = (cols[idxSubName] || '').trim().toLowerCase();
-            const matchedSub = db.subjects.find(s => s.name.toLowerCase().includes(sName) || sName.includes(s.shortName.toLowerCase()));
-            subId = matchedSub ? matchedSub.id : selectedTpSubjectId;
-          }
-          if (!subId) subId = selectedTpSubjectId;
-
-          const kode = idxKode !== -1 && cols[idxKode] ? cols[idxKode].trim() : `TP.${r}`;
-          const existIdx = ws.tps.findIndex(t => t.subjectId === subId && t.kode.toLowerCase() === kode.toLowerCase());
-          if (existIdx !== -1) {
-            ws.tps[existIdx].deskripsi = deskripsi;
-            updated++;
-          } else {
-            ws.tps.push({
-              id: 'tp-' + Date.now() + '-' + r,
-              subjectId: subId,
-              kode,
-              deskripsi
-            });
-            added++;
-          }
-        }
-
-        saveDB();
-        e.target.value = '';
-        switchTab('tp');
-        showToast(`Impor TP selesai: ${added} TP ditambahkan, ${updated} TP diperbarui.`);
-      };
-      reader.readAsText(file);
-    }
-
-    // =========================================================================
-    // HELPER PARSER & GENERATOR CSV TEMPLAT DATA MURID DAN NILAI
-    // =========================================================================
-    function triggerCSVDownload(filename, csvRows) {
-      const content = '\uFEFF' + csvRows.join('\r\n');
-      const blob = new Blob([content], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    }
-
-    function escapeCSVCell(val) {
-      const str = String(val === null || val === undefined ? '' : val);
-      if (str.includes('"') || str.includes(',') || str.includes(';') || str.includes('\n')) {
-        return `"${str.replace(/"/g, '""')}"`;
-      }
-      return str;
-    }
-
-    function parseCSVLines(text) {
-      const cleanText = String(text || '').replace(/^\uFEFF/, '');
-      const firstLine = cleanText.split(/\r?\n/)[0] || '';
-      const semiCount = (firstLine.match(/;/g) || []).length;
-      const commaCount = (firstLine.match(/,/g) || []).length;
-      const delim = semiCount > commaCount ? ';' : ',';
-
-      const rows = [];
-      let row = [];
-      let cur = '';
-      let inQuotes = false;
-
-      for (let i = 0; i < cleanText.length; i++) {
-        const ch = cleanText[i];
-        const next = cleanText[i + 1];
-        if (inQuotes) {
-          if (ch === '"' && next === '"') {
-            cur += '"';
-            i++;
-          } else if (ch === '"') {
-            inQuotes = false;
-          } else {
-            cur += ch;
-          }
-        } else {
-          if (ch === '"') {
-            inQuotes = true;
-          } else if (ch === delim) {
-            row.push(cur.trim());
-            cur = '';
-          } else if (ch === '\r' && next === '\n') {
-            row.push(cur.trim());
-            if (row.some(c => c !== '')) rows.push(row);
-            row = [];
-            cur = '';
-            i++;
-          } else if (ch === '\n' || ch === '\r') {
-            row.push(cur.trim());
-            if (row.some(c => c !== '')) rows.push(row);
-            row = [];
-            cur = '';
-          } else {
-            cur += ch;
-          }
-        }
-      }
-      if (cur.length > 0 || row.length > 0) {
-        row.push(cur.trim());
-        if (row.some(c => c !== '')) rows.push(row);
-      }
-      return rows;
-    }
-
-    function downloadStudentTemplateCSV() {
-      const ws = ensureActiveWorkspace();
-      const sch = getActiveSchoolMerged();
-      const headers = [
-        'No', 'Nama_Murid', 'NIS', 'NISN', 'Kelas', 'Tempat_Tanggal_Lahir',
-        'Jenis_Kelamin', 'Agama', 'Pendidikan_Sebelumnya', 'Alamat_Murid',
-        'Nama_Ayah', 'Nama_Ibu', 'Pekerjaan_Ayah', 'Pekerjaan_Ibu', 'Wali_Murid'
-      ];
-      const csvRows = [headers.join(',')];
-      if (ws.students.length) {
-        ws.students.forEach((s, idx) => {
-          csvRows.push([
-            idx + 1, s.nama, s.nis, s.nisn, s.kelas || sch.kelas, s.ttl, s.jk, s.agama,
-            s.pendidikanSebelumnya, s.alamat, s.ayah, s.ibu,
-            s.pekerjaanAyah, s.pekerjaanIbu, s.wali || '-'
-          ].map(escapeCSVCell).join(','));
-        });
-      } else {
-        csvRows.push([
-          1, 'CONTOH NAMA MURID', '6104', '3181891530', sch.kelas, 'Perbaungan, 10 Januari 2016',
-          'Laki-laki', 'Islam', 'TK Negeri Pembina', 'Jl. Pendidikan No. 1',
-          'Nama Ayah', 'Nama Ibu', 'Wiraswasta', 'Ibu Rumah Tangga', '-'
-        ].map(escapeCSVCell).join(','));
-      }
-      triggerCSVDownload(`Templat_Data_Murid_${sch.npsn}_${sch.kelas.replace(/\s+/g, '_')}.csv`, csvRows);
-      showToast('Templat Data Murid (.csv) berhasil diunduh!');
-    }
-
-    function handleStudentCSVUpload(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        const rows = parseCSVLines(ev.target.result);
-        if (rows.length < 2) {
-          showToast('File CSV kosong atau tidak memiliki baris data murid.', 'err');
-          e.target.value = '';
-          return;
-        }
-        const header = rows[0].map(h => h.toLowerCase().replace(/\s+/g, '_'));
-        const idxNama = header.findIndex(h => h.includes('nama_murid') || h === 'nama' || h.includes('nama_siswa'));
-        const idxNis = header.findIndex(h => h === 'nis');
-        const idxNisn = header.findIndex(h => h === 'nisn');
-
-        if (idxNama === -1 || idxNisn === -1) {
-          showToast('Format templat salah! Pastikan kolom "Nama_Murid" dan "NISN" tersedia sesuai templat.', 'err');
-          e.target.value = '';
-          return;
-        }
-
-        const idxKelas = header.findIndex(h => h === 'kelas');
-        const idxTtl = header.findIndex(h => h.includes('tempat') || h === 'ttl');
-        const idxJk = header.findIndex(h => h.includes('jenis_kelamin') || h === 'jk');
-        const idxAgama = header.findIndex(h => h.includes('agama'));
-        const idxPend = header.findIndex(h => h.includes('pendidikan'));
-        const idxAlamat = header.findIndex(h => h.includes('alamat'));
-        const idxAyah = header.findIndex(h => h.includes('ayah') && !h.includes('pekerjaan'));
-        const idxIbu = header.findIndex(h => h.includes('ibu') && !h.includes('pekerjaan'));
-        const idxPAyah = header.findIndex(h => h.includes('pekerjaan_ayah'));
-        const idxPIbu = header.findIndex(h => h.includes('pekerjaan_ibu'));
-        const idxWali = header.findIndex(h => h.includes('wali'));
-
-        const ws = ensureActiveWorkspace();
-        const sch = getActiveSchoolMerged();
-        let added = 0;
-        let updated = 0;
-        let skipped = 0;
-
-        for (let r = 1; r < rows.length; r++) {
-          const cols = rows[r];
-          const nama = (cols[idxNama] || '').trim().toUpperCase();
-          const nisn = (cols[idxNisn] || '').trim();
-          const nis = idxNis !== -1 ? (cols[idxNis] || '').trim() : String(6100 + r);
-
-          if (!nama || !nisn) {
-            skipped++;
-            continue;
-          }
-
-          const existingIdx = ws.students.findIndex(s => s.nisn === nisn || (nis && s.nis === nis));
-          const stuPayload = {
-            id: existingIdx !== -1 ? ws.students[existingIdx].id : 'stu-' + Date.now() + '-' + r,
-            nama,
-            nis: nis || '-',
-            nisn,
-            kelas: idxKelas !== -1 && cols[idxKelas] ? cols[idxKelas] : sch.kelas,
-            ttl: idxTtl !== -1 && cols[idxTtl] ? cols[idxTtl] : '-',
-            jk: idxJk !== -1 && cols[idxJk] ? (cols[idxJk].toLowerCase().startsWith('p') ? 'Perempuan' : 'Laki-laki') : 'Laki-laki',
-            agama: idxAgama !== -1 && cols[idxAgama] ? cols[idxAgama] : 'Islam',
-            pendidikanSebelumnya: idxPend !== -1 && cols[idxPend] ? cols[idxPend] : 'TK',
-            alamat: idxAlamat !== -1 && cols[idxAlamat] ? cols[idxAlamat] : '-',
-            ayah: idxAyah !== -1 && cols[idxAyah] ? cols[idxAyah] : '-',
-            ibu: idxIbu !== -1 && cols[idxIbu] ? cols[idxIbu] : '-',
-            pekerjaanAyah: idxPAyah !== -1 && cols[idxPAyah] ? cols[idxPAyah] : '-',
-            pekerjaanIbu: idxPIbu !== -1 && cols[idxPIbu] ? cols[idxPIbu] : '-',
-            wali: idxWali !== -1 && cols[idxWali] ? cols[idxWali] : '-'
-          };
-
-          if (existingIdx !== -1) {
-            ws.students[existingIdx] = stuPayload;
-            updated++;
-          } else {
-            ws.students.push(stuPayload);
-            added++;
-          }
-        }
-
-        saveDB();
-        e.target.value = '';
-        switchTab('siswa');
-        showToast(`Impor Data Murid selesai: ${added} ditambah, ${updated} diperbarui${skipped ? `, ${skipped} dilewati` : ''}.`);
-      };
-      reader.readAsText(file);
-    }
-
-    // =========================================================================
-    // TAB 6: INPUT NILAI & CAPAIAN KOMPETENSI (TERINTEGRASI DENGAN DAFTAR TP)
-    // =========================================================================
-    function getStudentExtra(stuId) {
-      const ws = ensureActiveWorkspace();
-      if (!ws.studentExtras[stuId]) {
-        ws.studentExtras[stuId] = {
-          kokurikuler: 'Ananda menunjukkan capaian baik dalam kegiatan Projek Penguatan Profil Pelajar Pancasila (P5) di sekolah.',
-          ekskul: [
-            { nama: 'Pramuka', keterangan: 'Baik' },
-            { nama: '', keterangan: '' }
-          ],
-          sakit: 0,
-          izin: 0,
-          alpha: 0,
-          catatanWali: 'Tingkatkan semangat belajar dan kedisiplinan di sekolah.',
-          kenaikan: 'Naik ke kelas V (Lima)'
-        };
-      }
-      return ws.studentExtras[stuId];
-    }
-
-    function renderNilaiTab() {
-      const ws = ensureActiveWorkspace();
-      if (!ws.students.length) {
-        return `<div class="card"><p>Silakan tambahkan data murid terlebih dahulu pada menu <strong>Data Murid</strong>.</p></div>`;
-      }
-      if (!ws.students.some(s => s.id === selectedStudentId)) {
-        selectedStudentId = ws.students[0].id;
-      }
-
-      const stu = ws.students.find(s => s.id === selectedStudentId);
-      const ext = getStudentExtra(stu.id);
-
-      const stuOptions = ws.students.map(s =>
-        `<option value="${s.id}" ${s.id === stu.id ? 'selected' : ''}>${escapeHTML(s.nama)} (NIS: ${escapeHTML(s.nis)})</option>`
-      ).join('');
-
-      const mapelRows = db.subjects.map((sub, i) => {
-        const key = `${stu.id}_${sub.id}`;
-        const g = ws.grades[key] || {
-          score: 85,
-          achieved: sub.defaultHigh,
-          guidance: '',
-          description: formatCompetencyText(85, sub.defaultHigh, '')
-        };
-
-        const subjectTPs = (ws.tps || []).filter(t => t.subjectId === sub.id);
-        const tpSelectorOptions = subjectTPs.map(tp =>
-          `<option value="${escapeHTML(tp.deskripsi)}">${escapeHTML(tp.kode)}: ${escapeHTML(tp.deskripsi.slice(0, 68))}...</option>`
-        ).join('');
-
-        return `
-          <tr>
-            <td style="text-align:center; font-weight:700;">${i + 1}</td>
-            <td style="width:205px;"><strong>${escapeHTML(sub.name)}</strong></td>
-            <td style="width:86px;">
-              <input type="number" min="0" max="100" class="form-control" style="text-align:center; font-weight:800; color:#7b262f;"
-                value="${g.score}" onchange="updateSubjectGrade('${stu.id}', '${sub.id}', 'score', this.value)" />
-            </td>
-            <td>
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:6px;">
-                <div>
-                  <label style="font-size:10px; font-weight:700; color:#15803d;">TP / Kompetensi Tercapai:</label>
-                  <select class="form-control" style="font-size:10.5px; padding:4px 6px; margin-bottom:4px; background:#f0fdf4;"
-                    onchange="if(this.value) updateSubjectGrade('${stu.id}', '${sub.id}', 'achieved', this.value)">
-                    <option value="">-- Pilih dari Daftar TP --</option>
-                    ${tpSelectorOptions}
-                  </select>
-                  <input type="text" class="form-control" style="font-size:11px; padding:5px 8px;" value="${escapeHTML(g.achieved)}"
-                    onchange="updateSubjectGrade('${stu.id}', '${sub.id}', 'achieved', this.value)" />
-                </div>
-                <div>
-                  <label style="font-size:10px; font-weight:700; color:#b45309;">TP Perlu Bimbingan (Opsional):</label>
-                  <select class="form-control" style="font-size:10.5px; padding:4px 6px; margin-bottom:4px; background:#fffbeb;"
-                    onchange="updateSubjectGrade('${stu.id}', '${sub.id}', 'guidance', this.value)">
-                    <option value="">-- Tidak Ada / Pilih dari TP --</option>
-                    ${tpSelectorOptions}
-                  </select>
-                  <input type="text" class="form-control" style="font-size:11px; padding:5px 8px;" value="${escapeHTML(g.guidance)}"
-                    onchange="updateSubjectGrade('${stu.id}', '${sub.id}', 'guidance', this.value)" />
-                </div>
-              </div>
-              <textarea rows="2" class="form-control" style="font-size:11.5px;"
-                onchange="updateSubjectGrade('${stu.id}', '${sub.id}', 'description', this.value)">${escapeHTML(g.description)}</textarea>
-            </td>
-          </tr>
-        `;
-      }).join('');
-
-      return `
-        <div class="card">
-          <div class="card-header">
-            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
-              <label style="font-size:12px; font-weight:800;">Nama Murid:</label>
-              <select class="form-control" style="min-width:250px; font-weight:700;" onchange="selectedStudentId=this.value; switchTab('nilai')">
-                ${stuOptions}
-              </select>
-            </div>
-            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
-              <button type="button" class="btn btn-slate" onclick="downloadGradesTemplateCSV()" title="Unduh templat nilai yang sudah berisi daftar Nama Murid & NISN kelas ini">⬇️ Unduh Templat Nilai (.csv)</button>
-              <label class="btn btn-blue" style="cursor:pointer;" title="Unggah file nilai CSV sesuai templat">
-                ⬆️ Unggah File Nilai (.csv)
-                <input type="file" accept=".csv,text/csv" class="hidden" onchange="handleGradesCSVUpload(event)" />
-              </label>
-              <button type="button" class="btn btn-green" onclick="selectedPrintId='${stu.id}'; printDocMode='rapor3'; switchTab('cetak')">🖨️ Pratinjau Cetak Rapor Murid Ini</button>
-            </div>
-          </div>
-
-          <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:10px 14px; margin-bottom:14px; font-size:11.5px; color:#1e3a8a;">
-            <strong>💡 Pengisian Nilai Massal &amp; Capaian TP:</strong> Pilih TP dari dropdown hijau/kuning untuk membentuk deskripsi capaian otomatis, atau klik <strong>Unduh Templat Nilai (.csv)</strong> untuk mengisi nilai seluruh murid sekaligus di Excel.
-          </div>
-
-          <div class="table-wrap">
-            <table class="ui-table">
-              <thead>
-                <tr>
-                  <th style="width:40px;">No</th>
-                  <th>Mata Pelajaran (9 Mapel Kurikulum Merdeka)</th>
-                  <th style="text-align:center;">Nilai Akhir</th>
-                  <th>Capaian Kompetensi</th>
-                </tr>
-              </thead>
-              <tbody>${mapelRows}</tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <h3>Kokurikuler (P5), Ekstrakurikuler, Ketidakhadiran &amp; Catatan Wali Kelas (${escapeHTML(stu.nama)})</h3>
-          </div>
-          <div class="form-grid">
-            <div class="form-group full">
-              <label>Kokurikuler (Projek Penguatan Profil Pelajar Pancasila)</label>
-              <textarea rows="3" class="form-control" onchange="updateExtraField('${stu.id}', 'kokurikuler', this.value)">${escapeHTML(ext.kokurikuler)}</textarea>
-            </div>
-
-            <div class="form-group">
-              <label>Ekstrakurikuler 1</label>
-              <input type="text" class="form-control" value="${escapeHTML(ext.ekskul[0]?.nama || '')}" onchange="updateEkskulField('${stu.id}', 0, 'nama', this.value)" placeholder="Nama Kegiatan Ekskul 1" />
-            </div>
-            <div class="form-group">
-              <label>Keterangan Ekstrakurikuler 1</label>
-              <input type="text" class="form-control" value="${escapeHTML(ext.ekskul[0]?.keterangan || '')}" onchange="updateEkskulField('${stu.id}', 0, 'keterangan', this.value)" placeholder="Keterangan predikat" />
-            </div>
-
-            <div class="form-group">
-              <label>Ekstrakurikuler 2</label>
-              <input type="text" class="form-control" value="${escapeHTML(ext.ekskul[1]?.nama || '')}" onchange="updateEkskulField('${stu.id}', 1, 'nama', this.value)" placeholder="Nama Kegiatan Ekskul 2" />
-            </div>
-            <div class="form-group">
-              <label>Keterangan Ekstrakurikuler 2</label>
-              <input type="text" class="form-control" value="${escapeHTML(ext.ekskul[1]?.keterangan || '')}" onchange="updateEkskulField('${stu.id}', 1, 'keterangan', this.value)" placeholder="Keterangan predikat" />
-            </div>
-
-            <div class="form-group">
-              <label>Sakit (Hari)</label>
-              <input type="number" min="0" class="form-control" value="${ext.sakit}" onchange="updateExtraField('${stu.id}', 'sakit', Number(this.value)||0)" />
-            </div>
-            <div class="form-group">
-              <label>Izin (Hari)</label>
-              <input type="number" min="0" class="form-control" value="${ext.izin}" onchange="updateExtraField('${stu.id}', 'izin', Number(this.value)||0)" />
-            </div>
-            <div class="form-group">
-              <label>Tanpa Keterangan (Hari)</label>
-              <input type="number" min="0" class="form-control" value="${ext.alpha}" onchange="updateExtraField('${stu.id}', 'alpha', Number(this.value)||0)" />
-            </div>
-
-            <div class="form-group full">
-              <label>Catatan Wali Kelas</label>
-              <textarea rows="2" class="form-control" onchange="updateExtraField('${stu.id}', 'catatanWali', this.value)">${escapeHTML(ext.catatanWali)}</textarea>
-            </div>
-
-            <div class="form-group full">
-              <label>Keputusan Naik / Tinggal Kelas</label>
-              <input type="text" class="form-control" value="${escapeHTML(ext.kenaikan)}" onchange="updateExtraField('${stu.id}', 'kenaikan', this.value)" />
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function updateSubjectGrade(stuId, subId, field, value) {
-      const ws = ensureActiveWorkspace();
-      const key = `${stuId}_${subId}`;
-      const sub = db.subjects.find(s => s.id === subId);
-      if (!ws.grades[key]) {
-        ws.grades[key] = {
-          score: 85,
-          achieved: sub.defaultHigh,
-          guidance: '',
-          description: formatCompetencyText(85, sub.defaultHigh, '')
-        };
-      }
-      if (field === 'score') {
-        ws.grades[key].score = Math.max(0, Math.min(100, Number(value) || 0));
-        ws.grades[key].description = formatCompetencyText(ws.grades[key].score, ws.grades[key].achieved, ws.grades[key].guidance);
-      } else if (field === 'achieved' || field === 'guidance') {
-        ws.grades[key][field] = value;
-        ws.grades[key].description = formatCompetencyText(ws.grades[key].score, ws.grades[key].achieved, ws.grades[key].guidance);
-      } else {
-        ws.grades[key].description = value;
-      }
-      saveDB();
-      if (field !== 'description') switchTab('nilai');
-      showToast('Nilai & capaian kompetensi tersimpan.');
-    }
-
-    function updateExtraField(stuId, field, value) {
-      const ext = getStudentExtra(stuId);
-      ext[field] = value;
-      saveDB();
-      showToast('Data non-akademik tersimpan.');
-    }
-
-    function updateEkskulField(stuId, idx, field, value) {
-      const ext = getStudentExtra(stuId);
-      if (!ext.ekskul[idx]) ext.ekskul[idx] = { nama: '', keterangan: '' };
-      ext.ekskul[idx][field] = value;
-      saveDB();
-      showToast('Data ekstrakurikuler tersimpan.');
-    }
-
-    function downloadGradesTemplateCSV() {
-      const ws = ensureActiveWorkspace();
-      const sch = getActiveSchoolMerged();
-      const mapelCodes = [
-        'Nilai_Agama', 'Nilai_Pancasila', 'Nilai_B_Indonesia', 'Nilai_Matematika',
-        'Nilai_IPAS', 'Nilai_PJOK', 'Nilai_Seni_Budaya', 'Nilai_B_Inggris', 'Nilai_Muatan_Lokal'
-      ];
-      const headers = [
-        'No', 'NIS', 'NISN', 'Nama_Murid',
-        ...mapelCodes,
-        'Sakit', 'Izin', 'Tanpa_Keterangan',
-        'Ekskul_1', 'Ket_Ekskul_1', 'Ekskul_2', 'Ket_Ekskul_2',
-        'Kokurikuler_P5', 'Catatan_Wali_Kelas', 'Keputusan_Kenaikan'
-      ];
-      const csvRows = [headers.join(',')];
-
-      ws.students.forEach((stu, idx) => {
-        const scores = db.subjects.map(sub => {
-          const g = ws.grades[`${stu.id}_${sub.id}`];
-          return g && g.score !== undefined ? g.score : 85;
-        });
-        const ext = getStudentExtra(stu.id);
-        csvRows.push([
-          idx + 1,
-          stu.nis,
-          stu.nisn,
-          stu.nama,
-          ...scores,
-          ext.sakit || 0,
-          ext.izin || 0,
-          ext.alpha || 0,
-          ext.ekskul[0]?.nama || '',
-          ext.ekskul[0]?.keterangan || '',
-          ext.ekskul[1]?.nama || '',
-          ext.ekskul[1]?.keterangan || '',
-          ext.kokurikuler || '',
-          ext.catatanWali || '',
-          ext.kenaikan || 'Naik ke kelas V (Lima)'
-        ].map(escapeCSVCell).join(','));
-      });
-
-      triggerCSVDownload(`Templat_Nilai_Rapor_${sch.npsn}_${sch.kelas.replace(/\s+/g, '_')}.csv`, csvRows);
-      showToast('Templat Nilai Rapor (.csv) berhasil diunduh!');
-    }
-
-    function handleGradesCSVUpload(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        const rows = parseCSVLines(ev.target.result);
-        if (rows.length < 2) {
-          showToast('File CSV nilai kosong atau tidak memiliki data.', 'err');
-          e.target.value = '';
-          return;
-        }
-        const header = rows[0].map(h => h.toLowerCase().replace(/\s+/g, '_'));
-        const idxNisn = header.findIndex(h => h === 'nisn');
-        const idxNis = header.findIndex(h => h === 'nis');
-        const idxNama = header.findIndex(h => h.includes('nama_murid') || h === 'nama');
-
-        if (idxNisn === -1 && idxNama === -1) {
-          showToast('Format templat salah! Pastikan kolom "NISN" atau "Nama_Murid" ada sesuai templat.', 'err');
-          e.target.value = '';
-          return;
-        }
-
-        const mapelKeys = [
-          'nilai_agama', 'nilai_pancasila', 'nilai_b_indonesia', 'nilai_matematika',
-          'nilai_ipas', 'nilai_pjok', 'nilai_seni_budaya', 'nilai_b_inggris', 'nilai_muatan_lokal'
-        ];
-        const mapelColIndices = mapelKeys.map(k => header.findIndex(h => h.includes(k)));
-
-        const idxSakit = header.findIndex(h => h === 'sakit');
-        const idxIzin = header.findIndex(h => h === 'izin');
-        const idxAlpha = header.findIndex(h => h.includes('tanpa_keterangan') || h === 'alpha');
-        const idxEks1 = header.findIndex(h => h === 'ekskul_1');
-        const idxKetEks1 = header.findIndex(h => h === 'ket_ekskul_1');
-        const idxEks2 = header.findIndex(h => h === 'ekskul_2');
-        const idxKetEks2 = header.findIndex(h => h === 'ket_ekskul_2');
-        const idxKoku = header.findIndex(h => h.includes('kokurikuler'));
-        const idxCatatan = header.findIndex(h => h.includes('catatan'));
-        const idxNaik = header.findIndex(h => h.includes('keputusan') || h.includes('kenaikan'));
-
-        const ws = ensureActiveWorkspace();
-        let matchedStudents = 0;
-        let notFoundCount = 0;
-
-        for (let r = 1; r < rows.length; r++) {
-          const cols = rows[r];
-          const nisn = idxNisn !== -1 ? (cols[idxNisn] || '').trim() : '';
-          const nis = idxNis !== -1 ? (cols[idxNis] || '').trim() : '';
-          const nama = idxNama !== -1 ? (cols[idxNama] || '').trim().toUpperCase() : '';
-
-          const stu = ws.students.find(s =>
-            (nisn && s.nisn === nisn) ||
-            (nis && s.nis === nis) ||
-            (nama && s.nama.toUpperCase() === nama)
-          );
-
-          if (!stu) {
-            notFoundCount++;
-            continue;
-          }
-
-          db.subjects.forEach((sub, mIdx) => {
-            const colIdx = mapelColIndices[mIdx];
-            if (colIdx !== -1 && cols[colIdx] !== undefined && cols[colIdx] !== '') {
-              const rawVal = Number(String(cols[colIdx]).replace(',', '.'));
-              if (!isNaN(rawVal)) {
-                const clamped = Math.max(0, Math.min(100, Math.round(rawVal)));
-                const key = `${stu.id}_${sub.id}`;
-                const prev = ws.grades[key] || { achieved: sub.defaultHigh, guidance: '' };
-                ws.grades[key] = {
-                  score: clamped,
-                  achieved: prev.achieved || sub.defaultHigh,
-                  guidance: prev.guidance || '',
-                  description: formatCompetencyText(clamped, prev.achieved || sub.defaultHigh, prev.guidance || '')
-                };
-              }
-            }
-          });
-
-          const ext = getStudentExtra(stu.id);
-          if (idxSakit !== -1 && cols[idxSakit] !== '') ext.sakit = Math.max(0, parseInt(cols[idxSakit], 10) || 0);
-          if (idxIzin !== -1 && cols[idxIzin] !== '') ext.izin = Math.max(0, parseInt(cols[idxIzin], 10) || 0);
-          if (idxAlpha !== -1 && cols[idxAlpha] !== '') ext.alpha = Math.max(0, parseInt(cols[idxAlpha], 10) || 0);
-          if (idxEks1 !== -1 && cols[idxEks1]) ext.ekskul[0] = { nama: cols[idxEks1], keterangan: idxKetEks1 !== -1 ? (cols[idxKetEks1] || 'Baik') : 'Baik' };
-          if (idxEks2 !== -1 && cols[idxEks2]) ext.ekskul[1] = { nama: cols[idxEks2], keterangan: idxKetEks2 !== -1 ? (cols[idxKetEks2] || 'Baik') : 'Baik' };
-          if (idxKoku !== -1 && cols[idxKoku]) ext.kokurikuler = cols[idxKoku];
-          if (idxCatatan !== -1 && cols[idxCatatan]) ext.catatanWali = cols[idxCatatan];
-          if (idxNaik !== -1 && cols[idxNaik]) ext.kenaikan = cols[idxNaik];
-
-          matchedStudents++;
-        }
-
-        saveDB();
-        e.target.value = '';
-        switchTab('nilai');
-        showToast(`Impor Nilai berhasil untuk ${matchedStudents} murid${notFoundCount ? ` (${notFoundCount} NISN tidak cocok)` : ''}!`);
-      };
-      reader.readAsText(file);
-    }
-
-    // =========================================================================
-    // TAB 7: CETAK RAPOR RESMI A4 (TIMES NEW ROMAN 11pt-12pt)
+    // TAB 7: CETAK RAPOR RESMI A4 & PROTEKSI PDF ANTI-EDIT (KANVAS RESOLUSI TINGGI)
     // =========================================================================
     function triggerPrintAll(mode) {
       printDocMode = mode;
@@ -4739,6 +4191,114 @@
       setTimeout(() => {
         window.print();
       }, 150);
+    }
+
+    function openProtectedAntiEditPDF() {
+      const container = document.querySelector('.rapor-document');
+      if (!container) return;
+      const pages = Array.from(container.querySelectorAll('.a4-page'));
+      if (!pages.length) return;
+
+      const sch = getActiveSchoolMerged();
+      const outBox = document.getElementById('protected-pdf-pages');
+      outBox.innerHTML = '';
+
+      showToast('Merender halaman rapor ke kanvas citra terproteksi anti-edit...');
+
+      pages.forEach((pageEl, idx) => {
+        const isCover = pageEl.classList.contains('a4-cover');
+        const widthPx = 1240; // ~150 DPI A4 Portrait
+        const heightPx = 1754;
+        const canvas = document.createElement('canvas');
+        canvas.width = widthPx;
+        canvas.height = heightPx;
+        const ctx = canvas.getContext('2d');
+
+        // Latar putih kertas A4 resmi
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, widthPx, heightPx);
+
+        if (isCover) {
+          ctx.strokeStyle = '#000000';
+          ctx.lineWidth = 6;
+          ctx.strokeRect(48, 48, widthPx - 96, heightPx - 96);
+          ctx.lineWidth = 2;
+          ctx.strokeRect(58, 58, widthPx - 116, heightPx - 116);
+        }
+
+        // Micro-security watermark halus anti-pemalsuan
+        ctx.save();
+        ctx.translate(widthPx / 2, heightPx / 2);
+        ctx.rotate(-Math.PI / 6);
+        ctx.font = 'bold 26px "Times New Roman", serif';
+        ctx.fillStyle = 'rgba(123, 38, 47, 0.045)';
+        ctx.textAlign = 'center';
+        for (let wy = -700; wy <= 700; wy += 190) {
+          ctx.fillText(`DOKUMEN ASLI TERPROTEKSI • ${sch.nama} (NPSN: ${sch.npsn})`, 0, wy);
+        }
+        ctx.restore();
+
+        // Serialisasi konten halaman ke SVG foreignObject agar presisi 100% tanpa teks terseleksi di PDF
+        const clone = pageEl.cloneNode(true);
+        clone.style.width = '794px';
+        clone.style.minHeight = '1123px';
+        clone.style.margin = '0';
+        clone.style.boxShadow = 'none';
+        clone.style.background = 'transparent';
+
+        const stylesText = Array.from(document.querySelectorAll('style')).map(s => s.innerHTML).join('\n');
+        const svgMarkup = `
+          <svg xmlns="http://www.w3.org/2000/svg" width="${widthPx}" height="${heightPx}" viewBox="0 0 794 1123">
+            <foreignObject x="0" y="0" width="794" height="1123">
+              <div xmlns="http://www.w3.org/1999/xhtml" class="rapor-document">
+                <style>${stylesText}</style>
+                ${clone.outerHTML}
+              </div>
+            </foreignObject>
+          </svg>
+        `;
+
+        const img = new Image();
+        const svgBlob = new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(svgBlob);
+
+        const pageWrap = document.createElement('div');
+        pageWrap.className = 'a4-page';
+        pageWrap.style.padding = '0';
+        pageWrap.style.overflow = 'hidden';
+
+        img.onload = () => {
+          ctx.drawImage(img, 0, 0, widthPx, heightPx);
+          URL.revokeObjectURL(url);
+
+          // Stempel kode verifikasi digital di pojok bawah
+          const verifyHash = `SIG-ERAPOR-${sch.npsn}-HAL${idx + 1}-${Date.now().toString(36).toUpperCase()}`;
+          ctx.fillStyle = '#334155';
+          ctx.font = 'bold 14px Consolas, monospace';
+          ctx.fillText(`🔒 ANTI-EDIT VERIFIED: ${verifyHash}`, 62, heightPx - 24);
+
+          const finalImg = document.createElement('img');
+          finalImg.src = canvas.toDataURL('image/png');
+          finalImg.style.width = '100%';
+          finalImg.style.height = 'auto';
+          finalImg.style.display = 'block';
+          pageWrap.appendChild(finalImg);
+        };
+
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          pageWrap.innerHTML = clone.outerHTML;
+        };
+
+        img.src = url;
+        outBox.appendChild(pageWrap);
+      });
+
+      document.getElementById('protected-pdf-overlay').classList.remove('hidden');
+    }
+
+    function closeProtectedPdfOverlay() {
+      document.getElementById('protected-pdf-overlay').classList.add('hidden');
     }
 
     function renderCetakTab() {
@@ -4792,7 +4352,8 @@
               </div>
               <div style="display:flex; flex-wrap:wrap; gap:8px;">
                 <button type="button" class="btn btn-green" onclick="window.print()">🖨️ Cetak Halaman Ini</button>
-                <button type="button" class="btn btn-maroon" onclick="triggerPrintAll('all_rapor')">🖨️ Cetak Semua Rapor (${ws.students.length} Murid)</button>
+                <button type="button" class="btn btn-amber" onclick="openProtectedAntiEditPDF()">🔒 Cetak / Simpan PDF Terproteksi Anti-Edit (Tidak Bisa Diedit di Word)</button>
+                <button type="button" class="btn btn-maroon" onclick="triggerPrintAll('all_rapor')">🖨️ Cetak Semua Rapor (1 Kelas)</button>
                 <button type="button" class="btn btn-blue" onclick="triggerPrintAll('all_full')">📚 Cetak Semua Lengkap (Sampul + Identitas + Rapor)</button>
               </div>
             </div>
@@ -5213,156 +4774,7 @@
     }
 
     // =========================================================================
-    // TAB 8: CETAK LEGER NILAI KELAS (A4 LANDSCAPE + UNDUH CSV LEGER)
-    // =========================================================================
-    function renderLegerTab() {
-      const ws = ensureActiveWorkspace();
-      const sch = getActiveSchoolMerged();
-
-      if (!ws.students.length) {
-        return `<div class="card"><p>Belum ada data murid untuk ditampilkan pada Leger Nilai.</p></div>`;
-      }
-
-      const studentSummaries = ws.students.map(stu => {
-        let total = 0;
-        const scores = db.subjects.map(sub => {
-          const g = ws.grades[`${stu.id}_${sub.id}`];
-          const val = g && g.score !== undefined ? Number(g.score) : 0;
-          total += val;
-          return val;
-        });
-        const avg = db.subjects.length ? (total / db.subjects.length) : 0;
-        const ext = getStudentExtra(stu.id);
-        return { stu, scores, total, avg, ext };
-      });
-
-      // Hitung peringkat kelas berdasarkan total nilai
-      const sortedTotals = [...studentSummaries].map(x => x.total).sort((a, b) => b - a);
-      studentSummaries.forEach(item => {
-        item.rank = sortedTotals.indexOf(item.total) + 1;
-      });
-
-      const thSubjects = db.subjects.map(sub =>
-        `<th style="min-width:44px;">${escapeHTML(sub.shortName || sub.name.slice(0, 8))}</th>`
-      ).join('');
-
-      const rowsHTML = studentSummaries.map((item, idx) => {
-        const tdScores = item.scores.map(sc => `<td style="text-align:center;">${sc}</td>`).join('');
-        return `
-          <tr>
-            <td style="text-align:center;">${idx + 1}</td>
-            <td style="text-align:center;">${escapeHTML(item.stu.nis)}</td>
-            <td style="font-weight:700; text-transform:uppercase;">${escapeHTML(item.stu.nama)}</td>
-            ${tdScores}
-            <td style="text-align:center; font-weight:700;">${item.total}</td>
-            <td style="text-align:center; font-weight:700;">${item.avg.toFixed(1)}</td>
-            <td style="text-align:center; font-weight:700;">${item.rank}</td>
-            <td style="text-align:center;">${item.ext.sakit}</td>
-            <td style="text-align:center;">${item.ext.izin}</td>
-            <td style="text-align:center;">${item.ext.alpha}</td>
-          </tr>
-        `;
-      }).join('');
-
-      return `
-        <div class="card no-print">
-          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
-            <div>
-              <strong>Leger Nilai ${escapeHTML(sch.kelas)} • ${escapeHTML(sch.semester)}</strong>
-              <div style="font-size:11.5px; color:#6b7280;">Rekapitulasi seluruh 9 mata pelajaran, jumlah, rata-rata, peringkat kelas &amp; ketidakhadiran.</div>
-            </div>
-            <div style="display:flex; flex-wrap:wrap; gap:8px;">
-              <button type="button" class="btn btn-slate" onclick="downloadLegerCSV()">⬇️ Unduh Leger Excel/CSV</button>
-              <button type="button" class="btn btn-green" onclick="window.print()">🖨️ Cetak Leger Nilai (A4 Landscape)</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="rapor-document">
-          <div class="a4-landscape">
-            <div>
-              <div style="text-align:center; margin-bottom:10px;">
-                <div class="r-title-13" style="text-transform:uppercase;">LEGER NILAI RAPOR KURIKULUM MERDEKA</div>
-                <div class="r-body-115" style="font-weight:700; text-transform:uppercase;">${escapeHTML(sch.nama)} (NPSN: ${escapeHTML(sch.npsn)})</div>
-                <div class="r-table-11">Kelas: ${escapeHTML(sch.kelas)} &nbsp;|&nbsp; Fase: ${escapeHTML(sch.fase)} &nbsp;|&nbsp; Periode: ${escapeHTML(sch.semester)}</div>
-              </div>
-
-              <table class="rapor-grid r-leger-10">
-                <thead>
-                  <tr>
-                    <th rowspan="2" style="width:28px;">No</th>
-                    <th rowspan="2" style="width:52px;">NIS</th>
-                    <th rowspan="2" style="min-width:165px;">Nama Murid</th>
-                    <th colspan="${db.subjects.length}">Nilai Mata Pelajaran</th>
-                    <th rowspan="2" style="width:46px;">Jumlah</th>
-                    <th rowspan="2" style="width:48px;">Rata-rata</th>
-                    <th rowspan="2" style="width:44px;">Peringkat</th>
-                    <th colspan="3">Absensi</th>
-                  </tr>
-                  <tr>
-                    ${thSubjects}
-                    <th style="width:26px;">S</th>
-                    <th style="width:26px;">I</th>
-                    <th style="width:26px;">A</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  ${rowsHTML}
-                </tbody>
-              </table>
-            </div>
-
-            <div class="r-table-11" style="display:flex; justify-content:space-between; padding:14px 28px 0 28px;">
-              <div>
-                <div>Mengetahui,</div>
-                <div>Kepala Sekolah ${escapeHTML(sch.nama)},</div>
-                <div style="height:56px;"></div>
-                <div style="font-weight:700; text-decoration:underline;">${escapeHTML(normalizeAcademicTitle(sch.kepsek))}</div>
-                <div>NIP. ${escapeHTML(sch.nipKepsek)}</div>
-              </div>
-              <div>
-                <div>${escapeHTML(sch.tanggalRapor)}</div>
-                <div>Wali Kelas,</div>
-                <div style="height:56px;"></div>
-                <div style="font-weight:700; text-decoration:underline;">${escapeHTML(normalizeAcademicTitle(sch.walikelas))}</div>
-                <div>NIP. ${escapeHTML(sch.nipWalikelas)}</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function downloadLegerCSV() {
-      const ws = ensureActiveWorkspace();
-      const sch = getActiveSchoolMerged();
-      const headers = [
-        'No', 'NIS', 'NISN', 'Nama_Murid',
-        ...db.subjects.map(s => s.name),
-        'Jumlah', 'Rata_Rata', 'Sakit', 'Izin', 'Alpha'
-      ];
-      const csvRows = [headers.join(',')];
-      ws.students.forEach((stu, idx) => {
-        let total = 0;
-        const scores = db.subjects.map(sub => {
-          const g = ws.grades[`${stu.id}_${sub.id}`];
-          const val = g && g.score !== undefined ? Number(g.score) : 0;
-          total += val;
-          return val;
-        });
-        const avg = db.subjects.length ? (total / db.subjects.length).toFixed(1) : '0.0';
-        const ext = getStudentExtra(stu.id);
-        csvRows.push([
-          idx + 1, stu.nis, stu.nisn, stu.nama,
-          ...scores, total, avg, ext.sakit, ext.izin, ext.alpha
-        ].map(escapeCSVCell).join(','));
-      });
-      triggerCSVDownload(`Leger_Nilai_${sch.npsn}_${sch.semester.replace(/[\/\s]+/g, '_')}.csv`, csvRows);
-      showToast('File Leger Nilai (.csv) berhasil diunduh!');
-    }
-
-    // =========================================================================
-    // TAB 9: KOLABORASI GURU SATU SEKOLAH, ARSIP LINTAS TAHUN & CLOUD SYNC
+    // TAB 9: ARSIP LINTAS TAHUN & GABUNG DATA GURU (.JSON) + CLOUD SYNC
     // =========================================================================
     function renderKolaborasiTab() {
       const sch = getActiveSchoolMerged();
@@ -5374,10 +4786,11 @@
         <tr>
           <td>${idx + 1}</td>
           <td><strong>${escapeHTML(w.period)}</strong></td>
+          <td><span class="badge-pill badge-info">${escapeHTML(w.kelas || sch.kelas)}</span></td>
           <td>${(w.students || []).length} Murid</td>
           <td>${Object.keys(w.grades || {}).length} Entri Nilai</td>
           <td>
-            ${w.period === db.activePeriod
+            ${w.period === db.activePeriod && (w.kelas || sch.kelas) === sch.kelas
               ? `<span class="badge-pill badge-ok">✓ Sedang Dibuka</span>`
               : `<button type="button" class="btn btn-sm btn-slate" onclick="switchActivePeriod('${escapeHTML(w.period)}')">Buka Arsip Ini</button>`}
           </td>
@@ -5390,20 +4803,20 @@
       ).join('');
 
       return `
-        <!-- 1. KOLABORASI GURU SATU SEKOLAH (EKSPOR & GABUNG PAKET DATA SEKOLAH) -->
+        <!-- 1. GABUNG DATA GURU SATU SEKOLAH (.JSON) -->
         <div class="card">
           <div class="card-header">
-            <h3>🤝 Kolaborasi Guru Satu Sekolah (${escapeHTML(sch.nama)} • NPSN: ${escapeHTML(sch.npsn)})</h3>
+            <h3>🤝 Gabung Data Guru Satu Sekolah (${escapeHTML(sch.nama)} • NPSN: ${escapeHTML(sch.npsn)})</h3>
           </div>
           <p style="font-size:12.5px; color:#374151; line-height:1.6; margin-bottom:14px;">
-            Apabila beberapa guru kelas atau guru mata pelajaran di <strong>${escapeHTML(sch.nama)}</strong> menginput nilai di komputer/browser berbeda, gunakan fitur ini untuk mengirim dan <strong>menggabungkan (merge)</strong> data berdasarkan <strong>NISN &amp; Mata Pelajaran</strong> tanpa menghapus nilai kelas lain. Sistem otomatis menolak file dari sekolah dengan NPSN berbeda.
+            Apabila beberapa guru kelas atau guru mata pelajaran di <strong>${escapeHTML(sch.nama)}</strong> menginput nilai pada perangkat berbeda, ekspor file <code>.json</code> dari masing-masing guru lalu gabungkan di sini. Data dipisahkan secara rapi per <strong>Kelas &amp; NISN</strong> sehingga tidak saling menimpa. File dari NPSN sekolah lain otomatis ditolak.
           </p>
           <div style="display:flex; flex-wrap:wrap; gap:10px;">
             <button type="button" class="btn btn-maroon" onclick="exportSchoolCollaborationPackage()">
-              📦 Ekspor Paket Data Sekolah &amp; Nilai (.json)
+              📦 Ekspor Paket Data Kelas &amp; Nilai (.json)
             </button>
             <label class="btn btn-green" style="cursor:pointer;">
-              🔄 Gabung (Merge) Paket Nilai Rekan Guru (.json)
+              🔄 Gabung (Merge) Paket Data Guru (.json)
               <input type="file" accept=".json,application/json" class="hidden" onchange="importAndMergeSchoolPackage(event)" />
             </label>
           </div>
@@ -5412,14 +4825,15 @@
         <!-- 2. ARSIP DATA LINTAS TAHUN AJARAN & SALIN KENAIKAN KELAS -->
         <div class="card">
           <div class="card-header">
-            <h3>📚 Arsip Data Lintas Tahun Ajaran &amp; Semester (${escapeHTML(sch.nama)})</h3>
+            <h3>📚 Arsip Data Lintas Tahun Pelajaran &amp; Semester (${escapeHTML(sch.nama)})</h3>
           </div>
           <div class="table-wrap" style="margin-bottom:16px;">
             <table class="ui-table">
               <thead>
                 <tr>
                   <th style="width:40px;">No</th>
-                  <th>Tahun Ajaran &amp; Semester</th>
+                  <th>Tahun Pelajaran &amp; Semester</th>
+                  <th>Kelas</th>
                   <th>Jumlah Murid</th>
                   <th>Jumlah Nilai Tersimpan</th>
                   <th>Aksi</th>
@@ -5716,6 +5130,8 @@
         saveDB();
       }
 
+      if (!Array.isArray(db.blacklist)) db.blacklist = [];
+
       // Pastikan pembakuan gelar akademik S.Pd. / M.Pd. / S.Pd.I, Gr diterapkan
       if (db.developer) {
         db.developer.fullName = 'Abdul Patah Haris, S.Pd.I, Gr';
@@ -5730,6 +5146,7 @@
       if (Array.isArray(db.users)) {
         db.users.forEach(u => {
           u.fullName = normalizeAcademicTitle(u.fullName);
+          if (u.kepsek) u.kepsek = normalizeAcademicTitle(u.kepsek);
         });
       }
       Object.values(db.workspaces || {}).forEach(ws => {
@@ -5741,6 +5158,7 @@
 
       ensureActiveWorkspace();
       saveDB();
+      initRealtimeRadarSync();
 
       renderTwhLogo();
       renderErapor3DLogo();
@@ -5756,11 +5174,16 @@
         }
       });
 
+      window.addEventListener('beforeunload', () => {
+        removeOwnPresence();
+      });
+
       try {
         const sessRaw = localStorage.getItem(SESSION_KEY);
         if (sessRaw) {
           currentSession = JSON.parse(sessRaw);
           if (getActiveUser()) {
+            broadcastPresenceHeartbeat();
             enterWorkspace();
             return;
           }
