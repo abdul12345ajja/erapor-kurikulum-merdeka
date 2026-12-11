@@ -1581,7 +1581,7 @@
             <span>🏫</span><span>Data Sekolah, Foto &amp; Logo</span>
           </button>
           <button type="button" class="nav-btn" data-tab="siswa" onclick="switchTab('siswa')">
-            <span>👨‍🎓</span><span>Data Peserta Didik</span>
+            <span>👨‍🎓</span><span>Data Murid</span>
           </button>
 
           <div class="nav-section-title">Pengolahan &amp; Rapor</div>
@@ -1632,7 +1632,7 @@
     let currentTab = 'dashboard';
     let selectedStudentId = 'stu-1';
     let selectedPrintId = 'stu-1';
-    let printDocMode = 'rapor3'; // 'cover' | 'identitas' | 'rapor3'
+    let printDocMode = 'rapor3'; // 'cover' | 'identitas' | 'rapor3' | 'all_rapor' | 'all_full'
     let studentSearch = '';
 
     function getDefaultData() {
@@ -1650,7 +1650,7 @@
           {
             id: 'sch-1',
             nama: 'SD NEGERI NO 101929 PERBAUNGAN',
-            npsn: '10209562',
+            npsn: '10209345',
             alamat: 'Jl. Kota Galuh, Kel. Simpang Tiga Pekan',
             desa: 'Simpang Tiga Pekan',
             kecamatan: 'Perbaungan',
@@ -1687,7 +1687,7 @@
         activeSchoolId: 'sch-1',
         school: {
           nama: 'SD NEGERI NO 101929 PERBAUNGAN',
-          npsn: '10209562',
+          npsn: '10209345',
           alamat: 'Jl. Kota Galuh, Kel. Simpang Tiga Pekan',
           desa: 'Simpang Tiga Pekan',
           kecamatan: 'Perbaungan',
@@ -2250,7 +2250,7 @@
             <ol style="margin-left:18px; margin-top:4px; display:flex; flex-direction:column; gap:4px;">
               <li>Masukkan <em>Username</em> dan <em>Password</em> yang telah diizinkan oleh Pengembang, pilih <strong>Sekolah</strong> dan <strong>Semester</strong>, lalu klik <strong>Masuk</strong>.</li>
               <li>Apabila lupa kata sandi, klik menu <strong>Reset Password</strong> di pojok kanan atas atau <strong>Lupa Password ?</strong> di bawah kolom semester.</li>
-              <li>Kelola data peserta didik, input nilai 9 mata pelajaran Kurikulum Merdeka, kokurikuler (P5), ekstrakurikuler, absensi, serta cetak rapor ukuran A4 (<em>Times New Roman</em>).</li>
+              <li>Kelola data murid, input nilai 9 mata pelajaran Kurikulum Merdeka, kokurikuler (P5), ekstrakurikuler, absensi, serta cetak rapor satuan maupun <strong>Cetak Semua Rapor (1 Kelas)</strong> ukuran A4 (<em>Times New Roman</em>).</li>
             </ol>
           </div>
 
@@ -2559,12 +2559,12 @@
     // NAVIGASI TAB WORKSPACE
     // =========================================================================
     const TAB_META = {
-      dashboard: ['Dashboard', 'Ringkasan data peserta didik, ketuntasan nilai rapor, dan status lisensi pengembang'],
-      otorisasi: ['Ruang Rahasia Pengembang', 'Kendali tunggal Abdul Patah Haris, S.Pd.I, Gr atas kredensial, reset password & daftar sekolah'],
-      foto_logo: ['Data Sekolah, Foto & Logo', 'Kelola identitas sekolah aktif, foto gedung sekolah, dan gambar logo e-Rapor SD'],
-      siswa: ['Data Peserta Didik', 'Kelola biodata lengkap siswa untuk sampul, halaman identitas, dan laporan hasil belajar'],
+      dashboard: ['Dashboard', 'Ringkasan data murid, ketuntasan nilai rapor, dan status lisensi pengembang'],
+      otorisasi: ['Ruang Rahasia Pengembang', 'Kendali tunggal Abdul Patah Haris, S.Pd.I, Gr atas kredensial, reset password & sekolah baku'],
+      foto_logo: ['Data Sekolah, Foto & Logo', 'Kelola identitas pelengkap sekolah aktif, foto gedung sekolah, dan gambar logo e-Rapor SD'],
+      siswa: ['Data Murid', 'Kelola biodata lengkap murid untuk sampul, halaman identitas, dan laporan hasil belajar'],
       nilai: ['Input Nilai & Capaian (9 Mapel)', 'Pengolahan nilai 9 mata pelajaran Kurikulum Merdeka, kokurikuler (P5), ekskul, dan absensi'],
-      cetak: ['Cetak Rapor Resmi (A4)', 'Pratinjau & cetak Sampul Rapor, Identitas Peserta Didik, dan Laporan Hasil Belajar 3 Halaman (Times New Roman)'],
+      cetak: ['Cetak Rapor Resmi (A4)', 'Pratinjau & cetak per murid maupun Cetak Semua Rapor (1 Kelas) ukuran A4 (Times New Roman)'],
       panduan: ['Panduan & Lisensi Pengembang', 'Prosedur penggunaan resmi dan hak cipta pengembang Abdul Patah Haris, S.Pd.I, Gr']
     };
 
@@ -2630,7 +2630,7 @@
 
         <div class="stats-grid">
           <div class="stat-box">
-            <div class="s-label">Total Peserta Didik</div>
+            <div class="s-label">Total Murid</div>
             <div class="s-val">${totalMurid}</div>
             <div class="s-sub">Terdaftar di ${escapeHTML(db.school.kelas)}</div>
           </div>
@@ -2856,7 +2856,7 @@
         <!-- MANAJEMEN DAFTAR NAMA SEKOLAH (TIDAK TERFOKUS PADA SATU SEKOLAH SAJA) -->
         <div class="card">
           <div class="card-header">
-            <h3>🏫 Manajemen Daftar Satuan Pendidikan (Nama Sekolah Dinamis di Halaman Login &amp; Rapor)</h3>
+            <h3>🏫 Manajemen Data Baku Nama Sekolah &amp; NPSN (Hanya Dapat Diubah Pengembang)</h3>
             <button type="button" class="btn btn-sm btn-green" onclick="openSchoolItemModal()">+ Tambah Sekolah Baru</button>
           </div>
           <div class="table-wrap">
@@ -2864,7 +2864,7 @@
               <thead>
                 <tr>
                   <th style="width:38px;">No</th>
-                  <th>Nama Sekolah &amp; Alamat</th>
+                  <th>Nama Sekolah &amp; NPSN Baku</th>
                   <th>Kepala Sekolah &amp; Wali Kelas</th>
                   <th>Status</th>
                   <th>Tindakan</th>
@@ -3281,6 +3281,8 @@
     // =========================================================================
     function renderFotoLogoTab() {
       const s = db.school;
+      const usr = getActiveUser();
+      const isDev = usr && usr.isDeveloper;
       return `
         <div class="form-grid" style="margin-bottom:18px;">
           <div class="card" style="margin-bottom:0;">
@@ -3336,16 +3338,25 @@
 
         <div class="card">
           <div class="card-header">
-            <h3>3. Identitas Satuan Pendidikan Aktif (Dapat Diganti Sesuai Sekolah Anda)</h3>
+            <h3>3. Identitas Satuan Pendidikan Aktif</h3>
+            ${isDev
+              ? `<button type="button" class="btn btn-sm btn-amber" onclick="switchTab('otorisasi')">🔐 Kelola Nama Sekolah &amp; NPSN Baku di Ruang Pengembang</button>`
+              : `<span class="badge-pill badge-warn">🔒 Nama Sekolah &amp; NPSN Baku (Otoritas Pengembang)</span>`}
           </div>
           <form onsubmit="saveSekolahForm(event)" class="form-grid">
             <div class="form-group">
-              <label>Nama Sekolah *</label>
-              <input type="text" id="sc-nama" class="form-control" required value="${escapeHTML(s.nama)}" />
+              <label>Nama Sekolah (Data Baku) *</label>
+              <input type="text" id="sc-nama" class="form-control" readonly
+                style="background:#f3f4f6; color:#374151; font-weight:700; cursor:not-allowed;"
+                value="${escapeHTML(s.nama)}" />
+              <span style="font-size:10.5px; color:#991b1b; font-weight:600;">🔒 Data Baku - Hanya dapat diubah oleh Pengembang Abdul Patah Haris, S.Pd.I, Gr</span>
             </div>
             <div class="form-group">
-              <label>NPSN *</label>
-              <input type="text" id="sc-npsn" class="form-control" required value="${escapeHTML(s.npsn)}" />
+              <label>NPSN (Data Baku) *</label>
+              <input type="text" id="sc-npsn" class="form-control" readonly
+                style="background:#f3f4f6; color:#374151; font-weight:700; cursor:not-allowed;"
+                value="${escapeHTML(s.npsn)}" />
+              <span style="font-size:10.5px; color:#991b1b; font-weight:600;">🔒 Data Baku - Hanya dapat diubah oleh Pengembang Abdul Patah Haris, S.Pd.I, Gr</span>
             </div>
             <div class="form-group">
               <label>Alamat Jalan Sekolah *</label>
@@ -3404,7 +3415,7 @@
               <input type="text" id="sc-tgl" class="form-control" value="${escapeHTML(s.tanggalRapor)}" />
             </div>
             <div class="form-group full" style="margin-top:6px;">
-              <button type="submit" class="btn btn-maroon" style="width:fit-content;">💾 Simpan Identitas Sekolah</button>
+              <button type="submit" class="btn btn-maroon" style="width:fit-content;">💾 Simpan Data Pelengkap Sekolah</button>
             </div>
           </form>
         </div>
@@ -3431,8 +3442,12 @@
 
     function saveSekolahForm(e) {
       e.preventDefault();
-      db.school.nama = document.getElementById('sc-nama').value.trim().toUpperCase();
-      db.school.npsn = document.getElementById('sc-npsn').value.trim();
+      // Nama Sekolah & NPSN bersifat baku (diambil dari activeSchoolId / db.school yang ditetapkan pengembang)
+      const activeObj = (db.schoolsList || []).find(x => x.id === db.activeSchoolId);
+      if (activeObj) {
+        db.school.nama = activeObj.nama;
+        db.school.npsn = activeObj.npsn;
+      }
       db.school.alamat = document.getElementById('sc-alamat').value.trim();
       db.school.desa = document.getElementById('sc-desa').value.trim();
       db.school.kecamatan = document.getElementById('sc-kec').value.trim();
@@ -3452,8 +3467,6 @@
         if (idx !== -1) {
           db.schoolsList[idx] = {
             ...db.schoolsList[idx],
-            nama: db.school.nama,
-            npsn: db.school.npsn,
             alamat: db.school.alamat,
             desa: db.school.desa,
             kecamatan: db.school.kecamatan,
@@ -3475,11 +3488,11 @@
       renderLoginSchoolDropdown();
       renderSchoolCirclePhoto();
       document.getElementById('sb-school-name').textContent = db.school.nama;
-      showToast('Identitas sekolah berhasil disimpan!');
+      showToast('Data pelengkap sekolah berhasil disimpan!');
     }
 
     // =========================================================================
-    // TAB 4: DATA PESERTA DIDIK
+    // TAB 4: DATA MURID
     // =========================================================================
     function renderSiswaTab() {
       const q = studentSearch.toLowerCase();
@@ -3511,10 +3524,10 @@
       return `
         <div class="card">
           <div class="card-header">
-            <h3>Daftar Peserta Didik (${db.students.length} Murid)</h3>
+            <h3>Daftar Murid (${db.students.length} Murid)</h3>
             <div style="display:flex; flex-wrap:wrap; gap:8px;">
-              <input type="text" class="form-control" style="width:220px;" placeholder="Cari nama / NIS / NISN..." value="${escapeHTML(studentSearch)}" oninput="studentSearch=this.value; switchTab('siswa')" />
-              <button type="button" class="btn btn-maroon" onclick="openStudentFormModal()">+ Tambah Peserta Didik</button>
+              <input type="text" class="form-control" style="width:220px;" placeholder="Cari nama murid / NIS / NISN..." value="${escapeHTML(studentSearch)}" oninput="studentSearch=this.value; switchTab('siswa')" />
+              <button type="button" class="btn btn-maroon" onclick="openStudentFormModal()">+ Tambah Murid</button>
             </div>
           </div>
 
@@ -3523,7 +3536,7 @@
               <thead>
                 <tr>
                   <th style="width:40px;">No</th>
-                  <th>Nama Peserta Didik &amp; TTL</th>
+                  <th>Nama Murid &amp; TTL</th>
                   <th>NIS / NISN</th>
                   <th>JK &amp; Agama</th>
                   <th>Orang Tua &amp; Ekskul</th>
@@ -3531,7 +3544,7 @@
                 </tr>
               </thead>
               <tbody>
-                ${rows || '<tr><td colspan="6" style="text-align:center; padding:20px; color:#6b7280;">Tidak ada data peserta didik yang cocok.</td></tr>'}
+                ${rows || '<tr><td colspan="6" style="text-align:center; padding:20px; color:#6b7280;">Tidak ada data murid yang cocok.</td></tr>'}
               </tbody>
             </table>
           </div>
@@ -3544,12 +3557,12 @@
       const box = document.getElementById('global-modal-box');
       box.innerHTML = `
         <div class="modal-head">
-          <h3>${s ? 'Edit Data Peserta Didik' : 'Tambah Peserta Didik Baru'}</h3>
+          <h3>${s ? 'Edit Data Murid' : 'Tambah Murid Baru'}</h3>
           <button type="button" class="modal-close" onclick="closeModal()">✕</button>
         </div>
         <form onsubmit="saveStudentForm(event, '${s ? s.id : ''}')" class="form-grid">
           <div class="form-group full">
-            <label>Nama Lengkap Peserta Didik *</label>
+            <label>Nama Lengkap Murid *</label>
             <input type="text" id="st-nama" class="form-control" required value="${s ? escapeHTML(s.nama) : ''}" />
           </div>
           <div class="form-group">
@@ -3584,7 +3597,7 @@
             <input type="text" id="st-pend" class="form-control" value="${s ? escapeHTML(s.pendidikanSebelumnya) : 'TK'}" />
           </div>
           <div class="form-group full">
-            <label>Alamat Peserta Didik</label>
+            <label>Alamat Murid</label>
             <input type="text" id="st-alamat" class="form-control" value="${s ? escapeHTML(s.alamat) : ''}" />
           </div>
           <div class="form-group">
@@ -3604,12 +3617,12 @@
             <input type="text" id="st-pibu" class="form-control" value="${s ? escapeHTML(s.pekerjaanIbu) : 'Ibu Rumah Tangga'}" />
           </div>
           <div class="form-group full">
-            <label>Wali Peserta Didik (Jika ada)</label>
+            <label>Wali Murid (Jika ada)</label>
             <input type="text" id="st-wali" class="form-control" value="${s ? escapeHTML(s.wali) : '-'}" />
           </div>
           <div class="form-group full" style="flex-direction:row; justify-content:flex-end; gap:8px; margin-top:8px;">
             <button type="button" class="btn btn-slate" onclick="closeModal()">Batal</button>
-            <button type="submit" class="btn btn-maroon">Simpan Peserta Didik</button>
+            <button type="submit" class="btn btn-maroon">Simpan Data Murid</button>
           </div>
         </form>
       `;
@@ -3638,10 +3651,10 @@
       if (editId) {
         const idx = db.students.findIndex(x => x.id === editId);
         if (idx !== -1) db.students[idx] = obj;
-        showToast('Data peserta didik diperbarui!');
+        showToast('Data murid diperbarui!');
       } else {
         db.students.push(obj);
-        showToast('Peserta didik baru berhasil ditambahkan!');
+        showToast('Murid baru berhasil ditambahkan!');
       }
       saveDB();
       closeModal();
@@ -3652,7 +3665,7 @@
       db.students = db.students.filter(x => x.id !== id);
       saveDB();
       switchTab('siswa');
-      showToast('Data peserta didik dihapus.', 'warn');
+      showToast('Data murid dihapus.', 'warn');
     }
 
     // =========================================================================
@@ -3678,7 +3691,7 @@
 
     function renderNilaiTab() {
       if (!db.students.length) {
-        return `<div class="card"><p>Silakan tambahkan data peserta didik terlebih dahulu pada menu <strong>Data Peserta Didik</strong>.</p></div>`;
+        return `<div class="card"><p>Silakan tambahkan data murid terlebih dahulu pada menu <strong>Data Murid</strong>.</p></div>`;
       }
       if (!db.students.some(s => s.id === selectedStudentId)) {
         selectedStudentId = db.students[0].id;
@@ -3731,12 +3744,12 @@
         <div class="card">
           <div class="card-header">
             <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
-              <label style="font-size:12px; font-weight:800;">Pilih Peserta Didik:</label>
+              <label style="font-size:12px; font-weight:800;">Pilih Nama Murid:</label>
               <select class="form-control" style="min-width:260px; font-weight:700;" onchange="selectedStudentId=this.value; switchTab('nilai')">
                 ${stuOptions}
               </select>
             </div>
-            <button type="button" class="btn btn-green" onclick="selectedPrintId='${stu.id}'; switchTab('cetak')">🖨️ Pratinjau Cetak Rapor Siswa Ini</button>
+            <button type="button" class="btn btn-green" onclick="selectedPrintId='${stu.id}'; printDocMode='rapor3'; switchTab('cetak')">🖨️ Pratinjau Cetak Rapor Murid Ini</button>
           </div>
 
           <div class="table-wrap">
@@ -3852,9 +3865,17 @@
     // =========================================================================
     // TAB 6: CETAK RAPOR RESMI A4 (TIMES NEW ROMAN 11pt-12pt)
     // =========================================================================
+    function triggerPrintAll(mode) {
+      printDocMode = mode;
+      switchTab('cetak');
+      setTimeout(() => {
+        window.print();
+      }, 150);
+    }
+
     function renderCetakTab() {
       if (!db.students.length) {
-        return `<div class="card"><p>Belum ada data peserta didik untuk dicetak.</p></div>`;
+        return `<div class="card"><p>Belum ada data murid untuk dicetak.</p></div>`;
       }
       if (!db.students.some(s => s.id === selectedPrintId)) {
         selectedPrintId = db.students[0].id;
@@ -3865,28 +3886,53 @@
       ).join('');
 
       let docHTML = '';
-      if (printDocMode === 'cover') docHTML = buildCoverPageHTML(stu);
-      else if (printDocMode === 'identitas') docHTML = buildIdentitasPageHTML(stu);
-      else docHTML = buildRapor3PagesHTML(stu);
+      if (printDocMode === 'cover') {
+        docHTML = buildCoverPageHTML(stu);
+      } else if (printDocMode === 'identitas') {
+        docHTML = buildIdentitasPageHTML(stu);
+      } else if (printDocMode === 'all_rapor') {
+        docHTML = db.students.map(s => buildRapor3PagesHTML(s)).join('');
+      } else if (printDocMode === 'all_full') {
+        docHTML = db.students.map(s =>
+          buildCoverPageHTML(s) + buildIdentitasPageHTML(s) + buildRapor3PagesHTML(s)
+        ).join('');
+      } else {
+        docHTML = buildRapor3PagesHTML(stu);
+      }
+
+      const isAllMode = printDocMode === 'all_rapor' || printDocMode === 'all_full';
 
       return `
         <div class="card no-print">
-          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
-            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
-              <select class="form-control" style="font-weight:700; min-width:230px;" onchange="selectedPrintId=this.value; switchTab('cetak')">
-                ${stuOpts}
-              </select>
-              <button type="button" class="btn ${printDocMode === 'cover' ? 'btn-maroon' : 'btn-slate'}" onclick="printDocMode='cover'; switchTab('cetak')">
-                1. Sampul (Cover) Rapor SD
-              </button>
-              <button type="button" class="btn ${printDocMode === 'identitas' ? 'btn-maroon' : 'btn-slate'}" onclick="printDocMode='identitas'; switchTab('cetak')">
-                2. Identitas Peserta Didik &amp; Pindah Sekolah
-              </button>
-              <button type="button" class="btn ${printDocMode === 'rapor3' ? 'btn-maroon' : 'btn-slate'}" onclick="printDocMode='rapor3'; switchTab('cetak')">
-                3. Laporan Hasil Belajar (3 Halaman A4)
-              </button>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+                <label style="font-size:12px; font-weight:800;">Nama Murid:</label>
+                <select class="form-control" style="font-weight:700; min-width:230px;" onchange="selectedPrintId=this.value; if(printDocMode==='all_rapor'||printDocMode==='all_full'){printDocMode='rapor3';} switchTab('cetak')">
+                  ${stuOpts}
+                </select>
+                <button type="button" class="btn ${printDocMode === 'cover' ? 'btn-maroon' : 'btn-slate'}" onclick="printDocMode='cover'; switchTab('cetak')">
+                  1. Sampul Rapor
+                </button>
+                <button type="button" class="btn ${printDocMode === 'identitas' ? 'btn-maroon' : 'btn-slate'}" onclick="printDocMode='identitas'; switchTab('cetak')">
+                  2. Identitas Murid
+                </button>
+                <button type="button" class="btn ${printDocMode === 'rapor3' ? 'btn-maroon' : 'btn-slate'}" onclick="printDocMode='rapor3'; switchTab('cetak')">
+                  3. Rapor Murid Ini (3 Hal)
+                </button>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <button type="button" class="btn btn-green" onclick="window.print()">🖨️ Cetak Halaman Ini</button>
+                <button type="button" class="btn btn-maroon" onclick="triggerPrintAll('all_rapor')">🖨️ Cetak Semua Rapor (${db.students.length} Murid)</button>
+                <button type="button" class="btn btn-blue" onclick="triggerPrintAll('all_full')">📚 Cetak Semua Lengkap (Sampul + Identitas + Rapor)</button>
+              </div>
             </div>
-            <button type="button" class="btn btn-green" onclick="window.print()">🖨️ Cetak / Simpan PDF (A4)</button>
+
+            ${isAllMode ? `
+              <div style="background:#dcfce7; border:1px solid #86efac; color:#166534; padding:8px 12px; border-radius:7px; font-size:12px; font-weight:700;">
+                ✓ Mode Cetak Massal Aktif: Menampilkan seluruh <strong>${db.students.length} Murid</strong> (${printDocMode === 'all_full' ? 'Sampul + Identitas + Rapor Nilai 3 Halaman per murid' : 'Laporan Hasil Belajar 3 Halaman per murid'}) siap cetak A4 sekaligus.
+              </div>
+            ` : ''}
           </div>
         </div>
 
@@ -3918,13 +3964,13 @@
                 <path d="M 56,162 Q 78,154 100,162 Q 122,154 144,162 L 148,176 Q 124,168 100,176 Q 76,168 52,176 Z" fill="#ffffff" stroke="#000000" stroke-width="3" stroke-linejoin="round" />
               </svg>
             </div>
-            <div class="r-title-13" style="text-transform:uppercase; letter-spacing:0.8px;">RAPOR PESERTA DIDIK</div>
+            <div class="r-title-13" style="text-transform:uppercase; letter-spacing:0.8px;">RAPOR MURID</div>
             <div class="r-title-13" style="text-transform:uppercase; letter-spacing:1px;">SEKOLAH DASAR (SD)</div>
           </div>
 
           <div style="width:100%; max-width:420px; margin:0 auto; text-align:center;">
             <div style="margin-bottom:22px;">
-              <div class="r-body-115" style="font-weight:700; margin-bottom:6px;">Nama Peserta Didik :</div>
+              <div class="r-body-115" style="font-weight:700; margin-bottom:6px;">Nama Murid :</div>
               <div class="r-title-13" style="border:2px solid #000000; padding:10px 14px; text-transform:uppercase;">${escapeHTML(stu.nama)}</div>
             </div>
             <div>
@@ -3956,20 +4002,20 @@
     function buildIdentitasPageHTML(stu) {
       const sch = db.school;
       return `
-        <!-- HALAMAN IDENTITAS PESERTA DIDIK -->
+        <!-- HALAMAN IDENTITAS MURID -->
         <div class="a4-page">
           <div>
             <div class="r-title-13" style="text-align:center; text-transform:uppercase; border-bottom:2px solid #000000; padding-bottom:8px; margin-bottom:18px;">
-              IDENTITAS PESERTA DIDIK
+              IDENTITAS MURID
             </div>
             <table class="meta-grid r-body-115" style="line-height:1.68;">
-              <tr><td style="width:26px;">1.</td><td style="width:225px; font-weight:700;">Nama Peserta Didik (Lengkap)</td><td style="width:14px;">:</td><td style="font-weight:700;">${escapeHTML(stu.nama)}</td></tr>
+              <tr><td style="width:26px;">1.</td><td style="width:225px; font-weight:700;">Nama Murid (Lengkap)</td><td style="width:14px;">:</td><td style="font-weight:700;">${escapeHTML(stu.nama)}</td></tr>
               <tr><td>2.</td><td style="font-weight:700;">NIS / NISN</td><td>:</td><td>${escapeHTML(stu.nis)} / ${escapeHTML(stu.nisn)}</td></tr>
               <tr><td>3.</td><td style="font-weight:700;">Tempat, Tanggal Lahir</td><td>:</td><td>${escapeHTML(stu.ttl)}</td></tr>
               <tr><td>4.</td><td style="font-weight:700;">Jenis Kelamin</td><td>:</td><td>${escapeHTML(stu.jk)}</td></tr>
               <tr><td>5.</td><td style="font-weight:700;">Agama</td><td>:</td><td>${escapeHTML(stu.agama)}</td></tr>
               <tr><td>6.</td><td style="font-weight:700;">Pendidikan Sebelumnya</td><td>:</td><td>${escapeHTML(stu.pendidikanSebelumnya)}</td></tr>
-              <tr><td>7.</td><td style="font-weight:700;">Alamat Peserta Didik</td><td>:</td><td>${escapeHTML(stu.alamat)}</td></tr>
+              <tr><td>7.</td><td style="font-weight:700;">Alamat Murid</td><td>:</td><td>${escapeHTML(stu.alamat)}</td></tr>
               <tr><td>8.</td><td style="font-weight:700;">Nama Orang Tua</td><td></td><td></td></tr>
               <tr><td></td><td style="padding-left:16px;">a. Ayah</td><td>:</td><td>${escapeHTML(stu.ayah)}</td></tr>
               <tr><td></td><td style="padding-left:16px;">b. Ibu</td><td>:</td><td>${escapeHTML(stu.ibu)}</td></tr>
@@ -3977,7 +4023,7 @@
               <tr><td></td><td style="padding-left:16px;">a. Ayah</td><td>:</td><td>${escapeHTML(stu.pekerjaanAyah)}</td></tr>
               <tr><td></td><td style="padding-left:16px;">b. Ibu</td><td>:</td><td>${escapeHTML(stu.pekerjaanIbu)}</td></tr>
               <tr><td>10.</td><td style="font-weight:700;">Alamat Orang Tua</td><td>:</td><td>${escapeHTML(stu.alamat)}</td></tr>
-              <tr><td>11.</td><td style="font-weight:700;">Wali Peserta Didik</td><td>:</td><td>${escapeHTML(stu.wali)}</td></tr>
+              <tr><td>11.</td><td style="font-weight:700;">Wali Murid</td><td>:</td><td>${escapeHTML(stu.wali)}</td></tr>
               <tr><td>12.</td><td style="font-weight:700;">Nama Sekolah</td><td>:</td><td style="font-weight:700;">${escapeHTML(sch.nama)}</td></tr>
               <tr><td>13.</td><td style="font-weight:700;">NPSN Sekolah</td><td>:</td><td>${escapeHTML(sch.npsn)}</td></tr>
               <tr><td>14.</td><td style="font-weight:700;">Alamat Sekolah</td><td>:</td><td>${escapeHTML(sch.alamat)}, ${escapeHTML(sch.kecamatan)}, ${escapeHTML(sch.kabupaten)}</td></tr>
@@ -4004,7 +4050,7 @@
             <div class="r-title-13" style="text-align:center; text-transform:uppercase; margin-bottom:14px;">
               KETERANGAN PINDAH SEKOLAH
             </div>
-            <div class="r-body-115" style="margin-bottom:8px;">Nama Peserta Didik : <strong>${escapeHTML(stu.nama)}</strong></div>
+            <div class="r-body-115" style="margin-bottom:8px;">Nama Murid : <strong>${escapeHTML(stu.nama)}</strong></div>
             <table class="rapor-grid r-table-11" style="margin-bottom:22px;">
               <thead>
                 <tr>
@@ -4052,7 +4098,7 @@
                   <tr>
                     <td style="text-align:center;">${n}</td>
                     <td style="width:180px;">
-                      1. Nama Peserta Didik<br/>
+                      1. Nama Murid<br/>
                       2. Nomor Induk<br/>
                       3. Nama Sekolah<br/>
                       4. Masuk di Sekolah ini:<br/>
@@ -4080,7 +4126,7 @@
             </table>
           </div>
           <div class="r-foot-10" style="text-align:right; border-top:1px solid #000000; padding-top:4px;">
-            ${escapeHTML(sch.nama)} • Mutasi Peserta Didik
+            ${escapeHTML(sch.nama)} • Mutasi Murid
           </div>
         </div>
       `;
@@ -4093,7 +4139,7 @@
         <div style="border-bottom:1.5px solid #000000; padding-bottom:6px; margin-bottom:10px;">
           <table class="meta-grid r-body-115">
             <tr>
-              <td style="width:125px;">Nama Peserta Didik</td>
+              <td style="width:125px;">Nama Murid</td>
               <td style="width:10px;">:</td>
               <td style="font-weight:700; text-transform:uppercase;">${escapeHTML(stu.nama)}</td>
               <td style="width:115px;">Kelas</td>
@@ -4247,7 +4293,7 @@
             <div>
               <div class="r-body-115" style="font-weight:700; margin-bottom:4px;">Keputusan Kenaikan / Tinggal Kelas</div>
               <div class="box-outline r-table-11" style="font-weight:700;">
-                Berdasarkan pencapaian seluruh kompetensi, peserta didik dinyatakan: ${escapeHTML(ext.kenaikan)}
+                Berdasarkan pencapaian seluruh kompetensi, murid dinyatakan: ${escapeHTML(ext.kenaikan)}
               </div>
             </div>
           </div>
@@ -4260,7 +4306,7 @@
             ${buildRaporHeaderBlock(stu)}
 
             <div>
-              <div class="r-body-115" style="font-weight:700; margin-bottom:6px;">Tanggapan Orang Tua / Wali Peserta Didik</div>
+              <div class="r-body-115" style="font-weight:700; margin-bottom:6px;">Tanggapan Orang Tua / Wali Murid</div>
               <div class="box-outline" style="height:110px;"></div>
             </div>
 
@@ -4268,7 +4314,7 @@
               <div class="ttd-grid">
                 <div>
                   <div>Mengetahui,</div>
-                  <div>Orang Tua / Wali Peserta Didik</div>
+                  <div>Orang Tua / Wali Murid</div>
                   <div style="height:78px;"></div>
                   <div style="border-bottom:1px dotted #000000; width:210px;"></div>
                 </div>
@@ -4323,7 +4369,7 @@
 
             <p>
               <strong>3. Pencetakan Dokumen Resmi Ukuran A4:</strong><br/>
-              Menu <em>Cetak Rapor Resmi (A4)</em> menyediakan pencetakan <strong>Sampul (Cover) Rapor SD</strong>, <strong>Identitas Peserta Didik &amp; Pindah Sekolah</strong>, dan <strong>Laporan Hasil Belajar 3 Halaman</strong> menggunakan font <em>Times New Roman</em> dengan pengesahan Wali Kelas (<strong>${escapeHTML(db.school.walikelas)}</strong>) dan Kepala Sekolah (<strong>${escapeHTML(db.school.kepsek)}</strong>).
+              Menu <em>Cetak Rapor Resmi (A4)</em> menyediakan pencetakan per murid maupun tombol <strong>Cetak Semua Rapor (1 Kelas)</strong> untuk <strong>Sampul (Cover) Rapor SD</strong>, <strong>Identitas Murid &amp; Pindah Sekolah</strong>, dan <strong>Laporan Hasil Belajar 3 Halaman</strong> menggunakan font <em>Times New Roman</em> dengan pengesahan Wali Kelas (<strong>${escapeHTML(db.school.walikelas)}</strong>) dan Kepala Sekolah (<strong>${escapeHTML(db.school.kepsek)}</strong>).
             </p>
           </div>
         </div>
