@@ -1489,7 +1489,7 @@
 
         <!-- AREA UTAMA TENGAH PANEL KIRI: GARIS HORIZONTAL TEGAS PADA 58% -->
         <div class="left-mid-stage">
-          <!-- Motif Gelombang Halus Bersih (TANPA Siluet Jembatan) -->
+          <!-- Motif Gelombang Halus Bersih -->
           <svg class="watermark-layer" viewBox="0 0 900 500" preserveAspectRatio="xMidYMid slice">
             <circle cx="480" cy="40" r="220" fill="none" stroke="#ffffff" stroke-width="2" stroke-opacity="0.48" />
             <circle cx="720" cy="40" r="190" fill="none" stroke="#ffffff" stroke-width="2" stroke-opacity="0.4" />
@@ -1573,7 +1573,7 @@
         </footer>
       </div>
 
-      <!-- PANEL KANAN (38%) - BERSIH (#f4f4f4) TANPA KOTAK INFO PENGEMBANG -->
+      <!-- PANEL KANAN (38%) - BERSIH (#f4f4f4) -->
       <div class="login-right-col">
         <div class="login-form-container">
           <div class="masuk-header-title">
@@ -1602,7 +1602,7 @@
               </button>
             </div>
 
-            <!-- 3. Sekolah : (Dinamis dari Daftar Sekolah Baku Pengembang) -->
+            <!-- 3. Sekolah -->
             <div class="merged-input-box">
               <label for="login-school" class="merged-label">Sekolah :</label>
               <select id="login-school" class="merged-control" style="font-weight:600; color:#374151;" onchange="handleLoginSchoolChange(this.value)"></select>
@@ -1725,7 +1725,7 @@
           </div>
         </div>
         <div class="topbar-right">
-          <div class="period-switcher" title="Ganti Tahun Pelajaran / Semester untuk membuka arsip tahun lalu atau bekerja di periode berjalan">
+          <div class="period-switcher" title="Ganti Tahun Pelajaran / Semester">
             <span>📅 Periode:</span>
             <select id="topbar-period-select" onchange="switchActivePeriod(this.value)">
               <option value="2025/2026 Semester 1">2025/2026 Semester 1</option>
@@ -1770,15 +1770,1360 @@
     let selectedPrintId = '';
     let selectedTpSubjectId = 'mapel-1';
     let selectedGradeSubjectId = 'mapel-1';
-    let gradeViewMode = 'mapel'; // 'mapel' (per mapel seluruh murid) | 'murid' (per murid semua mapel & ekskul/absensi)
-    let printDocMode = 'rapor3'; // 'cover' | 'identitas' | 'rapor3' | 'all_rapor' | 'all_full'
+    let gradeViewMode = 'mapel';
+    let printDocMode = 'rapor3';
     let studentSearch = '';
     let selectedStudentIdsForDelete = new Set();
+    let pendingImportedStudentRows = null;
     let presenceChannel = null;
     let presenceTimer = null;
-// ... existing code ... -->
+
+    // Pembakuan penulisan gelar akademik Indonesia (S.Pd., M.Pd., S.Pd.I, Gr)
+    function normalizeAcademicTitle(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/\bS\.PD\.I\b/gi, 'S.Pd.I')
+        .replace(/\bS\.PD\b/gi, 'S.Pd')
+        .replace(/\bM\.PD\b/gi, 'M.Pd')
+        .replace(/\bS\.AG\b/gi, 'S.Ag')
+        .replace(/\bGR\b/g, 'Gr');
+    }
+
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg, type = 'ok') {
+      const box = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'toast-item';
+      el.style.background = type === 'err' ? '#dc2626' : type === 'warn' ? '#d97706' : '#15803d';
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s';
+        setTimeout(() => el.remove(), 260);
+      }, 3400);
+    }
+
+    function closeModal() {
+      document.getElementById('global-modal').classList.add('hidden');
+    }
+
+    function toggleSidebar() {
+      document.getElementById('app-sidebar').classList.toggle('open');
+    }
+
+    function togglePasswordVisibility() {
+      const inp = document.getElementById('login-password');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    function getDeviceFingerprint() {
+      let devId = localStorage.getItem(DEVICE_ID_KEY);
+      if (!devId) {
+        devId = 'DEV-' + Math.random().toString(36).substring(2, 8).toUpperCase() + '-' + Date.now().toString(36).toUpperCase();
+        localStorage.setItem(DEVICE_ID_KEY, devId);
+      }
+      const ua = navigator.userAgent || '';
+      let os = 'Perangkat Desktop';
+      if (/Android/i.test(ua)) os = 'Android Mobile';
+      else if (/iPhone|iPad/i.test(ua)) os = 'iOS / iPadOS';
+      else if (/Windows/i.test(ua)) os = 'Windows PC';
+      else if (/Mac/i.test(ua)) os = 'macOS';
+      else if (/Linux/i.test(ua)) os = 'Linux';
+      return { deviceId: devId, osLabel: os };
+    }
+
     // =========================================================================
-    // TAB 4: DATA MURID (CRUD + CHECKBOX HAPUS MASSAL + KOSONGKAN KELAS + EXCEL)
+    // DATA BAWAAN LENGKAP (9 MAPEL KURMER, SEKOLAH BAKU, AKUN TERKUNCI)
+    // =========================================================================
+    function createInitialTPsForSubjects() {
+      return [
+        { id: 'tp-1-1', subjectId: 'mapel-1', kode: 'TP.1.1', deskripsi: 'memahami pesan pokok surah-surah pendek Al-Quran dengan tartil' },
+        { id: 'tp-1-2', subjectId: 'mapel-1', kode: 'TP.1.2', deskripsi: 'menerapkan perilaku jujur, amanah, dan hormat kepada orang tua serta guru' },
+        { id: 'tp-2-1', subjectId: 'mapel-2', kode: 'TP.2.1', deskripsi: 'memahami makna simbol dan nilai-nilai Pancasila dalam kehidupan sehari-hari' },
+        { id: 'tp-2-2', subjectId: 'mapel-2', kode: 'TP.2.2', deskripsi: 'melaksanakan aturan, hak, dan kewajiban di lingkungan keluarga dan sekolah' },
+        { id: 'tp-3-1', subjectId: 'mapel-3', kode: 'TP.3.1', deskripsi: 'mengidentifikasi ide pokok dan informasi penting dari teks narasi maupun informatif' },
+        { id: 'tp-3-2', subjectId: 'mapel-3', kode: 'TP.3.2', deskripsi: 'menulis kalimat efektif dengan ejaan dan tanda baca yang tepat' },
+        { id: 'tp-4-1', subjectId: 'mapel-4', kode: 'TP.4.1', deskripsi: 'melakukan operasi hitung bilangan cacah dan pecahan dengan tepat' },
+        { id: 'tp-4-2', subjectId: 'mapel-4', kode: 'TP.4.2', deskripsi: 'menyelesaikan masalah berkaitan dengan keliling, luas bangun datar, dan pengukuran' },
+        { id: 'tp-5-1', subjectId: 'mapel-5', kode: 'TP.5.1', deskripsi: 'menganalisis hubungan bentuk dan fungsi bagian tubuh makhluk hidup serta ekosistem' },
+        { id: 'tp-5-2', subjectId: 'mapel-5', kode: 'TP.5.2', deskripsi: 'mengenal keragaman budaya, bentang alam, dan kegiatan ekonomi masyarakat setempat' },
+        { id: 'tp-6-1', subjectId: 'mapel-6', kode: 'TP.6.1', deskripsi: 'mempraktikkan variasi kombinasi pola gerak dasar lokomotor, non-lokomotor, dan manipulatif' },
+        { id: 'tp-6-2', subjectId: 'mapel-6', kode: 'TP.6.2', deskripsi: 'menerapkan pola perilaku hidup sehat dan menjaga kebersihan diri' },
+        { id: 'tp-7-1', subjectId: 'mapel-7', kode: 'TP.7.1', deskripsi: 'mengeksplorasi unsur rupa, irama musik, dan gerak tari kreasi daerah dengan percaya diri' },
+        { id: 'tp-8-1', subjectId: 'mapel-8', kode: 'TP.8.1', deskripsi: 'memahami kosakata dasar dan merespons instruksi sederhana dalam bahasa Inggris' },
+        { id: 'tp-9-1', subjectId: 'mapel-9', kode: 'TP.9.1', deskripsi: 'mengenal bahasa, aksara, adat istiadat, dan kearifan lokal budaya daerah setempat' }
+      ];
+    }
+
+    function createDefaultStudents(sch) {
+      return [
+        {
+          id: 'stu-101',
+          nis: '6101',
+          nisn: '3181891501',
+          nama: 'AHMAD FAUZAN RAMADHAN',
+          kelas: sch.kelas,
+          ttl: 'Perbaungan, 14 Mei 2016',
+          jk: 'Laki-laki',
+          agama: 'Islam',
+          pendidikanSebelumnya: 'TK Negeri Pembina',
+          alamat: sch.alamat,
+          ayah: 'Hendra Saputra',
+          pekerjaanAyah: 'Wiraswasta',
+          ibu: 'Siti Aminah',
+          pekerjaanIbu: 'Ibu Rumah Tangga',
+          wali: '-'
+        },
+        {
+          id: 'stu-102',
+          nis: '6102',
+          nisn: '3181891502',
+          nama: 'AISYAH PUTRI KHAIRUNNISA',
+          kelas: sch.kelas,
+          ttl: 'Sei Rampah, 22 Agustus 2016',
+          jk: 'Perempuan',
+          agama: 'Islam',
+          pendidikanSebelumnya: 'PAUD Melati',
+          alamat: sch.alamat,
+          ayah: 'Muhammad Ridwan',
+          pekerjaanAyah: 'Karyawan Swasta',
+          ibu: 'Nurul Hidayah',
+          pekerjaanIbu: 'Guru',
+          wali: '-'
+        }
+      ];
+    }
+
+    function createDefaultPeriodWorkspace(sch, period, kelas, seedStudents) {
+      const students = seedStudents || createDefaultStudents(sch);
+      const tps = createInitialTPsForSubjects();
+      const grades = {};
+      const studentExtras = {};
+
+      students.forEach(stu => {
+        dbSubjectsList().forEach(sub => {
+          grades[`${stu.id}_${sub.id}`] = {
+            score: 88,
+            achieved: sub.defaultHigh,
+            guidance: '',
+            achievedTpIds: [],
+            guidanceTpIds: [],
+            description: formatCompetencyText(88, sub.defaultHigh, '')
+          };
+        });
+        studentExtras[stu.id] = {
+          kokurikuler: 'Murid menunjukkan antusiasme, gotong royong, dan kemandirian yang sangat baik dalam kegiatan Projek Penguatan Profil Pelajar Pancasila bertema Gaya Hidup Berkelanjutan dan Kearifan Lokal.',
+          ekskul: [
+            { nama: 'Praja Muda Karana (Pramuka)', keterangan: 'Sangat baik dalam kedisiplinan, kerja sama regu, dan kecakapan tali-temali.' },
+            { nama: 'Seni Tari / Olahraga', keterangan: 'Baik dan aktif mengikuti latihan rutin di sekolah.' }
+          ],
+          sakit: 0,
+          izin: 0,
+          alpha: 0,
+          kenaikan: 'Naik ke kelas berikutnya',
+          catatanWali: 'Pertahankan semangat belajar, kedisiplinan, dan akhlak mulia baik di sekolah maupun di rumah.'
+        };
+      });
+
+      return {
+        npsn: sch.npsn,
+        period,
+        kelas,
+        schoolMeta: {
+          ...sch,
+          kelas,
+          semester: period,
+          tahunPelajaran: period.split(' ')[0] || '2025/2026'
+        },
+        students,
+        tps,
+        grades,
+        studentExtras
+      };
+    }
+
+    function dbSubjectsList() {
+      return [
+        { id: 'mapel-1', shortName: 'PAI & BP', name: 'Pendidikan Agama dan Budi Pekerti', defaultHigh: 'memahami pesan pokok surah-surah pendek Al-Quran serta menerapkan perilaku jujur dan hormat kepada orang tua' },
+        { id: 'mapel-2', shortName: 'Pancasila', name: 'Pendidikan Pancasila', defaultHigh: 'memahami makna simbol dan nilai-nilai Pancasila serta melaksanakan aturan di lingkungan sekolah' },
+        { id: 'mapel-3', shortName: 'B. Indonesia', name: 'Bahasa Indonesia', defaultHigh: 'mengidentifikasi ide pokok teks bacaan dan menulis kalimat efektif dengan ejaan yang tepat' },
+        { id: 'mapel-4', shortName: 'Matematika', name: 'Matematika', defaultHigh: 'melakukan operasi hitung bilangan cacah serta menyelesaikan masalah pengukuran bangun datar' },
+        { id: 'mapel-5', shortName: 'IPAS', name: 'Ilmu Pengetahuan Alam dan Sosial (IPAS)', defaultHigh: 'menganalisis hubungan bentuk dan fungsi bagian tubuh makhluk hidup serta mengenal keragaman budaya' },
+        { id: 'mapel-6', shortName: 'PJOK', name: 'Pendidikan Jasmani, Olahraga, dan Kesehatan', defaultHigh: 'mempraktikkan kombinasi gerak dasar lokomotor, non-lokomotor, dan manipulatif dengan sportif' },
+        { id: 'mapel-7', shortName: 'Seni Budaya', name: 'Seni Budaya', defaultHigh: 'mengeksplorasi unsur rupa, irama musik, dan gerak tari kreasi daerah dengan percaya diri' },
+        { id: 'mapel-8', shortName: 'B. Inggris', name: 'Bahasa Inggris', defaultHigh: 'memahami kosakata dasar dan merespons instruksi sederhana dalam bahasa Inggris' },
+        { id: 'mapel-9', shortName: 'Mulok', name: 'Muatan Lokal', defaultHigh: 'mengenal bahasa, aksara, dan kearifan lokal budaya daerah setempat' }
+      ];
+    }
+
+    function getDefaultData() {
+      const defaultSchool = {
+        npsn: '10209345',
+        nama: 'UPTD SD NEGERI 101931 PERBAUNGAN',
+        alamat: 'Jl. Besar Perbaungan No. 45',
+        desa: 'Melati Kebun',
+        kecamatan: 'Perbaungan',
+        kabupaten: 'Kabupaten Serdang Bedagai',
+        provinsi: 'Sumatera Utara',
+        kelas: 'Kelas IV (Empat)',
+        fase: 'Fase B',
+        kepsek: 'Hj. Sri Wahyuni, S.Pd., M.Pd.',
+        nipKepsek: '197205141996032002',
+        walikelas: 'Abdul Patah Haris, S.Pd.I, Gr',
+        nipWalikelas: '198809122020121005',
+        tanggalRapor: 'Perbaungan, 20 Juni 2026'
+      };
+
+      const initialData = {
+        activeSchoolNpsn: defaultSchool.npsn,
+        activePeriod: '2025/2026 Semester 2',
+        customAssets: {
+          twhLogo: '',
+          eraporLogo: '',
+          schoolCirclePhoto: '',
+          schoolCornerLogo: ''
+        },
+        developer: {
+          username: 'harisdev',
+          password: '123',
+          masterKey: 'HARIS2025',
+          fullName: 'Abdul Patah Haris, S.Pd.I, Gr'
+        },
+        schoolsList: [defaultSchool],
+        users: [
+          {
+            id: 'usr-1',
+            username: 'guru4',
+            password: '123',
+            fullName: 'Abdul Patah Haris, S.Pd.I, Gr',
+            nip: '198809122020121005',
+            npsn: defaultSchool.npsn,
+            kelas: 'Kelas IV (Empat)',
+            fase: 'Fase B',
+            kepsek: 'Hj. Sri Wahyuni, S.Pd., M.Pd.',
+            nipKepsek: '197205141996032002',
+            roleLabel: 'Wali Kelas IV',
+            approved: true,
+            lockedIdentity: true
+          }
+        ],
+        blacklist: [],
+        subjects: dbSubjectsList(),
+        workspaces: {},
+        cloudConfig: {
+          enabled: false,
+          databaseURL: '',
+          projectId: defaultSchool.npsn,
+          lastSync: ''
+        }
+      };
+
+      const wsKey = `${defaultSchool.npsn}__2025/2026 Semester 2__${defaultSchool.kelas}`;
+      initialData.workspaces[wsKey] = createDefaultPeriodWorkspace(
+        defaultSchool,
+        '2025/2026 Semester 2',
+        defaultSchool.kelas
+      );
+
+      return initialData;
+    }
+
+    function saveDB() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+      } catch (err) {
+        showToast('Peringatan penyimpanan penuh. Kurangi ukuran foto yang diunggah.', 'warn');
+      }
+    }
+
+    function formatCompetencyText(score, achieved, guidance) {
+      const s = Number(score) || 0;
+      const prefix = s >= 90
+        ? 'Menunjukkan penguasaan yang sangat baik dalam hal '
+        : s >= 80
+          ? 'Mencapai kompetensi dengan baik dalam hal '
+          : s >= 70
+            ? 'Cukup menguasai kompetensi dalam hal '
+            : 'Perlu bimbingan lebih lanjut dalam hal ';
+
+      let text = `${prefix}${achieved || 'memahami materi pembelajaran sesuai tujuan yang ditetapkan'}.`;
+      if (guidance && guidance.trim()) {
+        text += `\nPerlu peningkatan dan pendampingan dalam hal ${guidance.trim()}.`;
+      }
+      return text;
+    }
+
+    // =========================================================================
+    // MANAJEMEN SESI, ISOLASI WORKSPACE & MERGED SCHOOL METADATA
+    // =========================================================================
+    function getActiveUser() {
+      if (!currentSession || !db) return null;
+      if (currentSession.isDev) {
+        return {
+          id: 'dev-master',
+          isDev: true,
+          username: db.developer.username,
+          fullName: db.developer.fullName,
+          npsn: db.activeSchoolNpsn || db.schoolsList[0]?.npsn,
+          kelas: 'Kelas IV (Empat)',
+          fase: 'Fase B',
+          roleLabel: 'Pengembang Tunggal & Administrator Utama'
+        };
+      }
+      return (db.users || []).find(u => u.id === currentSession.userId) || null;
+    }
+
+    function getActiveSchoolMerged() {
+      const usr = getActiveUser();
+      const targetNpsn = (usr && !usr.isDev) ? usr.npsn : (db.activeSchoolNpsn || db.schoolsList[0]?.npsn);
+      const baseSch = (db.schoolsList || []).find(s => s.npsn === targetNpsn) || db.schoolsList[0];
+      const activeKelas = (usr && !usr.isDev && usr.kelas) ? usr.kelas : baseSch.kelas;
+      const activeFase = (usr && !usr.isDev && usr.fase) ? usr.fase : baseSch.fase;
+
+      const wsKey = getWorkspaceKey(baseSch.npsn, db.activePeriod, activeKelas);
+      const wsMeta = db.workspaces?.[wsKey]?.schoolMeta || {};
+
+      return {
+        ...baseSch,
+        ...wsMeta,
+        npsn: baseSch.npsn,
+        nama: baseSch.nama,
+        kelas: activeKelas,
+        fase: activeFase,
+        semester: db.activePeriod,
+        tahunPelajaran: (db.activePeriod || '2025/2026').split(' ')[0],
+        kepsek: normalizeAcademicTitle((usr && !usr.isDev && usr.kepsek) ? usr.kepsek : (wsMeta.kepsek || baseSch.kepsek)),
+        nipKepsek: (usr && !usr.isDev && usr.nipKepsek) ? usr.nipKepsek : (wsMeta.nipKepsek || baseSch.nipKepsek),
+        walikelas: normalizeAcademicTitle((usr && !usr.isDev) ? usr.fullName : (wsMeta.walikelas || baseSch.walikelas)),
+        nipWalikelas: (usr && !usr.isDev && usr.nip) ? usr.nip : (wsMeta.nipWalikelas || baseSch.nipWalikelas),
+        tanggalRapor: wsMeta.tanggalRapor || baseSch.tanggalRapor || 'Perbaungan, 20 Juni 2026'
+      };
+    }
+
+    function getWorkspaceKey(npsn, period, kelas) {
+      return `${npsn}__${period}__${kelas}`;
+    }
+
+    function ensureActiveWorkspace() {
+      const sch = getActiveSchoolMerged();
+      const key = getWorkspaceKey(sch.npsn, db.activePeriod, sch.kelas);
+      if (!db.workspaces[key]) {
+        db.workspaces[key] = createDefaultPeriodWorkspace(sch, db.activePeriod, sch.kelas, []);
+      }
+      return db.workspaces[key];
+    }
+
+    function getStudentExtra(stuId) {
+      const ws = ensureActiveWorkspace();
+      if (!ws.studentExtras) ws.studentExtras = {};
+      if (!ws.studentExtras[stuId]) {
+        ws.studentExtras[stuId] = {
+          kokurikuler: 'Murid menunjukkan antusiasme, gotong royong, dan kemandirian yang baik dalam kegiatan Projek Penguatan Profil Pelajar Pancasila.',
+          ekskul: [
+            { nama: 'Praja Muda Karana (Pramuka)', keterangan: 'Baik dalam kedisiplinan dan kerja sama regu.' },
+            { nama: '-', keterangan: '-' }
+          ],
+          sakit: 0,
+          izin: 0,
+          alpha: 0,
+          kenaikan: 'Naik ke kelas berikutnya',
+          catatanWali: 'Terus tingkatkan semangat belajar dan budi pekerti luhur.'
+        };
+      }
+      return ws.studentExtras[stuId];
+    }
+
+    function switchActivePeriod(newPeriod) {
+      db.activePeriod = newPeriod;
+      ensureActiveWorkspace();
+      saveDB();
+      const sel = document.getElementById('topbar-period-select');
+      if (sel) sel.value = newPeriod;
+      switchTab(currentTab);
+      showToast(`Periode aktif dipindahkan ke ${newPeriod}`);
+    }
+
+    // =========================================================================
+    // RENDER LOGO & FOTO HALAMAN LOGIN
+    // =========================================================================
+    function renderTwhLogo() {
+      const box = document.getElementById('login-twh-logo-box');
+      if (!box) return;
+      if (db?.customAssets?.twhLogo) {
+        box.innerHTML = `<img src="${db.customAssets.twhLogo}" alt="Logo Tut Wuri Handayani" />`;
+        return;
+      }
+      box.innerHTML = `
+        <svg viewBox="0 0 200 200" width="48" height="48">
+          <defs><path id="twhTopArc" d="M 32,74 A 72,72 0 0,1 168,74" /></defs>
+          <polygon points="100,6 192,58 164,174 100,194 36,174 8,58" fill="#1F78B4" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" />
+          <text fill="#ffffff" font-family="Arial, sans-serif" font-size="14" font-weight="900" letter-spacing="0.8">
+            <textPath href="#twhTopArc" startOffset="50%" text-anchor="middle">TUT WURI HANDAYANI</textPath>
+          </text>
+          <circle cx="100" cy="108" r="24" fill="#ffffff" />
+          <path d="M 83,108 C 68,94 46,96 34,112 C 30,96 34,82 36,76 C 24,94 22,116 32,130 C 31,146 33,152 43,153 C 42,158 50,162 66,158 C 76,155 84,148 90,140 Z" fill="#ffffff" />
+          <path d="M 117,108 C 132,94 154,96 166,112 C 170,96 166,82 164,76 C 176,94 178,116 168,130 C 169,146 167,152 157,153 C 158,158 150,162 134,158 C 124,155 116,148 110,140 Z" fill="#ffffff" />
+          <path d="M 100,96 C 110,111 114,122 108,133 C 104,138 96,138 92,133 C 86,122 90,111 100,96 Z" fill="#FCD116" />
+        </svg>
+      `;
+    }
+
+    function renderErapor3DLogo() {
+      const box = document.getElementById('login-erapor-logo-box');
+      if (!box) return;
+      if (db?.customAssets?.eraporLogo) {
+        box.innerHTML = `<img src="${db.customAssets.eraporLogo}" alt="Logo e-Rapor" style="width:76px; height:76px; object-fit:contain; filter:drop-shadow(0 4px 8px rgba(0,0,0,0.25));" />`;
+        return;
+      }
+      box.innerHTML = `
+        <svg viewBox="0 0 120 120" width="76" height="76" style="filter:drop-shadow(0 5px 10px rgba(0,0,0,0.22));">
+          <defs>
+            <linearGradient id="erGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ef4444" />
+              <stop offset="55%" stop-color="#991b1b" />
+              <stop offset="100%" stop-color="#450a0a" />
+            </linearGradient>
+          </defs>
+          <rect x="18" y="16" width="84" height="88" rx="18" fill="url(#erGrad)" stroke="#ffffff" stroke-width="4" />
+          <path d="M 38,44 L 82,44 M 38,60 L 72,60 M 38,76 L 62,76" stroke="#fde047" stroke-width="6" stroke-linecap="round" />
+          <circle cx="84" cy="78" r="16" fill="#22c55e" stroke="#ffffff" stroke-width="3" />
+          <path d="M 77,78 L 82,83 L 91,73" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      `;
+    }
+
+    function renderSchoolCirclePhoto() {
+      const box = document.getElementById('login-school-circle-inner');
+      if (!box) return;
+      if (db?.customAssets?.schoolCirclePhoto) {
+        box.innerHTML = `<img src="${db.customAssets.schoolCirclePhoto}" alt="Foto Gedung Sekolah" />`;
+        return;
+      }
+      const sch = (db?.schoolsList || [])[0] || { nama: 'SEKOLAH DASAR' };
+      box.innerHTML = `
+        <svg viewBox="0 0 260 220" width="235" height="198">
+          <rect x="35" y="95" width="190" height="95" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
+          <polygon points="22,98 130,38 238,98" fill="#7b262f" />
+          <rect x="108" y="128" width="44" height="62" rx="4" fill="#5a1820" />
+          <rect x="52" y="116" width="36" height="32" rx="3" fill="#bae6fd" stroke="#64748b" stroke-width="1.5" />
+          <rect x="172" y="116" width="36" height="32" rx="3" fill="#bae6fd" stroke="#64748b" stroke-width="1.5" />
+          <rect x="75" y="72" width="110" height="20" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" />
+          <text x="130" y="85" text-anchor="middle" font-size="9.5" font-weight="800" fill="#78350f">SD NEGERI KURMER</text>
+        </svg>
+        <div style="font-size:11px; font-weight:800; color:#475569; padding:0 24px; margin-top:-6px;">${escapeHTML(sch.nama)}</div>
+      `;
+    }
+
+    function renderSchoolCornerLogo() {
+      const box = document.getElementById('login-school-corner-logo');
+      if (!box) return;
+      const inputHtml = `<input type="file" accept="image/*" class="hidden" onchange="handleDirectSchoolCornerLogo(event)" />`;
+      if (db?.customAssets?.schoolCornerLogo) {
+        box.innerHTML = `<img src="${db.customAssets.schoolCornerLogo}" style="width:100%; height:100%; object-fit:cover;" />${inputHtml}`;
+      } else {
+        box.innerHTML = `<span style="font-size:15px;">🏫</span>${inputHtml}`;
+      }
+    }
+
+    function readImageCompressed(file, maxW, callback) {
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, maxW / img.width);
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          callback(canvas.toDataURL('image/jpeg', 0.84));
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleDirectTwhLogo(e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      readImageCompressed(f, 240, dataUrl => {
+        db.customAssets.twhLogo = dataUrl;
+        saveDB();
+        renderTwhLogo();
+        showToast('Logo Tut Wuri Handayani diperbarui!');
+      });
+    }
+
+    function handleDirectLogoPhoto(e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      readImageCompressed(f, 280, dataUrl => {
+        db.customAssets.eraporLogo = dataUrl;
+        saveDB();
+        renderErapor3DLogo();
+        showToast('Logo e-Rapor SD diperbarui!');
+      });
+    }
+
+    function handleDirectSchoolPhoto(e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      readImageCompressed(f, 680, dataUrl => {
+        db.customAssets.schoolCirclePhoto = dataUrl;
+        saveDB();
+        renderSchoolCirclePhoto();
+        showToast('Foto gedung sekolah pada halaman login diperbarui!');
+      });
+    }
+
+    function handleDirectSchoolCornerLogo(e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      readImageCompressed(f, 180, dataUrl => {
+        db.customAssets.schoolCornerLogo = dataUrl;
+        saveDB();
+        renderSchoolCornerLogo();
+        showToast('Logo sudut sekolah diperbarui!');
+      });
+    }
+
+    function renderLoginSchoolDropdown() {
+      const sel = document.getElementById('login-school');
+      if (!sel || !db) return;
+      sel.innerHTML = (db.schoolsList || []).map(s =>
+        `<option value="${escapeHTML(s.npsn)}" ${s.npsn === db.activeSchoolNpsn ? 'selected' : ''}>${escapeHTML(s.nama)} (${escapeHTML(s.npsn)})</option>`
+      ).join('');
+    }
+
+    function handleLoginSchoolChange(npsn) {
+      db.activeSchoolNpsn = npsn;
+      saveDB();
+      renderSchoolCirclePhoto();
+    }
+
+    // =========================================================================
+    // LOGIN, RESET PASSWORD, GERBANG RAHASIA PENGEMBANG & RADAR ONLINE
+    // =========================================================================
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const errBox = document.getElementById('login-error-box');
+      errBox.classList.add('hidden');
+
+      const uname = document.getElementById('login-username').value.trim();
+      const pass = document.getElementById('login-password').value;
+      const selectedNpsn = document.getElementById('login-school').value;
+      const selectedSem = document.getElementById('login-semester').value;
+
+      const devInfo = getDeviceFingerprint();
+      const isBlacklisted = (db.blacklist || []).some(b =>
+        b.deviceId === devInfo.deviceId || (b.username && b.username.toLowerCase() === uname.toLowerCase())
+      );
+      if (isBlacklisted) {
+        errBox.innerHTML = `⛔ AKSES DIBLOKIR PERMANEN OLEH PENGEMBANG!<br/>Perangkat (${escapeHTML(devInfo.deviceId)}) atau akun ini telah masuk Daftar Hitam Pengembang Abdul Patah Haris, S.Pd.I, Gr.`;
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      // Cek apakah login sebagai Pengembang Utama
+      if (uname.toLowerCase() === db.developer.username.toLowerCase() && pass === db.developer.password) {
+        db.activeSchoolNpsn = selectedNpsn;
+        db.activePeriod = selectedSem;
+        currentSession = { isDev: true, loginAt: new Date().toISOString() };
+        localStorage.setItem(SESSION_KEY, JSON.stringify(currentSession));
+        saveDB();
+        broadcastPresenceHeartbeat();
+        enterWorkspace();
+        showToast('Selamat datang, Pengembang Utama Abdul Patah Haris, S.Pd.I, Gr!');
+        return;
+      }
+
+      // Cek akun guru terdaftar
+      const user = (db.users || []).find(u => u.username.toLowerCase() === uname.toLowerCase());
+      if (!user || user.password !== pass) {
+        errBox.textContent = 'Username atau Kata Sandi salah. Periksa kembali kredensial resmi Anda dari Pengembang.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      if (!user.approved) {
+        errBox.textContent = 'Akun guru Anda belum diaktifkan / sedang dinonaktifkan oleh Pengembang (Abdul Patah Haris, S.Pd.I, Gr).';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      if (String(user.npsn).trim() !== String(selectedNpsn).trim()) {
+        const trueSch = (db.schoolsList || []).find(s => s.npsn === user.npsn);
+        errBox.innerHTML = `⚠️ Sekolah tidak sesuai! Akun <strong>${escapeHTML(user.fullName)}</strong> hanya terdaftar untuk <strong>${escapeHTML(trueSch ? trueSch.nama : user.npsn)}</strong>.`;
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      db.activeSchoolNpsn = user.npsn;
+      db.activePeriod = selectedSem;
+      currentSession = { isDev: false, userId: user.id, loginAt: new Date().toISOString() };
+      localStorage.setItem(SESSION_KEY, JSON.stringify(currentSession));
+      saveDB();
+      broadcastPresenceHeartbeat();
+      enterWorkspace();
+      showToast(`Berhasil masuk sebagai ${user.fullName}`);
+    }
+
+    function openSecretDevGate() {
+      const box = document.getElementById('global-modal-box');
+      box.innerHTML = `
+        <div class="modal-head">
+          <h3>🔐 Gerbang Rahasia Pengembang Utama</h3>
+          <button type="button" class="modal-close" onclick="closeModal()">✕</button>
+        </div>
+        <form onsubmit="verifySecretDevGate(event)" style="display:flex; flex-direction:column; gap:12px;">
+          <p style="font-size:12px; color:#374151;">Masukkan Kunci Master Pengembang <strong>Abdul Patah Haris, S.Pd.I, Gr</strong> untuk langsung membuka Ruang Rahasia Pengembang:</p>
+          <div class="form-group">
+            <label>Kunci Master Pengembang</label>
+            <input type="password" id="dev-master-input" class="form-control" placeholder="Masukkan kunci master (bawaan: HARIS2025)" required />
+          </div>
+          <div style="display:flex; justify-content:flex-end; gap:8px;">
+            <button type="button" class="btn btn-slate" onclick="closeModal()">Batal</button>
+            <button type="submit" class="btn btn-maroon">🔓 Masuk Ruang Pengembang</button>
+          </div>
+        </form>
+      `;
+      document.getElementById('global-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('dev-master-input')?.focus(), 50);
+    }
+
+    function verifySecretDevGate(e) {
+      e.preventDefault();
+      const key = document.getElementById('dev-master-input').value.trim();
+      if (key !== db.developer.masterKey && key !== db.developer.password) {
+        showToast('Kunci Master Pengembang tidak valid!', 'err');
+        return;
+      }
+      const selectedNpsn = document.getElementById('login-school')?.value || db.schoolsList[0]?.npsn;
+      const selectedSem = document.getElementById('login-semester')?.value || db.activePeriod;
+      db.activeSchoolNpsn = selectedNpsn;
+      db.activePeriod = selectedSem;
+      currentSession = { isDev: true, loginAt: new Date().toISOString() };
+      localStorage.setItem(SESSION_KEY, JSON.stringify(currentSession));
+      saveDB();
+      closeModal();
+      broadcastPresenceHeartbeat();
+      enterWorkspace();
+      switchTab('otorisasi');
+      showToast('Akses Pengembang Utama diaktifkan!');
+    }
+
+    function openPanduanModal() {
+      const box = document.getElementById('global-modal-box');
+      box.innerHTML = `
+        <div class="modal-head">
+          <h3>📖 Panduan Singkat Aplikasi e-Rapor SD 2025.1</h3>
+          <button type="button" class="modal-close" onclick="closeModal()">✕</button>
+        </div>
+        <div style="font-size:12.5px; color:#374151; line-height:1.65; display:flex; flex-direction:column; gap:10px;">
+          <p><strong>1. Akun Bawaan Percobaan:</strong><br/>
+          • Guru Kelas IV: Username <code>guru4</code> | Password <code>123</code><br/>
+          • Pengembang Utama: Username <code>harisdev</code> | Password <code>123</code> (atau tekan <code>Ctrl + Shift + H</code>)</p>
+          <p><strong>2. Alur Pengolahan Rapor Kurikulum Merdeka:</strong><br/>
+          Masuk → Cek Data Sekolah &amp; Guru → Kelola Data Murid (Manual / Impor Excel <code>.xlsx</code>) → Kelola Tujuan Pembelajaran (TP) → Input Nilai &amp; Centang TP Tercapai/Bimbingan → Cetak Rapor A4 &amp; Leger.</p>
+          <p><strong>3. Isolasi Data Aman:</strong><br/>
+          Seluruh data terisolasi otomatis berdasarkan <strong>NPSN Sekolah + Tahun Pelajaran + Kelas</strong>.</p>
+        </div>
+      `;
+      document.getElementById('global-modal').classList.remove('hidden');
+    }
+
+    function openResetPasswordModal() {
+      const box = document.getElementById('global-modal-box');
+      box.innerHTML = `
+        <div class="modal-head">
+          <h3>🔑 Permintaan Reset Password Akun Guru</h3>
+          <button type="button" class="modal-close" onclick="closeModal()">✕</button>
+        </div>
+        <div style="font-size:12.5px; color:#374151; line-height:1.65;">
+          Demi menjaga keamanan dan penguncian identitas guru penandatangan rapor resmi, pengaturan ulang kata sandi dilakukan langsung melalui <strong>Ruang Rahasia Pengembang</strong> oleh:<br/><br/>
+          <div style="background:#fff1f2; border:1px solid #fecdd3; padding:10px 12px; border-radius:8px; color:#7b262f;">
+            <strong>Abdul Patah Haris, S.Pd.I, Gr</strong><br/>
+            Pengembang Tunggal Aplikasi e-Rapor SD Versi 2025.1
+          </div>
+        </div>
+      `;
+      document.getElementById('global-modal').classList.remove('hidden');
+    }
+
+    function logoutApp() {
+      removeOwnPresence();
+      currentSession = null;
+      localStorage.removeItem(SESSION_KEY);
+      document.getElementById('app-workspace').classList.add('hidden');
+      document.getElementById('login-screen').classList.remove('hidden');
+      showToast('Anda telah keluar dari sesi aplikasi.');
+    }
+
+    // Radar Pengguna Online Real-Time
+    function initRealtimeRadarSync() {
+      try {
+        if ('BroadcastChannel' in window) {
+          presenceChannel = new BroadcastChannel('erapor_sd_radar_channel');
+          presenceChannel.onmessage = () => {
+            if (currentTab === 'otorisasi') switchTab('otorisasi');
+          };
+        }
+      } catch (e) {}
+      if (presenceTimer) clearInterval(presenceTimer);
+      presenceTimer = setInterval(() => {
+        if (currentSession) broadcastPresenceHeartbeat();
+      }, 6000);
+    }
+
+    function broadcastPresenceHeartbeat() {
+      const usr = getActiveUser();
+      if (!usr) return;
+      const dev = getDeviceFingerprint();
+      const sch = getActiveSchoolMerged();
+      let list = [];
+      try {
+        list = JSON.parse(localStorage.getItem(PRESENCE_KEY) || '[]');
+      } catch (e) { list = []; }
+
+      const now = Date.now();
+      list = list.filter(item => now - item.lastSeen < 25000 && item.deviceId !== dev.deviceId);
+      list.push({
+        deviceId: dev.deviceId,
+        osLabel: dev.osLabel,
+        username: usr.username,
+        fullName: usr.fullName,
+        schoolName: sch.nama,
+        npsn: sch.npsn,
+        kelas: sch.kelas,
+        isDev: !!usr.isDev,
+        lastSeen: now
+      });
+      localStorage.setItem(PRESENCE_KEY, JSON.stringify(list));
+      if (presenceChannel) presenceChannel.postMessage({ type: 'ping' });
+    }
+
+    function removeOwnPresence() {
+      const dev = getDeviceFingerprint();
+      try {
+        let list = JSON.parse(localStorage.getItem(PRESENCE_KEY) || '[]');
+        list = list.filter(item => item.deviceId !== dev.deviceId);
+        localStorage.setItem(PRESENCE_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function getActiveOnlineUsers() {
+      try {
+        const list = JSON.parse(localStorage.getItem(PRESENCE_KEY) || '[]');
+        const now = Date.now();
+        return list.filter(item => now - item.lastSeen < 25000);
+      } catch (e) { return []; }
+    }
+
+    // =========================================================================
+    // UTILITAS BACA & TULIS FILE MICROSOFT EXCEL (.XLSX / .XLS / .CSV)
+    // =========================================================================
+    function downloadExcelFile(filename, rowsAoA, sheetName = 'Sheet1', colWidths = []) {
+      if (typeof XLSX === 'undefined') {
+        showToast('Pustaka Excel (SheetJS) belum termuat. Periksa koneksi internet Anda.', 'err');
+        return;
+      }
+      const wb = XLSX.utils.book_new();
+      const ws = XLSX.utils.aoa_to_sheet(rowsAoA);
+
+      // Paksa format teks (@) pada seluruh sel agar NIS/NISN tidak menjadi notasi ilmiah
+      const range = XLSX.utils.decode_range(ws['!ref'] || 'A1');
+      for (let R = range.s.r; R <= range.e.r; ++R) {
+        for (let C = range.s.c; C <= range.e.c; ++C) {
+          const cellRef = XLSX.utils.encode_cell({ r: R, c: C });
+          const cell = ws[cellRef];
+          if (cell && typeof cell.v === 'string') {
+            cell.t = 's';
+            cell.z = '@';
+          }
+        }
+      }
+
+      if (colWidths.length) {
+        ws['!cols'] = colWidths.map(w => ({ wch: w }));
+      }
+      XLSX.utils.book_append_sheet(wb, ws, sheetName);
+      XLSX.writeFile(wb, filename);
+    }
+
+    function parseSpreadsheetFile(file, callback) {
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          if (typeof XLSX !== 'undefined') {
+            const data = new Uint8Array(ev.target.result);
+            const wb = XLSX.read(data, { type: 'array' });
+            const firstSheet = wb.Sheets[wb.SheetNames[0]];
+            const rows = XLSX.utils.sheet_to_json(firstSheet, { header: 1, raw: false, defval: '' });
+            callback(rows);
+          } else {
+            const text = new TextDecoder('utf-8').decode(ev.target.result);
+            const rows = text.split(/\r?\n/).map(line => line.split(/[,;]/));
+            callback(rows);
+          }
+        } catch (err) {
+          showToast('Gagal membaca file Excel/CSV. Pastikan format file valid.', 'err');
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    // =========================================================================
+    // NAVIGASI WORKSPACE & ROUTING TAB
+    // =========================================================================
+    function enterWorkspace() {
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('app-workspace').classList.remove('hidden');
+
+      const usr = getActiveUser();
+      const sch = getActiveSchoolMerged();
+      ensureActiveWorkspace();
+
+      document.getElementById('sb-school-name').textContent = `${sch.nama} (${sch.npsn})`;
+      document.getElementById('sb-user-name').textContent = usr.fullName;
+      document.getElementById('sb-user-role').textContent = `${usr.roleLabel || 'Wali Kelas'} • ${sch.kelas}`;
+
+      const devNav = document.getElementById('dev-only-nav');
+      if (usr.isDev) devNav.classList.remove('hidden');
+      else devNav.classList.add('hidden');
+
+      const topSel = document.getElementById('topbar-period-select');
+      if (topSel) topSel.value = db.activePeriod;
+
+      switchTab(currentTab || 'dashboard');
+    }
+
+    function switchTab(tabId) {
+      const usr = getActiveUser();
+      if (!usr) return;
+      if (tabId === 'otorisasi' && !usr.isDev) {
+        tabId = 'dashboard';
+      }
+      currentTab = tabId;
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+
+      const sch = getActiveSchoolMerged();
+      const titles = {
+        dashboard: ['Dashboard Utama', `${sch.nama} (NPSN: ${sch.npsn}) • ${sch.kelas} • ${db.activePeriod}`],
+        otorisasi: ['Ruang Rahasia Pengembang', 'Otoritas Penuh Abdul Patah Haris, S.Pd.I, Gr'],
+        foto_logo: ['Data Sekolah & Guru (Terkunci)', `Identitas Penandatangan Rapor • ${sch.nama}`],
+        siswa: ['Data Murid', `${sch.nama} • ${sch.kelas} • ${db.activePeriod}`],
+        tp: ['Tujuan Pembelajaran (TP)', `Kurikulum Merdeka • ${sch.kelas} (${sch.fase})`],
+        nilai: ['Input Nilai & Capaian Kompetensi', `${sch.nama} • ${sch.kelas} • ${db.activePeriod}`],
+        cetak: ['Cetak Rapor A4 Resmi', `Format Resmi Kemendikdasmen • ${sch.kelas}`],
+        leger: ['Cetak Leger Nilai Kelas (A4 Landscape)', `${sch.nama} • ${sch.kelas}`],
+        kolaborasi: ['Arsip Lintas Tahun & Gabung Multi-Guru', `Isolasi NPSN: ${sch.npsn}`],
+        panduan: ['Panduan & Lisensi Pengembang', 'e-Rapor SD Versi 2025.1']
+      };
+
+      const [h, sub] = titles[tabId] || ['e-Rapor SD', ''];
+      document.getElementById('top-heading').textContent = h;
+      document.getElementById('top-sub').textContent = sub;
+
+      if (tabId === 'leger') document.body.classList.add('print-landscape-mode');
+      else document.body.classList.remove('print-landscape-mode');
+
+      const container = document.getElementById('tab-content');
+      if (tabId === 'dashboard') container.innerHTML = renderDashboardTab();
+      else if (tabId === 'otorisasi') container.innerHTML = renderOtorisasiTab();
+      else if (tabId === 'foto_logo') container.innerHTML = renderDataSekolahTab();
+      else if (tabId === 'siswa') container.innerHTML = renderSiswaTab();
+      else if (tabId === 'tp') container.innerHTML = renderTujuanPembelajaranTab();
+      else if (tabId === 'nilai') container.innerHTML = renderNilaiTab();
+      else if (tabId === 'cetak') container.innerHTML = renderCetakTab();
+      else if (tabId === 'leger') container.innerHTML = renderLegerTab();
+      else if (tabId === 'kolaborasi') container.innerHTML = renderKolaborasiTab();
+      else if (tabId === 'panduan') container.innerHTML = renderPanduanTab();
+
+      document.getElementById('app-sidebar').classList.remove('open');
+    }
+
+    // =========================================================================
+    // TAB 1: DASHBOARD UTAMA
+    // =========================================================================
+    function renderDashboardTab() {
+      const usr = getActiveUser();
+      const sch = getActiveSchoolMerged();
+      const ws = ensureActiveWorkspace();
+      const stuCount = (ws.students || []).length;
+      const tpCount = (ws.tps || []).length;
+      const gradeEntries = Object.keys(ws.grades || {}).length;
+      const targetGrades = stuCount * db.subjects.length;
+
+      return `
+        <div class="hero-banner">
+          <div>
+            <h2>Selamat Datang, ${escapeHTML(usr.fullName)}</h2>
+            <p>${escapeHTML(sch.nama)} (NPSN: ${escapeHTML(sch.npsn)}) • <strong>${escapeHTML(sch.kelas)}</strong> (${escapeHTML(sch.fase)}) • Periode: <strong>${escapeHTML(db.activePeriod)}</strong></p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" class="btn btn-green" onclick="switchTab('siswa')">👨‍🎓 Kelola Data Murid</button>
+            <button type="button" class="btn btn-amber" onclick="switchTab('nilai')">📝 Input Nilai Rapor</button>
+            <button type="button" class="btn btn-blue" onclick="switchTab('cetak')">🖨️ Cetak Rapor A4</button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="s-label">Total Murid di Kelas Ini</div>
+            <div class="s-val">${stuCount}</div>
+            <div class="s-sub">Terisolasi khusus ${escapeHTML(sch.kelas)}</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-label">Tujuan Pembelajaran (TP)</div>
+            <div class="s-val">${tpCount}</div>
+            <div class="s-sub">Tersebar di 9 Mata Pelajaran</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-label">Capaian Input Nilai</div>
+            <div class="s-val">${gradeEntries} / ${targetGrades}</div>
+            <div class="s-sub">Entri nilai &amp; deskripsi capaian</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-label">Wali Kelas Penandatangan</div>
+            <div class="s-val" style="font-size:14.5px; margin-top:8px;">${escapeHTML(sch.walikelas)}</div>
+            <div class="s-sub">NIP. ${escapeHTML(sch.nipWalikelas)}</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>📌 Ringkasan Identitas Satuan Pendidikan &amp; Pengesahan Rapor</h3>
+            <span class="badge-pill badge-ok">✓ Isolasi Data NPSN + Tahun + Kelas Aktif</span>
+          </div>
+          <div class="table-wrap">
+            <table class="ui-table">
+              <tbody>
+                <tr><td style="width:220px; font-weight:700;">Nama Satuan Pendidikan</td><td><strong>${escapeHTML(sch.nama)}</strong> (NPSN: ${escapeHTML(sch.npsn)})</td></tr>
+                <tr><td style="font-weight:700;">Alamat Sekolah</td><td>${escapeHTML(sch.alamat)}, Desa ${escapeHTML(sch.desa)}, Kec. ${escapeHTML(sch.kecamatan)}, ${escapeHTML(sch.kabupaten)}, ${escapeHTML(sch.provinsi)}</td></tr>
+                <tr><td style="font-weight:700;">Kepala Sekolah</td><td><strong>${escapeHTML(sch.kepsek)}</strong> (NIP. ${escapeHTML(sch.nipKepsek)})</td></tr>
+                <tr><td style="font-weight:700;">Wali Kelas / Guru Terkunci</td><td><strong>${escapeHTML(sch.walikelas)}</strong> (NIP. ${escapeHTML(sch.nipWalikelas)})</td></tr>
+                <tr><td style="font-weight:700;">Tempat &amp; Tanggal Rapor</td><td>${escapeHTML(sch.tanggalRapor)}</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // TAB 2: RUANG RAHASIA PENGEMBANG (Abdul Patah Haris, S.Pd.I, Gr)
+    // =========================================================================
+    function renderOtorisasiTab() {
+      const onlineList = getActiveOnlineUsers();
+      const schoolsRows = (db.schoolsList || []).map((s, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td><strong>${escapeHTML(s.npsn)}</strong></td>
+          <td><strong>${escapeHTML(s.nama)}</strong><div style="font-size:11px; color:#6b7280;">${escapeHTML(s.alamat)}, ${escapeHTML(s.kabupaten)}</div></td>
+          <td>${escapeHTML(s.kepsek)}<div style="font-size:11px; color:#6b7280;">NIP. ${escapeHTML(s.nipKepsek)}</div></td>
+          <td style="white-space:nowrap;">
+            <button type="button" class="btn btn-sm btn-slate" onclick="openDevSchoolModal('${s.npsn}')">Edit</button>
+            ${db.schoolsList.length > 1 ? `<button type="button" class="btn btn-sm btn-red" onclick="deleteDevSchool('${s.npsn}')">Hapus</button>` : ''}
+          </td>
+        </tr>
+      `).join('');
+
+      const usersRows = (db.users || []).map((u, idx) => {
+        const schObj = (db.schoolsList || []).find(s => s.npsn === u.npsn);
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td>
+              <strong>${escapeHTML(u.fullName)}</strong>
+              <div style="font-size:11px; color:#6b7280;">NIP: ${escapeHTML(u.nip || '-')} • ${escapeHTML(u.kelas)} (${escapeHTML(u.fase)})</div>
+            </td>
+            <td>
+              <span class="cred-chip">${escapeHTML(u.username)}</span>
+              <span class="cred-chip pass">${escapeHTML(u.password)}</span>
+            </td>
+            <td>
+              <strong>${escapeHTML(schObj ? schObj.nama : u.npsn)}</strong>
+              <div style="font-size:11px; color:#6b7280;">NPSN: ${escapeHTML(u.npsn)}</div>
+            </td>
+            <td>
+              ${u.approved
+                ? `<span class="badge-pill badge-ok">✓ Aktif</span>`
+                : `<span class="badge-pill badge-no">✕ Nonaktif</span>`}
+            </td>
+            <td style="white-space:nowrap;">
+              <button type="button" class="btn btn-sm btn-slate" onclick="openDevUserModal('${u.id}')">Edit</button>
+              <button type="button" class="btn btn-sm ${u.approved ? 'btn-amber' : 'btn-green'}" onclick="toggleDevUserApproval('${u.id}')">
+                ${u.approved ? 'Nonaktifkan' : 'Aktifkan'}
+              </button>
+              <button type="button" class="btn btn-sm btn-red" onclick="blockUserPermanently('${u.id}')">Blokir Permanen</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      const onlineRows = onlineList.map((o, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td><strong>${escapeHTML(o.fullName)}</strong> (${escapeHTML(o.username)})</td>
+          <td>${escapeHTML(o.schoolName)} (${escapeHTML(o.npsn)})</td>
+          <td><code>${escapeHTML(o.deviceId)}</code> • ${escapeHTML(o.osLabel)}</td>
+          <td><span class="badge-pill badge-ok">● Online</span></td>
+        </tr>
+      `).join('');
+
+      const blacklistRows = (db.blacklist || []).map((b, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td><code>${escapeHTML(b.deviceId || '-')}</code></td>
+          <td><strong>${escapeHTML(b.username || '-')}</strong> (${escapeHTML(b.fullName || '-')})</td>
+          <td>${escapeHTML(b.reason || 'Diblokir oleh Pengembang')}</td>
+          <td><button type="button" class="btn btn-sm btn-green" onclick="removeFromBlacklist(${idx})">Cabut Blokir</button></td>
+        </tr>
+      `).join('');
+
+      return `
+        <div class="card" style="border-left:4px solid #d97706;">
+          <div class="card-header">
+            <div>
+              <h3>🔐 Ruang Rahasia Pengembang • Abdul Patah Haris, S.Pd.I, Gr</h3>
+              <p style="font-size:11.5px; color:#6b7280;">Kendali penuh pendaftaran Sekolah Baku (NPSN), Akun Guru Terkunci, Radar Pengguna Online, dan Daftar Hitam Permanen.</p>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn btn-maroon" onclick="openDevSchoolModal()">+ Tambah Sekolah Baku (NPSN)</button>
+              <button type="button" class="btn btn-blue" onclick="openDevUserModal()">+ Tambah Akun Guru Terkunci</button>
+            </div>
+          </div>
+
+          <h4 style="font-size:13px; font-weight:800; margin-bottom:8px; color:#1f2937;">📡 Radar Pengguna Online Real-Time</h4>
+          <div class="table-wrap" style="margin-bottom:18px;">
+            <table class="ui-table">
+              <thead><tr><th>No</th><th>Nama Pengguna</th><th>Sekolah &amp; NPSN</th><th>Perangkat</th><th>Status</th></tr></thead>
+              <tbody>${onlineRows || '<tr><td colspan="5" style="text-align:center; color:#6b7280;">Belum ada sesi lain yang terdeteksi aktif.</td></tr>'}</tbody>
+            </table>
+          </div>
+
+          <h4 style="font-size:13px; font-weight:800; margin-bottom:8px; color:#1f2937;">🏫 Daftar Satuan Pendidikan Baku (Terisolasi per NPSN)</h4>
+          <div class="table-wrap" style="margin-bottom:18px;">
+            <table class="ui-table">
+              <thead><tr><th>No</th><th>NPSN</th><th>Nama Sekolah &amp; Alamat</th><th>Kepala Sekolah</th><th>Aksi</th></tr></thead>
+              <tbody>${schoolsRows}</tbody>
+            </table>
+          </div>
+
+          <h4 style="font-size:13px; font-weight:800; margin-bottom:8px; color:#1f2937;">👩‍🏫 Daftar Akun Guru Terkunci (1 Akun = 1 Guru + 1 Kelas + 1 NPSN)</h4>
+          <div class="table-wrap" style="margin-bottom:18px;">
+            <table class="ui-table">
+              <thead><tr><th>No</th><th>Identitas Guru &amp; Kelas</th><th>Username &amp; Password</th><th>Sekolah Terikat</th><th>Status</th><th>Aksi</th></tr></thead>
+              <tbody>${usersRows}</tbody>
+            </table>
+          </div>
+
+          ${(db.blacklist || []).length > 0 ? `
+            <h4 style="font-size:13px; font-weight:800; margin-bottom:8px; color:#991b1b;">⛔ Daftar Hitam (Blacklist) Perangkat &amp; Akun Diblokir Permanen</h4>
+            <div class="table-wrap">
+              <table class="ui-table">
+                <thead><tr><th>No</th><th>ID Perangkat</th><th>Akun</th><th>Keterangan</th><th>Aksi</th></tr></thead>
+                <tbody>${blacklistRows}</tbody>
+              </table>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function openDevSchoolModal(npsn = null) {
+      const s = npsn ? (db.schoolsList || []).find(x => x.npsn === npsn) : null;
+      const box = document.getElementById('global-modal-box');
+      box.innerHTML = `
+        <div class="modal-head">
+          <h3>${s ? 'Edit Sekolah Baku' : 'Tambah Sekolah Baku Baru'}</h3>
+          <button type="button" class="modal-close" onclick="closeModal()">✕</button>
+        </div>
+        <form onsubmit="saveDevSchoolForm(event, '${s ? s.npsn : ''}')" class="form-grid">
+          <div class="form-group">
+            <label>NPSN Sekolah *</label>
+            <input type="text" id="ds-npsn" class="form-control" required ${s ? 'readonly' : ''} value="${s ? escapeHTML(s.npsn) : ''}" placeholder="10209999" />
+          </div>
+          <div class="form-group">
+            <label>Nama Sekolah *</label>
+            <input type="text" id="ds-nama" class="form-control" required value="${s ? escapeHTML(s.nama) : ''}" placeholder="UPTD SD NEGERI ..." />
+          </div>
+          <div class="form-group full">
+            <label>Alamat Sekolah</label>
+            <input type="text" id="ds-alamat" class="form-control" value="${s ? escapeHTML(s.alamat) : 'Jl. Pendidikan No. 1'}" />
+          </div>
+          <div class="form-group">
+            <label>Desa / Kelurahan</label>
+            <input type="text" id="ds-desa" class="form-control" value="${s ? escapeHTML(s.desa) : 'Melati Kebun'}" />
+          </div>
+          <div class="form-group">
+            <label>Kecamatan</label>
+            <input type="text" id="ds-kec" class="form-control" value="${s ? escapeHTML(s.kecamatan) : 'Perbaungan'}" />
+          </div>
+          <div class="form-group">
+            <label>Kabupaten / Kota</label>
+            <input type="text" id="ds-kab" class="form-control" value="${s ? escapeHTML(s.kabupaten) : 'Kabupaten Serdang Bedagai'}" />
+          </div>
+          <div class="form-group">
+            <label>Provinsi</label>
+            <input type="text" id="ds-prov" class="form-control" value="${s ? escapeHTML(s.provinsi) : 'Sumatera Utara'}" />
+          </div>
+          <div class="form-group">
+            <label>Nama Kepala Sekolah</label>
+            <input type="text" id="ds-kepsek" class="form-control" value="${s ? escapeHTML(s.kepsek) : ''}" />
+          </div>
+          <div class="form-group">
+            <label>NIP Kepala Sekolah</label>
+            <input type="text" id="ds-nipkepsek" class="form-control" value="${s ? escapeHTML(s.nipKepsek) : '-'}" />
+          </div>
+          <div class="form-group full" style="flex-direction:row; justify-content:flex-end; gap:8px;">
+            <button type="button" class="btn btn-slate" onclick="closeModal()">Batal</button>
+            <button type="submit" class="btn btn-maroon">💾 Simpan Sekolah</button>
+          </div>
+        </form>
+      `;
+      document.getElementById('global-modal').classList.remove('hidden');
+    }
+
+    function saveDevSchoolForm(e, editNpsn) {
+      e.preventDefault();
+      const npsn = document.getElementById('ds-npsn').value.trim();
+      const obj = {
+        npsn,
+        nama: document.getElementById('ds-nama').value.trim().toUpperCase(),
+        alamat: document.getElementById('ds-alamat').value.trim(),
+        desa: document.getElementById('ds-desa').value.trim(),
+        kecamatan: document.getElementById('ds-kec').value.trim(),
+        kabupaten: document.getElementById('ds-kab').value.trim(),
+        provinsi: document.getElementById('ds-prov').value.trim(),
+        kelas: 'Kelas IV (Empat)',
+        fase: 'Fase B',
+        kepsek: normalizeAcademicTitle(document.getElementById('ds-kepsek').value.trim()),
+        nipKepsek: document.getElementById('ds-nipkepsek').value.trim(),
+        walikelas: 'Wali Kelas',
+        nipWalikelas: '-',
+        tanggalRapor: 'Perbaungan, 20 Juni 2026'
+      };
+      if (editNpsn) {
+        const idx = db.schoolsList.findIndex(x => x.npsn === editNpsn);
+        if (idx !== -1) Object.assign(db.schoolsList[idx], obj);
+      } else {
+        if (db.schoolsList.some(x => x.npsn === npsn)) {
+          showToast('NPSN sudah terdaftar!', 'err');
+          return;
+        }
+        db.schoolsList.push(obj);
+      }
+      saveDB();
+      renderLoginSchoolDropdown();
+      closeModal();
+      switchTab('otorisasi');
+      showToast('Data Sekolah Baku berhasil disimpan!');
+    }
+
+    function deleteDevSchool(npsn) {
+      db.schoolsList = db.schoolsList.filter(s => s.npsn !== npsn);
+      saveDB();
+      renderLoginSchoolDropdown();
+      switchTab('otorisasi');
+      showToast('Sekolah dihapus dari daftar.', 'warn');
+    }
+
+    function openDevUserModal(userId = null) {
+      const u = userId ? (db.users || []).find(x => x.id === userId) : null;
+      const schOpts = (db.schoolsList || []).map(s =>
+        `<option value="${escapeHTML(s.npsn)}" ${u && u.npsn === s.npsn ? 'selected' : ''}>${escapeHTML(s.nama)} (${escapeHTML(s.npsn)})</option>`
+      ).join('');
+      const kelasOpts = [
+        ['Kelas I (Satu)', 'Fase A'],
+        ['Kelas II (Dua)', 'Fase A'],
+        ['Kelas III (Tiga)', 'Fase B'],
+        ['Kelas IV (Empat)', 'Fase B'],
+        ['Kelas V (Lima)', 'Fase C'],
+        ['Kelas VI (Enam)', 'Fase C']
+      ].map(([k, f]) =>
+        `<option value="${k}|${f}" ${u && u.kelas === k ? 'selected' : ''}>${k} (${f})</option>`
+      ).join('');
+
+      const box = document.getElementById('global-modal-box');
+      box.innerHTML = `
+        <div class="modal-head">
+          <h3>${u ? 'Edit Akun Guru Terkunci' : 'Tambah Akun Guru Terkunci'}</h3>
+          <button type="button" class="modal-close" onclick="closeModal()">✕</button>
+        </div>
+        <form onsubmit="saveDevUserForm(event, '${u ? u.id : ''}')" class="form-grid">
+          <div class="form-group full">
+            <label>Sekolah Terikat (NPSN) *</label>
+            <select id="du-npsn" class="form-control">${schOpts}</select>
+          </div>
+          <div class="form-group">
+            <label>Username Login *</label>
+            <input type="text" id="du-user" class="form-control" required value="${u ? escapeHTML(u.username) : ''}" />
+          </div>
+          <div class="form-group">
+            <label>Password Login *</label>
+            <input type="text" id="du-pass" class="form-control" required value="${u ? escapeHTML(u.password) : '123'}" />
+          </div>
+          <div class="form-group full">
+            <label>Nama Lengkap Guru &amp; Gelar (Terkunci di Rapor) *</label>
+            <input type="text" id="du-nama" class="form-control" required value="${u ? escapeHTML(u.fullName) : ''}" placeholder="Contoh: Siti Rahmah, S.Pd." />
+          </div>
+          <div class="form-group">
+            <label>NIP / NUPTK Guru</label>
+            <input type="text" id="du-nip" class="form-control" value="${u ? escapeHTML(u.nip || '-') : '-'}" />
+          </div>
+          <div class="form-group">
+            <label>Kelas &amp; Fase Terikat *</label>
+            <select id="du-kelas" class="form-control">${kelasOpts}</select>
+          </div>
+          <div class="form-group full" style="flex-direction:row; justify-content:flex-end; gap:8px;">
+            <button type="button" class="btn btn-slate" onclick="closeModal()">Batal</button>
+            <button type="submit" class="btn btn-maroon">💾 Simpan Akun Guru</button>
+          </div>
+        </form>
+      `;
+      document.getElementById('global-modal').classList.remove('hidden');
+    }
+
+    function saveDevUserForm(e, editId) {
+      e.preventDefault();
+      const [kelas, fase] = document.getElementById('du-kelas').value.split('|');
+      const obj = {
+        id: editId || 'usr-' + Date.now(),
+        npsn: document.getElementById('du-npsn').value,
+        username: document.getElementById('du-user').value.trim(),
+        password: document.getElementById('du-pass').value.trim(),
+        fullName: normalizeAcademicTitle(document.getElementById('du-nama').value.trim()),
+        nip: document.getElementById('du-nip').value.trim() || '-',
+        kelas,
+        fase,
+        roleLabel: `Wali ${kelas}`,
+        approved: true,
+        lockedIdentity: true
+      };
+      if (editId) {
+        const idx = db.users.findIndex(x => x.id === editId);
+        if (idx !== -1) Object.assign(db.users[idx], obj);
+      } else {
+        db.users.push(obj);
+      }
+      saveDB();
+      closeModal();
+      switchTab('otorisasi');
+      showToast('Akun Guru Terkunci berhasil disimpan!');
+    }
+
+    function toggleDevUserApproval(userId) {
+      const u = (db.users || []).find(x => x.id === userId);
+      if (!u) return;
+      u.approved = !u.approved;
+      saveDB();
+      switchTab('otorisasi');
+      showToast(`Status akun ${u.fullName} diubah menjadi ${u.approved ? 'Aktif' : 'Nonaktif'}.`);
+    }
+
+    function blockUserPermanently(userId) {
+      const u = (db.users || []).find(x => x.id === userId);
+      if (!u) return;
+      u.approved = false;
+      db.blacklist.push({
+        username: u.username,
+        fullName: u.fullName,
+        reason: 'Diblokir permanen oleh Pengembang Abdul Patah Haris, S.Pd.I, Gr'
+      });
+      saveDB();
+      switchTab('otorisasi');
+      showToast(`Akun ${u.fullName} dimasukkan ke Daftar Hitam Permanen.`, 'err');
+    }
+
+    function removeFromBlacklist(idx) {
+      db.blacklist.splice(idx, 1);
+      saveDB();
+      switchTab('otorisasi');
+      showToast('Entri dihapus dari daftar hitam.');
+    }
+
+    // =========================================================================
+    // TAB 3: DATA SEKOLAH & GURU (TERKUNCI)
+    // =========================================================================
+    function renderDataSekolahTab() {
+      const sch = getActiveSchoolMerged();
+      return `
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>🏫 Data Sekolah &amp; Guru Penandatangan Rapor</h3>
+              <p style="font-size:11.5px; color:#6b7280;">Identitas pokok sekolah &amp; wali kelas dikunci oleh Pengembang untuk mencegah pemalsuan tanda tangan.</p>
+            </div>
+            <span class="badge-pill badge-warn">🔒 Identitas Utama Terkunci</span>
+          </div>
+          <form onsubmit="saveSchoolDatesAndAddress(event)" class="form-grid">
+            <div class="form-group">
+              <label>NPSN Sekolah (Terkunci)</label>
+              <input type="text" class="form-control" readonly style="background:#f3f4f6;" value="${escapeHTML(sch.npsn)}" />
+            </div>
+            <div class="form-group">
+              <label>Nama Satuan Pendidikan (Terkunci)</label>
+              <input type="text" class="form-control" readonly style="background:#f3f4f6; font-weight:700;" value="${escapeHTML(sch.nama)}" />
+            </div>
+            <div class="form-group">
+              <label>Kelas &amp; Fase Aktif (Terkunci)</label>
+              <input type="text" class="form-control" readonly style="background:#f3f4f6;" value="${escapeHTML(sch.kelas)} (${escapeHTML(sch.fase)})" />
+            </div>
+            <div class="form-group">
+              <label>Periode Tahun / Semester Aktif</label>
+              <input type="text" class="form-control" readonly style="background:#f3f4f6;" value="${escapeHTML(sch.semester)}" />
+            </div>
+            <div class="form-group">
+              <label>Nama Kepala Sekolah (Terkunci)</label>
+              <input type="text" class="form-control" readonly style="background:#f3f4f6; font-weight:700;" value="${escapeHTML(sch.kepsek)}" />
+            </div>
+            <div class="form-group">
+              <label>NIP Kepala Sekolah (Terkunci)</label>
+              <input type="text" class="form-control" readonly style="background:#f3f4f6;" value="${escapeHTML(sch.nipKepsek)}" />
+            </div>
+            <div class="form-group">
+              <label>Nama Wali Kelas (Terkunci)</label>
+              <input type="text" class="form-control" readonly style="background:#f3f4f6; font-weight:700;" value="${escapeHTML(sch.walikelas)}" />
+            </div>
+            <div class="form-group">
+              <label>NIP Wali Kelas (Terkunci)</label>
+              <input type="text" class="form-control" readonly style="background:#f3f4f6;" value="${escapeHTML(sch.nipWalikelas)}" />
+            </div>
+            <div class="form-group full">
+              <label>Tempat &amp; Tanggal Pembagian Rapor (Dapat Disesuaikan Wali Kelas) *</label>
+              <input type="text" id="sch-tgl-rapor" class="form-control" required value="${escapeHTML(sch.tanggalRapor)}" placeholder="Contoh: Perbaungan, 20 Juni 2026" />
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-maroon" style="width:fit-content;">💾 Simpan Tanggal Rapor</button>
+            </div>
+          </form>
+        </div>
+      `;
+    }
+
+    function saveSchoolDatesAndAddress(e) {
+      e.preventDefault();
+      const ws = ensureActiveWorkspace();
+      ws.schoolMeta.tanggalRapor = document.getElementById('sch-tgl-rapor').value.trim();
+      saveDB();
+      showToast('Tempat & tanggal pembagian rapor diperbarui!');
+    }
+
+    // =========================================================================
+    // TAB 4: DATA MURID (EDIT, HAPUS SATUAN, HAPUS MASSAL, KOSONGKAN, ANTI-DUPLIKAT)
     // =========================================================================
     function renderSiswaTab() {
       const sch = getActiveSchoolMerged();
@@ -2066,7 +3411,7 @@
       const box = document.getElementById('global-modal-box');
       box.innerHTML = `
         <div class="modal-head">
-          <h3>${s ? 'Edit Biodata Murid' : 'Tambah Murid Baru'}</h3>
+          <h3>${s ? '✏️ Edit Biodata Murid' : '+ Tambah Murid Baru'}</h3>
           <button type="button" class="modal-close" onclick="closeModal()">✕</button>
         </div>
         <form onsubmit="saveStudentForm(event, '${s ? s.id : ''}')" class="form-grid">
@@ -2188,7 +3533,42 @@
     }
 
     function downloadStudentsExcelTemplate() {
-    let pendingImportedStudentRows = null;
+      const sch = getActiveSchoolMerged();
+      const rows = [
+        ['NIS', 'NISN', 'NAMA_MURID', 'TEMPAT_TANGGAL_LAHIR', 'JENIS_KELAMIN', 'AGAMA', 'PENDIDIKAN_SEBELUMNYA', 'ALAMAT', 'NAMA_AYAH', 'PEKERJAAN_AYAH', 'NAMA_IBU', 'PEKERJAAN_IBU', 'WALI'],
+        ['6104', '3181891530', 'AHMAD FAUZAN', 'Perbaungan, 10 Mei 2016', 'Laki-laki', 'Islam', 'TK Negeri', sch.alamat, 'Budi Santoso', 'Wiraswasta', 'Siti Aminah', 'Ibu Rumah Tangga', '-'],
+        ['6105', '3181891531', 'AISYAH PUTRI', 'Sei Rampah, 18 Agustus 2016', 'Perempuan', 'Islam', 'PAUD Melati', sch.alamat, 'Hendra Wijaya', 'Karyawan Swasta', 'Nurul Hidayah', 'Guru', '-']
+      ];
+      downloadExcelFile(
+        `Templat_Data_Murid_${sch.npsn}.xlsx`,
+        rows,
+        'Templat_Murid',
+        [10, 15, 26, 26, 14, 12, 22, 28, 20, 18, 20, 18, 14]
+      );
+      showToast('Templat Excel Data Murid (.xlsx) berhasil diunduh!');
+    }
+
+    function exportStudentsExcel() {
+      const sch = getActiveSchoolMerged();
+      const ws = ensureActiveWorkspace();
+      const rows = [
+        ['NIS', 'NISN', 'NAMA_MURID', 'TEMPAT_TANGGAL_LAHIR', 'JENIS_KELAMIN', 'AGAMA', 'PENDIDIKAN_SEBELUMNYA', 'ALAMAT', 'NAMA_AYAH', 'PEKERJAAN_AYAH', 'NAMA_IBU', 'PEKERJAAN_IBU', 'WALI']
+      ];
+      (ws.students || []).forEach(s => {
+        rows.push([
+          s.nis, s.nisn, s.nama, s.ttl, s.jk, s.agama,
+          s.pendidikanSebelumnya || '', s.alamat || '',
+          s.ayah || '', s.pekerjaanAyah || '', s.ibu || '', s.pekerjaanIbu || '', s.wali || '-'
+        ]);
+      });
+      downloadExcelFile(
+        `Data_Murid_${sch.npsn}_${sch.kelas.replace(/\s+/g, '_')}.xlsx`,
+        rows,
+        'Data_Murid',
+        [10, 15, 28, 26, 14, 12, 22, 30, 20, 18, 20, 20, 14]
+      );
+      showToast('Data Murid berhasil diekspor ke file Excel (.xlsx)!');
+    }
 
     function importStudentsExcel(e) {
       const file = e.target.files[0];
@@ -2318,107 +3698,6 @@
           ? `Data kelas diganti bersih dengan ${added} murid baru dari Excel!`
           : `Impor selesai: ${added} murid baru ditambahkan, ${updated} diperbarui tanpa duplikat.`
       );
-    }
-
-    function exportStudentsExcel() {
-      const sch = getActiveSchoolMerged();
-      const ws = ensureActiveWorkspace();
-      const rows = [
-        ['NIS', 'NISN', 'NAMA_MURID', 'TEMPAT_TANGGAL_LAHIR', 'JENIS_KELAMIN', 'AGAMA', 'PENDIDIKAN_SEBELUMNYA', 'ALAMAT', 'NAMA_AYAH', 'PEKERJAAN_AYAH', 'NAMA_IBU', 'PEKERJAAN_IBU', 'WALI']
-      ];
-      (ws.students || []).forEach(s => {
-        rows.push([
-          s.nis, s.nisn, s.nama, s.ttl, s.jk, s.agama,
-          s.pendidikanSebelumnya || '', s.alamat || '',
-          s.ayah || '', s.pekerjaanAyah || '', s.ibu || '', s.pekerjaanIbu || '', s.wali || '-'
-        ]);
-      });
-      downloadExcelFile(
-        `Data_Murid_${sch.npsn}_${sch.kelas.replace(/\s+/g, '_')}.xlsx`,
-        rows,
-        'Data_Murid',
-        [10, 15, 28, 26, 14, 12, 22, 30, 20, 18, 20, 20, 14]
-      );
-      showToast('Data Murid berhasil diekspor ke file Excel (.xlsx)!');
-    }
-
-    function importStudentsExcel(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      parseSpreadsheetFile(file, parsed => {
-        if (!parsed || parsed.length < 2) {
-          showToast('File Excel/CSV kosong atau format baris header tidak sesuai.', 'err');
-          e.target.value = '';
-          return;
-        }
-        const ws = ensureActiveWorkspace();
-        const sch = getActiveSchoolMerged();
-
-        // Pemetaan kolom cerdas berdasarkan header baris pertama
-        const headers = parsed[0].map(h => h.toUpperCase().replace(/\s+/g, '_'));
-        const findCol = (keywords, fallbackIdx) => {
-          const found = headers.findIndex(h => keywords.some(k => h === k || h.includes(k)));
-          return found !== -1 ? found : fallbackIdx;
-        };
-
-        const idxNis = findCol(['NIS'], 0);
-        const idxNisn = findCol(['NISN'], 1);
-        const idxNama = findCol(['NAMA_MURID', 'NAMA_SISWA', 'NAMA'], 2);
-        const idxTtl = findCol(['TEMPAT_TANGGAL_LAHIR', 'TTL', 'LAHIR'], 3);
-        const idxJk = findCol(['JENIS_KELAMIN', 'JK', 'KELAMIN'], 4);
-        const idxAgama = findCol(['AGAMA'], 5);
-        const idxPend = findCol(['PENDIDIKAN', 'TK', 'ASAL'], 6);
-        const idxAlamat = findCol(['ALAMAT'], 7);
-        const idxAyah = findCol(['NAMA_AYAH', 'AYAH'], 8);
-        const idxPekAyah = findCol(['PEKERJAAN_AYAH'], 9);
-        const idxIbu = findCol(['NAMA_IBU', 'IBU'], 10);
-        const idxPekIbu = findCol(['PEKERJAAN_IBU'], 11);
-        const idxWali = findCol(['WALI'], 12);
-
-        let added = 0;
-        let updated = 0;
-
-        for (let i = 1; i < parsed.length; i++) {
-          const r = parsed[i];
-          const rawName = (r[idxNama] || '').trim();
-          if (!rawName || rawName.startsWith('PK')) continue;
-
-          const nis = (r[idxNis] || String(6000 + i)).trim();
-          const nisn = (r[idxNisn] || String(3181000000 + i)).trim();
-          const nama = rawName.toUpperCase();
-          const exist = ws.students.find(s => (nisn && s.nisn === nisn) || s.nama === nama);
-
-          const obj = {
-            id: exist ? exist.id : 'stu-' + Date.now() + '-' + i,
-            nis,
-            nisn,
-            nama,
-            kelas: sch.kelas,
-            ttl: (r[idxTtl] || 'Perbaungan, 01 Januari 2016').trim(),
-            jk: (r[idxJk] || 'Laki-laki').trim(),
-            agama: (r[idxAgama] || 'Islam').trim(),
-            pendidikanSebelumnya: (r[idxPend] || 'TK').trim(),
-            alamat: (r[idxAlamat] || sch.alamat).trim(),
-            ayah: (r[idxAyah] || '-').trim(),
-            pekerjaanAyah: (r[idxPekAyah] || '-').trim(),
-            ibu: (r[idxIbu] || '-').trim(),
-            pekerjaanIbu: (r[idxPekIbu] || '-').trim(),
-            wali: (r[idxWali] || '-').trim()
-          };
-          if (exist) {
-            Object.assign(exist, obj);
-            updated++;
-          } else {
-            ws.students.push(obj);
-            getStudentExtra(obj.id);
-            added++;
-          }
-        }
-        saveDB();
-        e.target.value = '';
-        switchTab('siswa');
-        showToast(`Impor Excel selesai: ${added} murid baru ditambahkan, ${updated} diperbarui.`);
-      });
     }
 
     // =========================================================================
@@ -3656,7 +4935,6 @@
         return `<div class="card"><p>Belum ada data murid untuk ditampilkan pada Leger Nilai.</p></div>`;
       }
 
-      // Hitung jumlah & rata-rata tiap murid untuk menentukan peringkat kelas
       const computed = ws.students.map(stu => {
         let total = 0;
         let count = 0;
