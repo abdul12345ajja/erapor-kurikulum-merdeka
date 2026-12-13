@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>e-Rapor SD Versi 2026 - Aplikasi Laporan Hasil Belajar Jenjang SD</title>
+  <title>e-Rapor SD Versi 2025.1 - Aplikasi Laporan Hasil Belajar Jenjang SD</title>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <style id="dynamic-print-page-style">
     @page {
@@ -77,7 +77,7 @@
     }
 
     /* =========================================================================
-       1. HALAMAN LOGIN (TAMPILAN LUAR)
+       1. HALAMAN LOGIN (TAMPILAN LUAR BERSIH TANPA BANNER SEKOLAH)
        ========================================================================= */
     #login-screen {
       display: flex;
@@ -91,30 +91,16 @@
     .top-maroon-bar {
       width: 100%;
       min-width: 980px;
-      height: 38px;
+      height: 36px;
       background-color: var(--maroon-header);
       border-bottom: 1px solid rgba(255, 255, 255, 0.18);
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-end;
       padding: 0 22px;
       gap: 18px;
       flex-shrink: 0;
       z-index: 10;
-    }
-
-    .top-bar-school-pill {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(253, 230, 138, 0.55);
-      border-radius: 5px;
-      padding: 3px 11px;
-      color: #fde68a;
-      font-size: 12px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      letter-spacing: 0.25px;
     }
 
     .top-bar-actions {
@@ -380,7 +366,7 @@
 
     .brand-bottom-zone {
       position: absolute;
-      top: 62%;
+      top: 63%;
       left: 0;
       right: 0;
       bottom: 0;
@@ -388,12 +374,12 @@
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      padding-top: 6px;
+      padding-top: 8px;
       text-align: center;
     }
 
     .erapor-version-text {
-      font-size: clamp(20px, 1.9vw, 26px);
+      font-size: clamp(22px, 2.05vw, 29px);
       font-weight: 900;
       color: #ffffff;
       -webkit-text-stroke: 1.5px var(--maroon-dark);
@@ -402,19 +388,6 @@
       line-height: 1.05;
       letter-spacing: 0.2px;
       user-select: none;
-    }
-
-    .login-school-badge-box {
-      margin-top: 10px;
-      background: #ffffff;
-      border: 2px solid #fde68a;
-      border-radius: 7px;
-      padding: 8px 12px;
-      color: #1f2937;
-      font-size: 11px;
-      line-height: 1.35;
-      width: 96%;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     }
 
     .mid-circle-col {
@@ -496,7 +469,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px 32px;
+      padding: 24px 32px;
       overflow: hidden;
     }
 
@@ -507,45 +480,12 @@
       max-width: 390px;
     }
 
-    .login-school-identity-card {
-      background: #ffffff;
-      border: 1.5px solid #d1d5db;
-      border-left: 5px solid var(--maroon-header);
-      border-radius: 8px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.07);
-    }
-
-    .login-school-identity-card .s-label {
-      font-size: 10px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: #6b7280;
-    }
-
-    .login-school-identity-card .s-name {
-      font-size: 14.5px;
-      font-weight: 900;
-      color: var(--maroon-header);
-      line-height: 1.25;
-      margin-top: 2px;
-    }
-
-    .login-school-identity-card .s-meta {
-      font-size: 11px;
-      color: #374151;
-      margin-top: 3px;
-      font-weight: 600;
-    }
-
     .masuk-header-title {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      font-size: 21px;
+      font-size: 22px;
       font-weight: 700;
       color: #374151;
       letter-spacing: 0.4px;
@@ -555,8 +495,8 @@
       text-align: center;
       font-size: 11px;
       color: #6b7280;
-      margin-top: 3px;
-      margin-bottom: 14px;
+      margin-top: 4px;
+      margin-bottom: 16px;
     }
 
     .merged-input-box {
@@ -1620,14 +1560,10 @@
   </div>
 
   <!-- =========================================================================
-       1. HALAMAN MASUK (LOGIN - TAMPILAN LUAR)
+       1. HALAMAN MASUK (LOGIN - TAMPILAN LUAR BERSIH)
        ========================================================================= -->
   <section id="login-screen" class="no-print">
     <div class="top-maroon-bar">
-      <div class="top-bar-school-pill" id="login-topbar-school-info">
-        <span>🏫 SD NEGERI NO 101929 PERBAUNGAN • NPSN: 10209439 • Tahun Pelajaran 2026/2027 (Semester 1)</span>
-      </div>
-
       <div class="top-bar-actions">
         <button type="button" class="top-bar-link" onclick="document.getElementById('login-username').focus()">
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -1714,7 +1650,6 @@
               <div id="login-version-secret" class="erapor-version-text" onclick="handleVersionSecretClick()">
                 Versi 2025.1
               </div>
-              <div class="login-school-badge-box" id="login-left-school-badge"></div>
             </div>
           </div>
 
@@ -1728,11 +1663,9 @@
         <footer class="left-maroon-footer" id="login-left-footer-socials"></footer>
       </div>
 
-      <!-- PANEL KANAN (38%) -->
+      <!-- PANEL KANAN (38%) - BERSIH TANPA KARTU SEKOLAH -->
       <div class="login-right-col">
         <div class="login-form-container">
-          <div class="login-school-identity-card" id="login-right-school-card"></div>
-
           <div class="masuk-header-title">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2.4">
               <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/>
@@ -1881,8 +1814,8 @@
        3. LOGIKA JAVASCRIPT LENGKAP
        ========================================================================= -->
   <script>
-    const STORAGE_KEY = 'ERAPOR_SD_2025_1_MULTI_ACCOUNT_DB_V12';
-    const SESSION_KEY = 'ERAPOR_SD_2025_1_ACTIVE_SESSION_V12';
+    const STORAGE_KEY = 'ERAPOR_SD_2025_1_MULTI_ACCOUNT_DB_V13';
+    const SESSION_KEY = 'ERAPOR_SD_2025_1_ACTIVE_SESSION_V13';
     const DEV_NAME_FULL = 'Abdul Patah Haris, S.Pd.I, Gr';
 
     const SUBJECT_LIST = [
@@ -2001,7 +1934,7 @@
       <text x="32" y="37" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="14" fill="#7b262f">SD</text>
     </svg>`;
 
-    function buildDefaultSchoolIllustrationSvg(schoolName, npsn, periodText) {
+    function buildDefaultSchoolIllustrationSvg() {
       return `
         <svg viewBox="0 0 340 340" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
           <defs>
@@ -2042,10 +1975,6 @@
           <rect x="168" y="158" width="3.5" height="68" fill="#475569"/>
           <rect x="171.5" y="160" width="28" height="9" fill="#dc2626"/>
           <rect x="171.5" y="169" width="28" height="9" fill="#ffffff"/>
-          <rect x="34" y="236" width="272" height="58" rx="10" fill="#ffffff" stroke="#7b262f" stroke-width="2.5"/>
-          <text x="170" y="256" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="11.5" fill="#7b262f">${schoolName}</text>
-          <text x="170" y="272" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="10" fill="#374151">NPSN: ${npsn} • Kurikulum Merdeka</text>
-          <text x="170" y="286" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="9.5" fill="#15803d">${periodText}</text>
         </svg>
       `;
     }
@@ -2215,14 +2144,14 @@
         accounts: [
           {
             id: 'acc-dev-1',
-            username: 'haris',
+            username: 'harisdev',
             password: 'haris2025',
             namaGuru: 'Abdul Patah Haris, S.Pd.I, Gr',
             nipGuru: '19920817 202221 1 012',
             role: 'developer',
             kelas: 'Kelas 4 A',
             fase: 'B',
-            npsn: '10209439',
+            npsn: '10209345',
             namaSekolah: 'SD NEGERI NO 101929 PERBAUNGAN',
             namaKepsek: 'PAINI WIDDAD, S.Pd',
             nipKepsek: '198301202005022002',
@@ -2240,9 +2169,9 @@
             role: 'guru',
             kelas: 'Kelas 4 A',
             fase: 'B',
-            npsn: '10209439',
+            npsn: '10209345',
             namaSekolah: 'SD NEGERI NO 101929 PERBAUNGAN',
-            namaKepsek: 'AINI WIDDAD, S.Pd',
+            namaKepsek: 'PAINI WIDDAD, S.Pd',
             nipKepsek: '198301202005022002',
             alamatSekolah: 'Jalan Rumah Sakit Perbaungan',
             kabKota: 'Perbaungan',
@@ -2458,41 +2387,13 @@
       }
     }
 
-    function renderLoginSchoolInfo() {
+    function renderLoginDropdownsOnly() {
       const prof = appState.accounts.find(a => a.id === appState.lastPreviewAccountId)
         || appState.accounts.find(a => a.role === 'guru')
         || appState.accounts[0];
 
       const period = appState.activePeriod || '2025/2026 Semester 2';
-      const periodParts = period.split(' ');
-      const tahunPel = periodParts[0] || '2025/2026';
-      const semText = periodParts.slice(1).join(' ') || 'Semester 2';
-
       const namaSekolahTampil = appState.selectedLoginSchoolName || (prof && prof.namaSekolah) || 'SD NEGERI NO 101929 PERBAUNGAN';
-      const matchedBySchool = appState.accounts.find(a => a.namaSekolah === namaSekolahTampil) || prof;
-      const npsnTampil = (matchedBySchool && matchedBySchool.npsn) ? matchedBySchool.npsn : '10209439';
-
-      const topbarInfo = document.getElementById('login-topbar-school-info');
-      if (topbarInfo) {
-        topbarInfo.innerHTML = `<span>🏫 ${namaSekolahTampil} • NPSN: ${npsnTampil} • Tahun Pelajaran ${tahunPel} (${semText})</span>`;
-      }
-
-      const leftBadge = document.getElementById('login-left-school-badge');
-      if (leftBadge) {
-        leftBadge.innerHTML = `
-          <div style="font-weight:900; color:var(--maroon-header); font-size:11.5px;">🏫 ${namaSekolahTampil}</div>
-          <div style="color:#374151; font-weight:700; font-size:10.5px;">NPSN: ${npsnTampil} • ${tahunPel} (${semText})</div>
-        `;
-      }
-
-      const rightCard = document.getElementById('login-right-school-card');
-      if (rightCard) {
-        rightCard.innerHTML = `
-          <div class="s-label">Satuan Pendidikan Terdaftar</div>
-          <div class="s-name">🏫 ${namaSekolahTampil}</div>
-          <div class="s-meta">NPSN: ${npsnTampil} • Tahun Pelajaran ${tahunPel} (${semText})</div>
-        `;
-      }
 
       const loginSchoolSel = document.getElementById('login-school-select');
       if (loginSchoolSel) {
@@ -2515,11 +2416,7 @@
 
     function renderLoginVisualAssets() {
       applyGlobalThemeAndLayout();
-      renderLoginSchoolInfo();
-      const prof = getActiveProfile();
-      const namaSekolahTampil = appState.selectedLoginSchoolName || prof.namaSekolah || 'SD NEGERI NO 101929 PERBAUNGAN';
-      const matchedBySchool = appState.accounts.find(a => a.namaSekolah === namaSekolahTampil) || prof;
-      const npsnTampil = (matchedBySchool && matchedBySchool.npsn) ? matchedBySchool.npsn : '10209439';
+      renderLoginDropdownsOnly();
 
       const twhBox = document.getElementById('login-twh-logo-box');
       const eraporBox = document.getElementById('login-erapor-logo-box');
@@ -2545,7 +2442,7 @@
         if (appState.assets.schoolPhoto) {
           photoBox.innerHTML = `<img src="${appState.assets.schoolPhoto}" alt="Foto Satuan Pendidikan" />`;
         } else {
-          photoBox.innerHTML = buildDefaultSchoolIllustrationSvg(namaSekolahTampil, npsnTampil, appState.activePeriod);
+          photoBox.innerHTML = buildDefaultSchoolIllustrationSvg();
         }
       }
     }
@@ -4804,7 +4701,6 @@
 
       box.innerHTML = `
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px; font-family:Arial, sans-serif; color:#000;">
-          <!-- Mini Cover -->
           <div style="background:#fff; border:3px double #000; padding:14px; text-align:center;">
             <div style="font-size:10px; font-weight:800; color:#1d4ed8; margin-bottom:6px; font-family:sans-serif;">PRATINJAU COVER RAPOR</div>
             ${logoCovPreview}
@@ -4814,7 +4710,6 @@
             <div style="border:1px solid #000; padding:5px; margin:12px auto 0 auto; width:82%; font-weight:700; font-size:9.5pt;">${sampleSt.nama}</div>
           </div>
 
-          <!-- Mini Hal 1 & Hal 2 TTD -->
           <div style="background:#fff; border:1px solid #000; padding:12px; font-size:${fontPt}pt;">
             <div style="font-size:10px; font-weight:800; color:#15803d; margin-bottom:6px; text-align:center; font-family:sans-serif;">PRATINJAU KOP, TABEL &amp; JARAK TTD HALAMAN 2</div>
             ${kopPreview}
@@ -4908,7 +4803,6 @@
           </div>
         </div>
 
-        <!-- PANEL PRATINJAU LANGSUNG -->
         <div class="card" style="background:#f8fafc; border:2px solid #0f172a;">
           <div class="card-header">
             <div>
@@ -4920,7 +4814,6 @@
           <div id="dev-live-preview-box"></div>
         </div>
 
-        <!-- PANEL 1: KONTROL LOGO & GAMBAR (LUAR, DASHBOARD & RAPOR) -->
         <div class="card" style="border:2px solid #2563eb;">
           <div class="card-header">
             <div>
@@ -4999,7 +4892,6 @@
           </div>
         </div>
 
-        <!-- PANEL 2: KONTROL SEMUA TULISAN / TEKS (LUAR, DALAM & RAPOR) -->
         <div class="card" style="border:2px solid var(--maroon-header);">
           <div class="card-header">
             <div>
@@ -5097,7 +4989,7 @@
                 <input type="text" id="cfg-cov-t2" class="form-control" value="${cfg.raporCoverTitle2}" oninput="refreshDevLivePreview()" />
               </div>
               <div class="form-group">
-                <label>Sub-Judul Kurikulum Cover Rapor</label>
+                <label>Sub-Judul Kurikulum di Cover</label>
                 <input type="text" id="cfg-cov-sub" class="form-control" value="${cfg.raporCoverSubtitle}" oninput="refreshDevLivePreview()" />
               </div>
               <div class="form-group">
@@ -5105,7 +4997,7 @@
                 <input type="text" id="cfg-h1-title" class="form-control" value="${cfg.raporHal1Title}" oninput="refreshDevLivePreview()" />
               </div>
               <div class="form-group">
-                <label>Sub-Header Kelompok Mapel</label>
+                <label>Sub-Header Kelompok Mapel Hal. 1</label>
                 <input type="text" id="cfg-h1-submapel" class="form-control" value="${cfg.raporSubheadMapel}" oninput="refreshDevLivePreview()" />
               </div>
               <div class="form-group">
@@ -5137,125 +5029,114 @@
                 <input type="text" id="cfg-ttd-wali" class="form-control" value="${cfg.raporLabelWali}" oninput="refreshDevLivePreview()" />
               </div>
               <div class="form-group">
-                <label>Label Tanda Tangan Tengah (Kepala Sekolah)</label>
+                <label>Label Tanda Tangan Bawah (Kepala Sekolah)</label>
                 <input type="text" id="cfg-ttd-kepsek" class="form-control" value="${cfg.raporLabelKepsek}" oninput="refreshDevLivePreview()" />
               </div>
             </div>
 
-            <div style="font-size:12px; font-weight:800; color:#7c3aed; margin-bottom:8px;">C. Tema Warna &amp; Proporsi Kartu Dashboard</div>
-            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(175px, 1fr)); gap:10px; margin-bottom:12px;">
-              <div class="theme-preset-card" onclick="applyPresetColors('#7b262f', '#5a1820', '#1e1b24', '#f3f4f6')">
+            <div style="font-size:12px; font-weight:800; color:#6d28d9; margin-bottom:8px;">C. Skema Warna Tema Luar (Login) &amp; Dalam (Dashboard)</div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(175px, 1fr)); gap:8px; margin-bottom:12px;">
+              <div class="theme-preset-card" onclick="applyThemePreset('#7b262f', '#5a1820', '#1e1b24', '#f3f4f6')">
                 <div class="theme-swatch" style="background:#7b262f;"></div>
-                <div><div style="font-size:12px; font-weight:800;">Merah Marun SD</div><div style="font-size:10px; color:#6b7280;">Standar Kemendikdasmen</div></div>
+                <div><div style="font-size:11.5px; font-weight:800;">Maroon Resmi</div><div style="font-size:10px; color:#6b7280;">Kemendikdasmen</div></div>
               </div>
-              <div class="theme-preset-card" onclick="applyPresetColors('#1e3a8a', '#172554', '#0f172a', '#f1f5f9')">
+              <div class="theme-preset-card" onclick="applyThemePreset('#1e3a8a', '#172554', '#0f172a', '#f1f5f9')">
                 <div class="theme-swatch" style="background:#1e3a8a;"></div>
-                <div><div style="font-size:12px; font-weight:800;">Biru Dirjen</div><div style="font-size:10px; color:#6b7280;">Elegan Formal</div></div>
+                <div><div style="font-size:11.5px; font-weight:800;">Biru Tut Wuri</div><div style="font-size:10px; color:#6b7280;">Royal Navy</div></div>
               </div>
-              <div class="theme-preset-card" onclick="applyPresetColors('#14532d', '#052e16', '#111827', '#f0fdf4')">
+              <div class="theme-preset-card" onclick="applyThemePreset('#14532d', '#052e16', '#0f291e', '#f0fdf4')">
                 <div class="theme-swatch" style="background:#14532d;"></div>
-                <div><div style="font-size:12px; font-weight:800;">Hijau Zamrud</div><div style="font-size:10px; color:#6b7280;">Sejuk &amp; Bersih</div></div>
+                <div><div style="font-size:11.5px; font-weight:800;">Hijau Zamrud</div><div style="font-size:10px; color:#6b7280;">Klasik Elegan</div></div>
               </div>
-              <div class="theme-preset-card" onclick="applyPresetColors('#581c87', '#3b0764', '#18181b', '#faf5ff')">
-                <div class="theme-swatch" style="background:#581c87;"></div>
-                <div><div style="font-size:12px; font-weight:800;">Ungu Akademik</div><div style="font-size:10px; color:#6b7280;">Modern</div></div>
+              <div class="theme-preset-card" onclick="applyThemePreset('#4c1d95', '#2e1065', '#1e1b4b', '#f5f3ff')">
+                <div class="theme-swatch" style="background:#4c1d95;"></div>
+                <div><div style="font-size:11.5px; font-weight:800;">Ungu Akademik</div><div style="font-size:10px; color:#6b7280;">Modern</div></div>
               </div>
             </div>
 
             <div class="form-grid" style="margin-bottom:16px;">
               <div class="form-group">
-                <label>Warna Utama (Header, Tombol, Menu Aktif)</label>
-                <input type="color" id="cfg-primary-color" class="form-control" style="height:38px; padding:2px;" value="${cfg.primaryColor}" />
+                <label>Warna Utama (Header, Tombol &amp; Pita)</label>
+                <input type="color" id="cfg-color-primary" class="form-control" style="height:38px; padding:2px;" value="${cfg.primaryColor}" />
               </div>
               <div class="form-group">
-                <label>Warna Gelap / Aksen Bingkai</label>
-                <input type="color" id="cfg-dark-color" class="form-control" style="height:38px; padding:2px;" value="${cfg.darkColor}" />
+                <label>Warna Aksen Gelap</label>
+                <input type="color" id="cfg-color-dark" class="form-control" style="height:38px; padding:2px;" value="${cfg.darkColor}" />
               </div>
               <div class="form-group">
                 <label>Warna Sidebar Dashboard</label>
-                <input type="color" id="cfg-sidebar-bg" class="form-control" style="height:38px; padding:2px;" value="${cfg.sidebarBg}" />
+                <input type="color" id="cfg-color-sidebar" class="form-control" style="height:38px; padding:2px;" value="${cfg.sidebarBg}" />
               </div>
               <div class="form-group">
-                <label>Warna Latar Workspace Dashboard</label>
-                <input type="color" id="cfg-workspace-bg" class="form-control" style="height:38px; padding:2px;" value="${cfg.workspaceBg}" />
-              </div>
-              <div class="form-group">
-                <label>Kelengkungan Sudut Kartu (<span id="lbl-card-rad">${cfg.cardRadius}</span> px)</label>
-                <input type="range" id="cfg-card-radius" min="0" max="24" value="${cfg.cardRadius}" oninput="document.getElementById('lbl-card-rad').textContent=this.value" />
-              </div>
-              <div class="form-group">
-                <label>Jarak Dalam Kartu Dashboard (<span id="lbl-card-pad">${cfg.cardPadding}</span> px)</label>
-                <input type="range" id="cfg-card-pad" min="10" max="32" value="${cfg.cardPadding}" oninput="document.getElementById('lbl-card-pad').textContent=this.value" />
+                <label>Warna Latar Belakang Dashboard</label>
+                <input type="color" id="cfg-color-workspace" class="form-control" style="height:38px; padding:2px;" value="${cfg.workspaceBg}" />
               </div>
             </div>
 
-            <!-- PANEL 3: KENDALI PRESISI JARAK & SPASI CETAK RAPOR -->
-            <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:9px; padding:14px; margin-bottom:14px;">
-              <div style="font-size:13px; font-weight:800; color:#166534; margin-bottom:10px;">
-                📐 3. Kendali Presisi Jarak, Spasi &amp; Ukuran Cetak Rapor (Halaman 1 &amp; Halaman 2)
+            <div style="font-size:12px; font-weight:800; color:#b45309; margin-bottom:8px;">D. Pengaturan Jarak, Spasi Tanda Tangan &amp; Proporsi Layout Rapor (Hal. 1 &amp; Hal. 2)</div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Ukuran Font Tabel Rapor (<span id="lbl-rapor-font">${cfg.raporFontPt}</span> pt)</label>
+                <input type="range" id="cfg-rapor-font" min="7.2" max="10.5" step="0.1" value="${cfg.raporFontPt}" oninput="document.getElementById('lbl-rapor-font').textContent=this.value; refreshDevLivePreview();" />
               </div>
-              <div class="form-grid">
-                <div class="form-group">
-                  <label>Jarak Tanggapan Ortu ke Blok TTD (<span id="lbl-rapor-ttd-top">${cfg.raporTtdTop}</span> px)</label>
-                  <input type="range" id="cfg-rapor-ttd-top" min="2" max="45" value="${cfg.raporTtdTop}" oninput="document.getElementById('lbl-rapor-ttd-top').textContent=this.value; refreshDevLivePreview();" />
-                </div>
-                <div class="form-group">
-                  <label>Tinggi Ruang Tanda Tangan Basah (<span id="lbl-rapor-ttd-space">${cfg.raporTtdSpace}</span> px)</label>
-                  <input type="range" id="cfg-rapor-ttd-space" min="24" max="80" value="${cfg.raporTtdSpace}" oninput="document.getElementById('lbl-rapor-ttd-space').textContent=this.value; refreshDevLivePreview();" />
-                </div>
-                <div class="form-group">
-                  <label>Jarak Atas TTD Kepala Sekolah (<span id="lbl-rapor-ttd-center">${cfg.raporTtdCenterTop}</span> px)</label>
-                  <input type="range" id="cfg-rapor-ttd-center" min="2" max="42" value="${cfg.raporTtdCenterTop}" oninput="document.getElementById('lbl-rapor-ttd-center').textContent=this.value; refreshDevLivePreview();" />
-                </div>
-                <div class="form-group">
-                  <label>Jarak Antar Bagian Halaman 2 (<span id="lbl-rapor-sec-gap">${cfg.raporSecGap}</span> px)</label>
-                  <input type="range" id="cfg-rapor-sec-gap" min="3" max="24" value="${cfg.raporSecGap}" oninput="document.getElementById('lbl-rapor-sec-gap').textContent=this.value; refreshDevLivePreview();" />
-                </div>
-                <div class="form-group">
-                  <label>Tinggi Minimal Kotak Catatan Wali (<span id="lbl-box-catatan-h">${cfg.raporBoxCatatanH}</span> px)</label>
-                  <input type="range" id="cfg-box-catatan-h" min="22" max="90" value="${cfg.raporBoxCatatanH}" oninput="document.getElementById('lbl-box-catatan-h').textContent=this.value" />
-                </div>
-                <div class="form-group">
-                  <label>Tinggi Minimal Kotak Tanggapan Ortu (<span id="lbl-box-tanggapan-h">${cfg.raporBoxTanggapanH}</span> px)</label>
-                  <input type="range" id="cfg-box-tanggapan-h" min="24" max="95" value="${cfg.raporBoxTanggapanH}" oninput="document.getElementById('lbl-box-tanggapan-h').textContent=this.value; refreshDevLivePreview();" />
-                </div>
-                <div class="form-group">
-                  <label>Kepadatan Baris Tabel Mapel (<span id="lbl-rapor-cell">${cfg.raporCellPad}</span> px)</label>
-                  <input type="range" id="cfg-rapor-cell" min="1.5" max="8" step="0.5" value="${cfg.raporCellPad}" oninput="document.getElementById('lbl-rapor-cell').textContent=this.value; refreshDevLivePreview();" />
-                </div>
-                <div class="form-group">
-                  <label>Ukuran Huruf Isi Rapor (<span id="lbl-rapor-font">${cfg.raporFontPt}</span> pt)</label>
-                  <input type="range" id="cfg-rapor-font" min="7.5" max="10.5" step="0.1" value="${cfg.raporFontPt}" oninput="document.getElementById('lbl-rapor-font').textContent=this.value; refreshDevLivePreview();" />
-                </div>
-                <div class="form-group">
-                  <label>Margin Atas &amp; Bawah Kertas (<span id="lbl-rapor-pad-v">${cfg.raporPagePadV}</span> mm)</label>
-                  <input type="range" id="cfg-rapor-pad-v" min="4" max="20" value="${cfg.raporPagePadV}" oninput="document.getElementById('lbl-rapor-pad-v').textContent=this.value" />
-                </div>
-                <div class="form-group">
-                  <label>Margin Kiri &amp; Kanan Kertas (<span id="lbl-rapor-pad-h">${cfg.raporPagePadH}</span> mm)</label>
-                  <input type="range" id="cfg-rapor-pad-h" min="5" max="22" value="${cfg.raporPagePadH}" oninput="document.getElementById('lbl-rapor-pad-h').textContent=this.value" />
-                </div>
+              <div class="form-group">
+                <label>Spasi Dalam Sel Tabel Mapel (<span id="lbl-rapor-pad">${cfg.raporCellPad}</span> px)</label>
+                <input type="range" id="cfg-rapor-cell-pad" min="1.5" max="8" step="0.5" value="${cfg.raporCellPad}" oninput="document.getElementById('lbl-rapor-pad').textContent=this.value; refreshDevLivePreview();" />
+              </div>
+              <div class="form-group">
+                <label>Jarak Antar Kotak Bagian Hal. 2 (<span id="lbl-rapor-gap">${cfg.raporSecGap}</span> px)</label>
+                <input type="range" id="cfg-rapor-sec-gap" min="3" max="22" step="1" value="${cfg.raporSecGap}" oninput="document.getElementById('lbl-rapor-gap').textContent=this.value; refreshDevLivePreview();" />
+              </div>
+              <div class="form-group">
+                <label>Tinggi Kotak Catatan Wali Kelas (<span id="lbl-box-catatan">${cfg.raporBoxCatatanH}</span> px)</label>
+                <input type="range" id="cfg-box-catatan-h" min="24" max="90" step="2" value="${cfg.raporBoxCatatanH}" oninput="document.getElementById('lbl-box-catatan').textContent=this.value;" />
+              </div>
+              <div class="form-group">
+                <label>Tinggi Kotak Tanggapan Ortu (<span id="lbl-box-tanggapan">${cfg.raporBoxTanggapanH}</span> px)</label>
+                <input type="range" id="cfg-box-tanggapan-h" min="24" max="95" step="2" value="${cfg.raporBoxTanggapanH}" oninput="document.getElementById('lbl-box-tanggapan').textContent=this.value; refreshDevLivePreview();" />
+              </div>
+              <div class="form-group">
+                <label>Jarak Kotak Tanggapan ke TTD Ortu/Wali (<span id="lbl-rapor-ttd-top">${cfg.raporTtdTop}</span> px)</label>
+                <input type="range" id="cfg-rapor-ttd-top" min="2" max="42" step="1" value="${cfg.raporTtdTop}" oninput="document.getElementById('lbl-rapor-ttd-top').textContent=this.value; refreshDevLivePreview();" />
+              </div>
+              <div class="form-group">
+                <label>Tinggi Ruang Tanda Tangan (<span id="lbl-rapor-ttd">${cfg.raporTtdSpace}</span> px)</label>
+                <input type="range" id="cfg-rapor-ttd-space" min="24" max="85" step="1" value="${cfg.raporTtdSpace}" oninput="document.getElementById('lbl-rapor-ttd').textContent=this.value; refreshDevLivePreview();" />
+              </div>
+              <div class="form-group">
+                <label>Jarak Baris Ortu/Wali ke Kepala Sekolah (<span id="lbl-rapor-ttd-center">${cfg.raporTtdCenterTop}</span> px)</label>
+                <input type="range" id="cfg-rapor-ttd-center" min="2" max="42" step="1" value="${cfg.raporTtdCenterTop}" oninput="document.getElementById('lbl-rapor-ttd-center').textContent=this.value; refreshDevLivePreview();" />
+              </div>
+              <div class="form-group">
+                <label>Margin Atas/Bawah Kertas Rapor (<span id="lbl-rapor-padv">${cfg.raporPagePadV}</span> mm)</label>
+                <input type="range" id="cfg-rapor-pad-v" min="4" max="18" step="1" value="${cfg.raporPagePadV}" oninput="document.getElementById('lbl-rapor-padv').textContent=this.value;" />
+              </div>
+              <div class="form-group">
+                <label>Margin Kiri/Kanan Kertas Rapor (<span id="lbl-rapor-padh">${cfg.raporPagePadH}</span> mm)</label>
+                <input type="range" id="cfg-rapor-pad-h" min="5" max="20" step="1" value="${cfg.raporPagePadH}" oninput="document.getElementById('lbl-rapor-padh').textContent=this.value;" />
               </div>
             </div>
 
-            <div style="display:flex; justify-content:flex-end; gap:8px;">
-              <button type="submit" class="btn btn-maroon">💾 Terapkan &amp; Simpan Semua Pengaturan Tampilan, Logo, Teks &amp; Jarak Rapor</button>
+            <div style="margin-top:16px; display:flex; justify-content:flex-end; gap:8px;">
+              <button type="submit" class="btn btn-maroon">💾 Terapkan &amp; Simpan Semua Pengaturan Visual, Tulisan &amp; Rapor</button>
             </div>
           </form>
         </div>
 
-        <!-- PANEL 4: MANAJEMEN AKUN GURU & PENGUNCIAN IDENTITAS -->
         <div class="card">
           <div class="card-header">
-            <h3>👥 Manajemen Akun Guru &amp; Penguncian Identitas Sekolah / Kepsek</h3>
-            <button type="button" class="btn btn-maroon btn-sm" onclick="openAddAccountModal()">+ Tambah Akun Guru</button>
+            <div>
+              <h3>👥 3. Daftar Lengkap Akun Guru &amp; Identitas Terkunci Satuan Pendidikan</h3>
+              <div style="font-size:11.5px; color:#6b7280;">Hanya Pengembang Utama yang dapat menetapkan/mengubah Nama Sekolah, NPSN, Kepala Sekolah, NIP Kepsek, Nama Guru &amp; NIP Guru.</div>
+            </div>
+            <button type="button" class="btn btn-maroon btn-sm" onclick="openAddAccountModal()">+ Tambah Akun Guru Baru</button>
           </div>
           <div class="table-wrap">
             <table class="ui-table">
               <thead>
                 <tr>
-                  <th>Nama Guru &amp; NIP (Terkunci)</th>
-                  <th>Sekolah, NPSN &amp; Kepsek (Terkunci)</th>
+                  <th>Nama Guru &amp; NIP</th>
+                  <th>Sekolah, NPSN &amp; Kepala Sekolah</th>
                   <th>Username</th>
                   <th>Password</th>
                   <th>Status</th>
@@ -5267,33 +5148,16 @@
           </div>
         </div>
 
-        <div class="card">
-          <div class="card-header">
-            <h3>🔑 Keamanan Kunci Rahasia &amp; Backup Master Database</h3>
-          </div>
-          <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:end; margin-bottom:14px;">
-            <div class="form-group" style="min-width:240px;">
-              <label>Kunci Otorisasi Ruang Rahasia</label>
-              <input type="text" id="dev-secret-key-field" class="form-control" value="${appState.devSecretKey}" />
-            </div>
-            <button type="button" class="btn btn-maroon" onclick="updateDevSecretKey()">💾 Simpan Kunci Otorisasi</button>
-            <button type="button" class="btn btn-blue" onclick="downloadFullMasterJson()">📦 Unduh Master Database (.json)</button>
-            <label class="btn btn-green" style="margin:0;">
-              📂 Pulihkan Master Database (.json)
-              <input type="file" accept=".json" class="hidden" onchange="restoreFullMasterJson(event)" />
-            </label>
-          </div>
-        </div>
-
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:16px;">
           <div class="card">
             <div class="card-header">
-              <h3>🟢 Monitoring Sesi Guru Aktif</h3>
-              <button type="button" class="btn btn-slate btn-sm" onclick="appState.onlineSessions=[]; saveState(); switchTab('devroom');">Bersihkan Log</button>
+              <h3>🟢 4. Monitoring Sesi Login Guru</h3>
             </div>
             <div class="table-wrap">
               <table class="ui-table">
-                <thead><tr><th>Username</th><th>Nama Guru</th><th>Sekolah</th><th>Waktu</th></tr></thead>
+                <thead>
+                  <tr><th>Username</th><th>Nama Guru</th><th>Sekolah</th><th>Waktu</th></tr>
+                </thead>
                 <tbody>${onlineRows}</tbody>
               </table>
             </div>
@@ -5301,49 +5165,64 @@
 
           <div class="card">
             <div class="card-header">
-              <h3>⛔ Daftar Hitam (Blacklist)</h3>
+              <h3>⛔ 5. Daftar Hitam &amp; Kunci Rahasia Pengembang</h3>
             </div>
-            <form onsubmit="addBlacklistItem(event)" style="display:flex; gap:6px; margin-bottom:10px;">
+            <form onsubmit="addBlacklistItem(event)" style="display:flex; gap:6px; margin-bottom:12px;">
               <input type="text" id="bl-val" class="form-control" placeholder="Username / ID..." required />
-              <input type="text" id="bl-reason" class="form-control" placeholder="Alasan..." required />
+              <input type="text" id="bl-reason" class="form-control" placeholder="Alasan blokir..." required />
               <button type="submit" class="btn btn-red btn-sm">Blokir</button>
             </form>
-            <div class="table-wrap">
+            <div class="table-wrap" style="margin-bottom:12px;">
               <table class="ui-table">
                 <thead><tr><th>Target</th><th>Alasan</th><th>Aksi</th></tr></thead>
                 <tbody>${blacklistRows}</tbody>
               </table>
             </div>
+            <form onsubmit="updateDevSecretKey(event)" style="display:flex; gap:6px; align-items:center;">
+              <input type="text" id="new-dev-key" class="form-control" value="${appState.devSecretKey}" required />
+              <button type="submit" class="btn btn-amber btn-sm" style="white-space:nowrap;">🔑 Simpan Kunci Rahasia</button>
+            </form>
           </div>
         </div>
       `;
     }
 
-    function applyPresetColors(primary, dark, sidebar, workspace) {
-      document.getElementById('cfg-primary-color').value = primary;
-      document.getElementById('cfg-dark-color').value = dark;
-      document.getElementById('cfg-sidebar-bg').value = sidebar;
-      document.getElementById('cfg-workspace-bg').value = workspace;
-      showToast('Pratinjau warna dipilih. Klik "Terapkan & Simpan" untuk menyimpan permanen.');
+    function applyThemePreset(primary, dark, sidebar, workspace) {
+      document.getElementById('cfg-color-primary').value = primary;
+      document.getElementById('cfg-color-dark').value = dark;
+      document.getElementById('cfg-color-sidebar').value = sidebar;
+      document.getElementById('cfg-color-workspace').value = workspace;
+      appState.themeConfig = {
+        ...getCfg(),
+        primaryColor: primary,
+        darkColor: dark,
+        sidebarBg: sidebar,
+        workspaceBg: workspace
+      };
+      saveState();
+      applyGlobalThemeAndLayout();
+      renderLoginVisualAssets();
+      showToast('Tema warna berhasil diterapkan ke seluruh tampilan luar & dalam!');
     }
 
     function saveThemeAndLayoutSettings(e) {
       e.preventDefault();
       appState.themeConfig = {
-        primaryColor: document.getElementById('cfg-primary-color').value,
-        darkColor: document.getElementById('cfg-dark-color').value,
-        sidebarBg: document.getElementById('cfg-sidebar-bg').value,
-        workspaceBg: document.getElementById('cfg-workspace-bg').value,
-        // Teks Luar & Dalam
+        ...getCfg(),
+        primaryColor: document.getElementById('cfg-color-primary').value,
+        darkColor: document.getElementById('cfg-color-dark').value,
+        sidebarBg: document.getElementById('cfg-color-sidebar').value,
+        workspaceBg: document.getElementById('cfg-color-workspace').value,
+        // Teks Tampilan Luar & Dalam
         appMainTitle: document.getElementById('cfg-app-title').value.trim() || 'e-Rapor SD',
         appSubRibbon: document.getElementById('cfg-app-ribbon').value.trim() || 'Aplikasi Laporan Hasil Belajar Jenjang SD',
         appVersionLabel: document.getElementById('cfg-app-version').value.trim() || 'Versi 2025.1',
         dirTitle: document.getElementById('cfg-dir-title').value.trim(),
         dirSub1: document.getElementById('cfg-dir-sub1').value.trim(),
         dirSub2: document.getElementById('cfg-dir-sub2').value.trim(),
-        loginHeadingText: document.getElementById('cfg-login-heading').value.trim(),
+        loginHeadingText: document.getElementById('cfg-login-heading').value.trim() || 'MASUK',
         loginSubtitleText: document.getElementById('cfg-login-subtitle').value.trim(),
-        loginBtnText: document.getElementById('cfg-login-btn').value.trim(),
+        loginBtnText: document.getElementById('cfg-login-btn').value.trim() || 'Masuk ke Aplikasi',
         loginHintText: document.getElementById('cfg-login-hint').value.trim(),
         dashWelcomeNote: document.getElementById('cfg-dash-welcome').value.trim(),
         sidebarDevLabel: document.getElementById('cfg-sb-dev-label').value.trim(),
@@ -5353,14 +5232,12 @@
         socFb: document.getElementById('cfg-soc-fb').value.trim(),
         socWeb: document.getElementById('cfg-soc-web').value.trim(),
         footerCopyrightText: document.getElementById('cfg-footer-copy').value.trim(),
-        cardRadius: Number(document.getElementById('cfg-card-radius').value),
-        cardPadding: Number(document.getElementById('cfg-card-pad').value),
         // Logo & Teks Rapor
         coverLogoMode: document.getElementById('cfg-cover-logo-mode').value,
         coverLogoSize: Number(document.getElementById('cfg-cover-logo-size').value),
         coverLogoGap: Number(document.getElementById('cfg-cover-logo-gap').value),
         showHal1KopLogo: document.getElementById('cfg-hal1-kop').value === 'true',
-        hal1KopText: document.getElementById('cfg-hal1-kop-text').value.trim(),
+        hal1KopText: document.getElementById('cfg-hal1-kop-text').value,
         raporCoverTitle1: document.getElementById('cfg-cov-t1').value.trim(),
         raporCoverTitle2: document.getElementById('cfg-cov-t2').value.trim(),
         raporCoverSubtitle: document.getElementById('cfg-cov-sub').value.trim(),
@@ -5374,15 +5251,15 @@
         raporLabelOrtu: document.getElementById('cfg-ttd-ortu').value.trim(),
         raporLabelWali: document.getElementById('cfg-ttd-wali').value.trim(),
         raporLabelKepsek: document.getElementById('cfg-ttd-kepsek').value.trim(),
-        // Jarak & Proporsi Rapor
-        raporTtdTop: Number(document.getElementById('cfg-rapor-ttd-top').value),
-        raporTtdSpace: Number(document.getElementById('cfg-rapor-ttd-space').value),
-        raporTtdCenterTop: Number(document.getElementById('cfg-rapor-ttd-center').value),
+        // Jarak & Proporsi Cetak
+        raporFontPt: Number(document.getElementById('cfg-rapor-font').value),
+        raporCellPad: Number(document.getElementById('cfg-rapor-cell-pad').value),
         raporSecGap: Number(document.getElementById('cfg-rapor-sec-gap').value),
         raporBoxCatatanH: Number(document.getElementById('cfg-box-catatan-h').value),
         raporBoxTanggapanH: Number(document.getElementById('cfg-box-tanggapan-h').value),
-        raporCellPad: Number(document.getElementById('cfg-rapor-cell').value),
-        raporFontPt: Number(document.getElementById('cfg-rapor-font').value),
+        raporTtdTop: Number(document.getElementById('cfg-rapor-ttd-top').value),
+        raporTtdSpace: Number(document.getElementById('cfg-rapor-ttd-space').value),
+        raporTtdCenterTop: Number(document.getElementById('cfg-rapor-ttd-center').value),
         raporPagePadV: Number(document.getElementById('cfg-rapor-pad-v').value),
         raporPagePadH: Number(document.getElementById('cfg-rapor-pad-h').value)
       };
@@ -5391,18 +5268,19 @@
       applyGlobalThemeAndLayout();
       syncSidebarAndTopbar();
       renderLoginVisualAssets();
-      switchTab('devroom');
-      showToast('Seluruh pengaturan tampilan luar, dalam, logo, tulisan, dan jarak rapor berhasil disimpan!');
+      refreshDevLivePreview();
+      showToast('Seluruh pengaturan logo, tulisan, warna, dan jarak rapor berhasil disimpan!');
     }
 
     function resetThemeAndLayout() {
+      if (!confirm('Kembalikan seluruh warna, tulisan, dan jarak rapor ke pengaturan standar bawaan?')) return;
       appState.themeConfig = { ...DEFAULT_THEME_CONFIG };
       saveState();
       applyGlobalThemeAndLayout();
       syncSidebarAndTopbar();
       renderLoginVisualAssets();
       switchTab('devroom');
-      showToast('Pengaturan warna, teks, dan jarak dikembalikan ke standar awal.');
+      showToast('Seluruh tulisan, warna & jarak dikembalikan ke standar.');
     }
 
     function uploadVisualAsset(assetKey, event) {
@@ -5413,31 +5291,34 @@
       reader.onload = function(e) {
         appState.assets[assetKey] = e.target.result;
         saveState();
-        renderLoginVisualAssets();
         syncSidebarAndTopbar();
-        switchTab('devroom');
-        showToast('Gambar / Logo berhasil diperbarui di tampilan luar, dashboard & rapor!');
+        renderLoginVisualAssets();
+        if (activeTab === 'devroom') {
+          switchTab('devroom');
+        }
+        showToast('Logo / gambar berhasil diperbarui ke halaman depan, dashboard & dokumen rapor!');
       };
       reader.readAsDataURL(file);
     }
 
     function resetVisualAssets() {
+      if (!confirm('Kembalikan semua logo dan gambar ke tampilan bawaan aplikasi?')) return;
       appState.assets = { twhLogo: '', eraporLogo: '', cornerLogo: '', schoolPhoto: '' };
       saveState();
-      renderLoginVisualAssets();
       syncSidebarAndTopbar();
-      switchTab('devroom');
-      showToast('Semua aset logo dan gambar dikembalikan ke standar awal.');
+      renderLoginVisualAssets();
+      if (activeTab === 'devroom') switchTab('devroom');
+      showToast('Logo dan gambar dikembalikan ke bawaan.');
     }
 
     function openAddAccountModal() {
-      openModal('+ Buat Akun Guru & Kunci Identitas Sekolah/Kepsek', renderAccountFormHtml(null));
+      openModal('+ Buat Akun Guru Baru (Identitas Sekolah Terkunci)', renderAccountFormHtml(null));
     }
 
-    function openEditAccountModal(id) {
-      const acc = appState.accounts.find(a => a.id === id);
+    function openEditAccountModal(accId) {
+      const acc = appState.accounts.find(a => a.id === accId);
       if (!acc) return;
-      openModal('✏️ Edit Akun Guru & Identitas Resmi', renderAccountFormHtml(acc));
+      openModal(`✏️ Edit Identitas Resmi & Kredensial (${acc.username})`, renderAccountFormHtml(acc));
     }
 
     function renderAccountFormHtml(acc) {
@@ -5451,62 +5332,46 @@
             </div>
             <div class="form-group">
               <label>Password Login</label>
-              <input type="text" id="acc-pass" class="form-control" value="${isEdit ? acc.password : ''}" required />
+              <input type="text" id="acc-pass" class="form-control" value="${isEdit ? acc.password : '123456'}" required />
             </div>
             <div class="form-group">
-              <label>Nama Guru / Wali Kelas (Terkunci di Akun Guru)</label>
+              <label>Nama Guru / Wali Kelas (Terkunci untuk Guru)</label>
               <input type="text" id="acc-guru" class="form-control" value="${isEdit ? acc.namaGuru : ''}" required />
             </div>
             <div class="form-group">
-              <label>NIP Guru (Terkunci di Akun Guru)</label>
+              <label>NIP Guru / Wali Kelas (Terkunci untuk Guru)</label>
               <input type="text" id="acc-nipguru" class="form-control" value="${isEdit ? (acc.nipGuru || '') : ''}" required />
             </div>
             <div class="form-group">
-              <label>Nama Sekolah (Terkunci di Akun Guru)</label>
+              <label>Nama Sekolah (Terkunci untuk Guru)</label>
               <input type="text" id="acc-sekolah" class="form-control" value="${isEdit ? acc.namaSekolah : 'SD NEGERI NO 101929 PERBAUNGAN'}" required />
             </div>
             <div class="form-group">
-              <label>NPSN Sekolah (Terkunci di Akun Guru)</label>
-              <input type="text" id="acc-npsn" class="form-control" value="${isEdit ? acc.npsn : '10209439'}" required />
+              <label>NPSN (Terkunci untuk Guru)</label>
+              <input type="text" id="acc-npsn" class="form-control" value="${isEdit ? acc.npsn : '10209345'}" required />
             </div>
             <div class="form-group">
-              <label>Nama Kepala Sekolah (Terkunci di Akun Guru)</label>
+              <label>Nama Kepala Sekolah (Terkunci untuk Guru)</label>
               <input type="text" id="acc-kepsek" class="form-control" value="${isEdit ? acc.namaKepsek : 'PAINI WIDDAD, S.Pd'}" required />
             </div>
             <div class="form-group">
-              <label>NIP Kepala Sekolah (Terkunci di Akun Guru)</label>
+              <label>NIP Kepala Sekolah (Terkunci untuk Guru)</label>
               <input type="text" id="acc-nipkepsek" class="form-control" value="${isEdit ? (acc.nipKepsek || '') : '198301202005022002'}" required />
             </div>
             <div class="form-group">
               <label>Kelas / Rombel</label>
-              <input type="text" id="acc-kelas" class="form-control" value="${isEdit ? acc.kelas : 'Kelas 4 B'}" required />
-            </div>
-            <div class="form-group">
-              <label>Fase</label>
-              <select id="acc-fase" class="form-control">
-                <option value="A" ${isEdit && acc.fase === 'A' ? 'selected' : ''}>A</option>
-                <option value="B" ${!isEdit || acc.fase === 'B' ? 'selected' : ''}>B</option>
-                <option value="C" ${isEdit && acc.fase === 'C' ? 'selected' : ''}>C</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>Kabupaten / Kota</label>
-              <input type="text" id="acc-kab" class="form-control" value="${isEdit ? acc.kabKota : 'Perbaungan'}" />
-            </div>
-            <div class="form-group">
-              <label>Tanggal Rapor</label>
-              <input type="text" id="acc-tgl" class="form-control" value="${isEdit ? acc.tanggalRapor : '20 Juni 2026'}" />
-            </div>
-            <div class="form-group full">
-              <label>Alamat Sekolah</label>
-              <input type="text" id="acc-alamat" class="form-control" value="${isEdit ? acc.alamatSekolah : 'Jalan Rumah Sakit Perbaungan'}" />
+              <input type="text" id="acc-kelas" class="form-control" value="${isEdit ? acc.kelas : 'Kelas 4 A'}" required />
             </div>
             <div class="form-group">
               <label>Status Akun</label>
               <select id="acc-active" class="form-control">
                 <option value="true" ${!isEdit || acc.active ? 'selected' : ''}>Aktif</option>
-                <option value="false" ${isEdit && !acc.active ? 'selected' : ''}>Nonaktif (Tangguhkan)</option>
+                <option value="false" ${isEdit && !acc.active ? 'selected' : ''}>Nonaktif</option>
               </select>
+            </div>
+            <div class="form-group full">
+              <label>Alamat Sekolah</label>
+              <input type="text" id="acc-alamat" class="form-control" value="${isEdit ? (acc.alamatSekolah || '') : 'Jalan Rumah Sakit Perbaungan'}" />
             </div>
           </div>
           <div style="margin-top:16px; display:flex; justify-content:flex-end; gap:8px;">
@@ -5522,12 +5387,12 @@
       const username = document.getElementById('acc-user').value.trim();
       const dup = appState.accounts.find(a => a.id !== editId && a.username.toLowerCase() === username.toLowerCase());
       if (dup) {
-        showToast('Username sudah digunakan oleh akun lain!', 'error');
+        showToast('Username sudah digunakan akun lain!', 'error');
         return;
       }
 
       const existing = editId ? appState.accounts.find(a => a.id === editId) : null;
-      const obj = {
+      const newObj = {
         id: editId || ('acc-' + Date.now()),
         username,
         password: document.getElementById('acc-pass').value.trim(),
@@ -5535,52 +5400,46 @@
         nipGuru: document.getElementById('acc-nipguru').value.trim(),
         role: existing ? existing.role : 'guru',
         kelas: document.getElementById('acc-kelas').value.trim(),
-        fase: document.getElementById('acc-fase').value,
+        fase: existing ? existing.fase : 'B',
         npsn: document.getElementById('acc-npsn').value.trim(),
         namaSekolah: document.getElementById('acc-sekolah').value.trim(),
         namaKepsek: document.getElementById('acc-kepsek').value.trim(),
         nipKepsek: document.getElementById('acc-nipkepsek').value.trim(),
         alamatSekolah: document.getElementById('acc-alamat').value.trim(),
-        kabKota: document.getElementById('acc-kab').value.trim(),
-        tanggalRapor: document.getElementById('acc-tgl').value.trim(),
+        kabKota: existing ? existing.kabKota : 'Perbaungan',
+        tanggalRapor: existing ? existing.tanggalRapor : '20 Juni 2026',
         active: document.getElementById('acc-active').value === 'true'
       };
 
-      if (editId && existing) {
-        Object.assign(existing, obj);
+      if (editId) {
+        const idx = appState.accounts.findIndex(a => a.id === editId);
+        if (idx >= 0) appState.accounts[idx] = newObj;
+        showToast('Identitas resmi sekolah & akun guru diperbarui.');
       } else {
-        appState.accounts.push(obj);
-        ensurePeriodBucket(appState.activePeriod, obj.id);
+        appState.accounts.push(newObj);
+        appState.userData[newObj.id] = { [appState.activePeriod]: createEmptyBucket() };
+        showToast('Akun guru baru berhasil dibuat dengan ruang data terisolasi.');
       }
 
-      appState.lastPreviewAccountId = obj.id;
-      appState.selectedLoginSchoolName = obj.namaSekolah;
+      appState.lastPreviewAccountId = newObj.id;
+      appState.selectedLoginSchoolName = newObj.namaSekolah;
       saveState();
       syncSidebarAndTopbar();
       renderLoginVisualAssets();
       closeModal();
       switchTab('devroom');
-      showToast('Akun guru dan identitas sekolah/kepsek berhasil disimpan.');
     }
 
-    function deleteTeacherAccount(id) {
-      const acc = appState.accounts.find(a => a.id === id);
+    function deleteTeacherAccount(accId) {
+      const acc = appState.accounts.find(a => a.id === accId);
       if (!acc || acc.role === 'developer') return;
-      if (!confirm(`Hapus akun guru "${acc.namaGuru}" (${acc.username})?`)) return;
-      appState.accounts = appState.accounts.filter(a => a.id !== id);
-      delete appState.userData[id];
+      if (!confirm(`Hapus akun guru "${acc.namaGuru}" (${acc.username}) beserta seluruh data kelasnya?`)) return;
+      appState.accounts = appState.accounts.filter(a => a.id !== accId);
+      delete appState.userData[accId];
       saveState();
       renderLoginVisualAssets();
       switchTab('devroom');
       showToast('Akun guru berhasil dihapus.');
-    }
-
-    function updateDevSecretKey() {
-      const val = document.getElementById('dev-secret-key-field').value.trim();
-      if (!val) return;
-      appState.devSecretKey = val;
-      saveState();
-      showToast('Kunci otorisasi Ruang Rahasia berhasil diperbarui.');
     }
 
     function addBlacklistItem(e) {
@@ -5590,68 +5449,38 @@
       appState.blacklist.push({ value: val, reason });
       saveState();
       switchTab('devroom');
-      showToast(`"${val}" ditambahkan ke daftar hitam.`);
+      showToast('Target berhasil ditambahkan ke daftar hitam.', 'warn');
     }
 
     function removeBlacklist(idx) {
       appState.blacklist.splice(idx, 1);
       saveState();
       switchTab('devroom');
+      showToast('Blokir berhasil dibuka.');
     }
 
-    function downloadFullMasterJson() {
-      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `MASTER_ERAPOR_SD_${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Master Database JSON berhasil diunduh.');
-    }
-
-    function restoreFullMasterJson(event) {
-      const file = event.target.files[0];
-      event.target.value = '';
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          if (!parsed.accounts || !parsed.userData) {
-            showToast('File Master Database JSON tidak valid.', 'error');
-            return;
-          }
-          appState = parsed;
-          appState.themeConfig = { ...DEFAULT_THEME_CONFIG, ...(appState.themeConfig || {}) };
-          saveState();
-          applyGlobalThemeAndLayout();
-          syncSidebarAndTopbar();
-          renderLoginVisualAssets();
-          switchTab('devroom');
-          showToast('Seluruh Master Database berhasil dipulihkan!');
-        } catch (err) {
-          showToast('Gagal memulihkan file Master JSON.', 'error');
-        }
-      };
-      reader.readAsText(file);
+    function updateDevSecretKey(e) {
+      e.preventDefault();
+      appState.devSecretKey = document.getElementById('new-dev-key').value.trim();
+      saveState();
+      showToast('Kunci otorisasi rahasia pengembang diperbarui.');
     }
 
     // =========================================================================
-    // INISIALISASI APLIKASI SAAT HALAMAN DIMUAT
+    // INISIALISASI APLIKASI
     // =========================================================================
-    window.addEventListener('DOMContentLoaded', () => {
+    (function initApp() {
       loadState();
       applyGlobalThemeAndLayout();
       renderLoginVisualAssets();
-      const savedSessId = sessionStorage.getItem(SESSION_KEY);
-      if (savedSessId) {
-        const found = appState.accounts.find(a => a.id === savedSessId && a.active);
+      const savedSessionId = sessionStorage.getItem(SESSION_KEY);
+      if (savedSessionId) {
+        const found = appState.accounts.find(a => a.id === savedSessionId && a.active);
         if (found) {
           loginSuccess(found);
         }
       }
-    });
+    })();
   </script>
 </body>
 </html>
