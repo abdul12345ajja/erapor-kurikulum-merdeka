@@ -1625,7 +1625,7 @@
   <section id="login-screen" class="no-print">
     <div class="top-maroon-bar">
       <div class="top-bar-school-pill" id="login-topbar-school-info">
-        <span>🏫 SD NEGERI NO 101929 PERBAUNGAN • NPSN: 10209345 • Tahun Pelajaran 2025/2026 (Semester 2)</span>
+        <span>🏫 SD NEGERI NO 101929 PERBAUNGAN • NPSN: 10209439 • Tahun Pelajaran 2026/2027 (Semester 1)</span>
       </div>
 
       <div class="top-bar-actions">
@@ -2215,14 +2215,14 @@
         accounts: [
           {
             id: 'acc-dev-1',
-            username: 'harisdev',
+            username: 'haris',
             password: 'haris2025',
             namaGuru: 'Abdul Patah Haris, S.Pd.I, Gr',
             nipGuru: '19920817 202221 1 012',
             role: 'developer',
             kelas: 'Kelas 4 A',
             fase: 'B',
-            npsn: '10209345',
+            npsn: '10209439',
             namaSekolah: 'SD NEGERI NO 101929 PERBAUNGAN',
             namaKepsek: 'PAINI WIDDAD, S.Pd',
             nipKepsek: '198301202005022002',
@@ -2240,9 +2240,9 @@
             role: 'guru',
             kelas: 'Kelas 4 A',
             fase: 'B',
-            npsn: '10209345',
+            npsn: '10209439',
             namaSekolah: 'SD NEGERI NO 101929 PERBAUNGAN',
-            namaKepsek: 'PAINI WIDDAD, S.Pd',
+            namaKepsek: 'AINI WIDDAD, S.Pd',
             nipKepsek: '198301202005022002',
             alamatSekolah: 'Jalan Rumah Sakit Perbaungan',
             kabKota: 'Perbaungan',
@@ -2470,7 +2470,7 @@
 
       const namaSekolahTampil = appState.selectedLoginSchoolName || (prof && prof.namaSekolah) || 'SD NEGERI NO 101929 PERBAUNGAN';
       const matchedBySchool = appState.accounts.find(a => a.namaSekolah === namaSekolahTampil) || prof;
-      const npsnTampil = (matchedBySchool && matchedBySchool.npsn) ? matchedBySchool.npsn : '10209345';
+      const npsnTampil = (matchedBySchool && matchedBySchool.npsn) ? matchedBySchool.npsn : '10209439';
 
       const topbarInfo = document.getElementById('login-topbar-school-info');
       if (topbarInfo) {
@@ -2519,7 +2519,7 @@
       const prof = getActiveProfile();
       const namaSekolahTampil = appState.selectedLoginSchoolName || prof.namaSekolah || 'SD NEGERI NO 101929 PERBAUNGAN';
       const matchedBySchool = appState.accounts.find(a => a.namaSekolah === namaSekolahTampil) || prof;
-      const npsnTampil = (matchedBySchool && matchedBySchool.npsn) ? matchedBySchool.npsn : '10209345';
+      const npsnTampil = (matchedBySchool && matchedBySchool.npsn) ? matchedBySchool.npsn : '10209439';
 
       const twhBox = document.getElementById('login-twh-logo-box');
       const eraporBox = document.getElementById('login-erapor-logo-box');
@@ -5467,7 +5467,7 @@
             </div>
             <div class="form-group">
               <label>NPSN Sekolah (Terkunci di Akun Guru)</label>
-              <input type="text" id="acc-npsn" class="form-control" value="${isEdit ? acc.npsn : '10209345'}" required />
+              <input type="text" id="acc-npsn" class="form-control" value="${isEdit ? acc.npsn : '10209439'}" required />
             </div>
             <div class="form-group">
               <label>Nama Kepala Sekolah (Terkunci di Akun Guru)</label>
