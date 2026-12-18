@@ -1859,13 +1859,27 @@
       raporPagePadH: 11
     };
 
-    const DEFAULT_TWH_SVG = `<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-      <polygon points="60,4 75,28 104,22 97,51 116,74 90,88 92,115 60,102 28,115 30,88 4,74 23,51 16,22 45,28" fill="#1C75BC" stroke="#ffffff" stroke-width="4"/>
-      <polygon points="60,13 72,33 96,28 90,52 106,71 84,83 86,106 60,95 34,106 36,83 14,71 30,52 24,28 48,33" fill="#29ABE2"/>
-      <circle cx="60" cy="62" r="28" fill="#ffffff" stroke="#1C75BC" stroke-width="2.5"/>
-      <path d="M60,39 L65,52 L79,52 L68,60 L72,73 L60,65 L48,73 L52,60 L41,52 L55,52 Z" fill="#F7941D"/>
-      <path d="M40,76 Q60,89 80,76" fill="none" stroke="#1C75BC" stroke-width="4" stroke-linecap="round"/>
-      <circle cx="60" cy="59" r="5" fill="#1C75BC"/>
+    const DEFAULT_TWH_SVG = `<svg viewBox="0 0 200 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <!-- Segi lima Tut Wuri Handayani -->
+      <path d="M100 12 L182 68 L156 174 L100 188 L44 174 L18 68 Z" fill="#1C94D2" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M100 18 L176 70 L152 169 L100 182 L48 169 L24 70 Z" fill="#1C94D2" stroke="#000000" stroke-width="3.5" stroke-linejoin="round"/>
+      <!-- Lengkung teks Tut Wuri Handayani -->
+      <defs>
+        <path id="twhArc" d="M 38,88 A 66,66 0 0,1 162,88" />
+      </defs>
+      <text font-family="Arial, Helvetica, sans-serif" font-size="14.5" font-weight="900" fill="#000000" letter-spacing="0.8">
+        <textPath href="#twhArc" startOffset="50%" text-anchor="middle">TUT WURI HANDAYANI</textPath>
+      </text>
+      <!-- Ekor/bulu atas -->
+      <path d="M88 68 L95 102 L105 102 L112 68 L104 71 L100 60 L96 71 Z" fill="#ffffff" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
+      <!-- Sayap kiri dan kanan -->
+      <path d="M100 144 C78 144 56 130 50 104 C50 96 54 90 60 88 C58 98 64 106 74 108 C80 109 86 107 90 104 C92 114 96 122 100 128 Z" fill="#ffffff" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M100 144 C122 144 144 130 150 104 C150 96 146 90 140 88 C142 98 136 106 126 108 C120 109 114 107 110 104 C108 114 104 122 100 128 Z" fill="#ffffff" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
+      <!-- Nyala api kuning & pegangan belencong -->
+      <path d="M100 94 C93 108 93 122 100 127 C107 122 107 108 100 94 Z" fill="#FFE600" stroke="#000000" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M95 127 L105 127 L107 148 L93 148 Z" fill="#ffffff" stroke="#000000" stroke-width="2.2" stroke-linejoin="round"/>
+      <!-- Buku terbuka di bagian bawah -->
+      <path d="M62 152 Q82 146 100 154 Q118 146 138 152 L134 162 Q116 156 100 164 Q84 156 66 162 Z" fill="#ffffff" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
     </svg>`;
 
     const DEFAULT_RAMAH_SVG = `
