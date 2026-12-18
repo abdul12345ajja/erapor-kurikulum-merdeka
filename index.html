@@ -1,665 +1,87 @@
-<!doctype html>
-<html lang="en"  class="sd-theme     ">
-
+<!DOCTYPE html>
+<html lang="id">
 <head>
-	<!-- Required meta tags -->
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<!--favicon-->
-	<link rel="icon" href="http://localhost:8535/assets/images/favicon-32x32.png" type="image/png" />
-	<!--plugins-->
-	<link rel="stylesheet" href="http://localhost:8535/assets/plugins/notifications/css/lobibox.min.css" />
-	<link href="http://localhost:8535/assets/plugins/simplebar/css/simplebar.css" rel="stylesheet" />
-	<link href="http://localhost:8535/assets/plugins/perfect-scrollbar/css/perfect-scrollbar.css" rel="stylesheet" />
-	<link href="http://localhost:8535/assets/plugins/metismenu/css/metisMenu.min.css" rel="stylesheet" />
-	 
-	<link href="http://localhost:8535/assets/plugins/select2/css/select2.min.css" rel="stylesheet" />
-	<link href="http://localhost:8535/assets/plugins/select2/css/select2-bootstrap4.css" rel="stylesheet" />
-	<link href="http://localhost:8535/assets/plugins/datatable/css/responsive.bootstrap5.min.css" rel="stylesheet" />
-	<link rel="stylesheet" href="http://localhost:8535/assets/plugins/bootstrap-material-datetimepicker/css/bootstrap-material-datetimepicker.min.css">
-	<!-- loader-->
-	<link rel="stylesheet" href="http://localhost:8535/assets/plugins/sweetalert/sweetalert.css">
-	
-	<link href="http://localhost:8535/assets/css/pace.min.css" rel="stylesheet" />
-	<script src="http://localhost:8535/assets/js/pace.min.js"></script>
-	<!-- Bootstrap CSS -->
-	<link href="http://localhost:8535/assets/css/bootstrap.min.css" rel="stylesheet">
-	<link href="http://localhost:8535/assets/css/bootstrap-extended.css" rel="stylesheet">
-	<link href="http://localhost:8535/assets/material/css/roboto.min.css?family=Roboto%3Awght%40400%3B500&display=swap" rel="stylesheet">
-	<link href="http://localhost:8535/assets/material/css/material-icons.min.css?family=Material+Icons" rel="stylesheet">
-	<link href="http://localhost:8535/assets/css/app.css" rel="stylesheet">
-	<link href="http://localhost:8535/assets/css/icons.css" rel="stylesheet">
-	<!-- Theme Style CSS -->
-	<link rel="stylesheet" href="http://localhost:8535/assets/css/dark-theme.css" />
-	<link rel="stylesheet" href="http://localhost:8535/assets/css/semi-dark.css" />
-	<link rel="stylesheet" href="http://localhost:8535/assets/css/sd-theme.css" />
-	<link rel="stylesheet" href="http://localhost:8535/assets/css/header-colors.css" />
-	
-	<title>e-Rapor SD - Aplikasi e-Rapor Jenjang Sekolah Dasar | Direktorat SD </title>
-	<script type="text/javascript">
-		const _BASE_URL = 'http://localhost:8535/',
-			_CURRENT_URL = 'http://localhost:8535/dashboard/guru';
-	</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>e-Rapor SD - Portal Guru</title>
+  <link href="https://jsdelivr.net" rel="stylesheet">
+  <link href="https://jsdelivr.net" rel="stylesheet">
+  <style>
+    body { background-color: #f4f6f9; font-family: system-ui, -apple-system, sans-serif; }
+    .sidebar { min-height: 100vh; background: #1e293b; color: #fff; }
+    .sidebar a { color: #cbd5e1; text-decoration: none; display: block; padding: 10px 16px; border-radius: 6px; margin-bottom: 4px; }
+    .sidebar a:hover, .sidebar a.active { background: #0d6efd; color: #fff; }
+    .stat-card { border: none; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+  </style>
 </head>
+<body>
+<div class="d-flex">
+  <!-- Sidebar Kiri dengan Icon e-Rapor -->
+  <div class="sidebar p-3" style="width: 250px;">
+    <div class="d-flex align-items-center mb-4 pb-2 border-bottom border-secondary">
+      <svg width="36" height="36" viewBox="0 0 64 64" class="me-2">
+        <rect width="64" height="64" rx="14" fill="#0d6efd"/>
+        <path d="M12 24l20-9 20 9-20 9-20-9z" fill="#ffffff"/>
+        <path d="M18 29v10c0 4 6 8 14 8s14-4 14-8V29l-14 6-14-6z" fill="#ffc107"/>
+      </svg>
+      <span class="fw-bold fs-5">e-Rapor SD</span>
+    </div>
+    <a href="#dashboard" class="active"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a>
+    <a href="#profil"><i class="bi bi-person me-2"></i>Profil Guru</a>
+    <a href="#tp"><i class="bi bi-list-check me-2"></i>Tujuan Pembelajaran</a>
+    <a href="#input"><i class="bi bi-pencil-square me-2"></i>Input Nilai</a>
+    <a href="#rekap"><i class="bi bi-table me-2"></i>Nilai Tersimpan</a>
+    <a href="#cek"><i class="bi bi-bar-chart me-2"></i>Cek Penilaian</a>
+  </div>
 
-<body  onload="load_konten()" class="content">
-	<!--wrapper-->
-	<div class="wrapper">
-		<!--sidebar wrapper -->
-		<div class="sidebar-wrapper" data-simplebar="true">
-			<div class="sidebar-header">
-				<div>
-					<img src="http://localhost:8535/assets/images/logo-icon.png" class="logo-icon" alt="logo icon">
-				</div>
-				<div>
-				<h4 class="logo-text">e-Rapor SD</h4>
-				</div>
-				<div class="toggle-icon ms-auto"><i class='bx bx-arrow-to-left'></i>
-				</div>
-			</div>
-			<!--navigation-->
-			<ul class="metismenu" id="menu">
-				<li class="mm-active">
-					<a href="http://localhost:8535/dashboard">
-						<div class="parent-icon"> <i class="bx bxs-dashboard"></i>
-						</div>
-						<div class="menu-title">Dashboard</div>
-					</a>
-				</li>
-				<li class="">
-					<a href="http://localhost:8535/profile_guru">
-						<div class="bx bx-id-card"></div>
-						<div class="menu-title">Profile</div>
-					</a>
-				</li>
+  <!-- Konten Utama -->
+  <div class="flex-grow-1">
+    <!-- Header Atas dengan Logo Tut Wuri Handayani -->
+    <nav class="navbar bg-white shadow-sm px-4 py-2 d-flex justify-content-between">
+      <span class="badge bg-primary fs-6">Semester 2026/2027 Ganjil</span>
+      <div class="d-flex align-items-center">
+        <div class="text-end me-3">
+          <div class="fw-bold small">ABDUL PATAH HARIS</div>
+          <div class="text-muted" style="font-size: 12px;">Guru / Wali Kelas</div>
+        </div>
+        <img src="https://wikimedia.org" alt="Logo Tut Wuri" width="40" height="40" class="rounded-circle border p-1">
+      </div>
+    </nav>
 
-				<li class="">
-					<a href="http://localhost:8535/tujuan_pembelajaran">
-						<div class="parent-icon"> <i class="bx bx-add-to-queue"></i>
-						</div>
-						<div class="menu-title">Tujuan Pembelajaran</div>
-					</a>
-				</li>
-				   
+    <div class="container-fluid p-4">
+      <div class="alert alert-primary border-0 shadow-sm">
+        <h6 class="fw-bold mb-1">Selamat Datang di Portal e-Rapor SD</h6>
+        <small>Login sebagai Guru pada <strong>SDN 101929 Perbaungan</strong></small>
+      </div>
 
-			
-				<li class="">
-					<a href="javascript:;" class="has-arrow">
-						<div class="parent-icon"><i class='bx bx-book'></i>
-						</div>
-						<div class="menu-title">Input Nilai Rapor</div>
-					</a>
-					<ul>
-						<li class=""> <a href="http://localhost:8535/input_nil_rapor"><i class="bx bx-right-arrow-alt"></i>Input Nilai Rapor</a>
-						</li>
-						<li class=""> <a href="http://localhost:8535/import_nil_rapor"><i class="bx bx-right-arrow-alt"></i>Import Nilai Rapor</a>
-						</li>
-						 
-					</ul>
-				</li>
-				<li class="">
-					<a href="javascript:;" class="has-arrow">
-						<div class="parent-icon"><i class='bx bx-book'></i>
-						</div>
-						<div class="menu-title">Nilai Tersimpan</div>
-					</a>
-					<ul>
-					
-						<li class=""> <a href="http://localhost:8535/nilai_raporterkirim"><i class="bx bx-right-arrow-alt"></i>Cek Nilai Rapor</a>
-						</li>
-						<li class=""> <a href="http://localhost:8535/deskripsi_raporterkirim"><i class="bx bx-right-arrow-alt"></i>Cek Deskripsi Rapor</a>
-						</li>
-						 
-					</ul>
-				</li>
-				
-								 			 
-							 
-				<li class="">
-					<a href="javascript:;" class="has-arrow">
-						<div class="parent-icon"><i class="bx bxs-graduation"></i>
-						</div>
-						<div class="menu-title">Cek Penilaian</div>
-					</a>
-					<ul>
-					<li class=""> <a href="http://localhost:8535/status_nilaiguru"><i class="bx bx-right-arrow-alt"></i>Status Penilaian</a></li>
-					<li class=""> <a href="http://localhost:8535/guruperkembangan_nilai"><i class="bx bx-right-arrow-alt"></i>Capaian Nilai Rapor</a></li> 
-					<li class=""> <a href="http://localhost:8535/guru_grafriwayatnilai"><i class="bx bx-right-arrow-alt"></i>Grafik Nilai Rapor</a></li> 
-					 	 
-					</ul>
-				</li> 
+      <!-- Kartu Rekap Data -->
+      <div class="row g-3 mb-4">
+        <div class="col-md-2 col-6"><div class="card stat-card p-3"><small class="text-muted">Rombel</small><h4 class="fw-bold text-primary mb-0">6</h4></div></div>
+        <div class="col-md-2 col-6"><div class="card stat-card p-3"><small class="text-muted">Siswa</small><h4 class="fw-bold text-success mb-0">142</h4></div></div>
+        <div class="col-md-2 col-6"><div class="card stat-card p-3"><small class="text-muted">Mapel</small><h4 class="fw-bold text-info mb-0">1</h4></div></div>
+        <div class="col-md-2 col-6"><div class="card stat-card p-3"><small class="text-muted">Pembelajaran</small><h4 class="fw-bold text-warning mb-0">6</h4></div></div>
+        <div class="col-md-2 col-6"><div class="card stat-card p-3"><small class="text-muted">Ekskul</small><h4 class="fw-bold text-secondary mb-0">0</h4></div></div>
+        <div class="col-md-2 col-6"><div class="card stat-card p-3"><small class="text-muted">Peserta Ekskul</small><h4 class="fw-bold text-secondary mb-0">0</h4></div></div>
+      </div>
 
-							 <li class="menu-label">Keluar</li>
-				<li> 
-					<a href="http://localhost:8535/logout">
-						<div class="bx bx-log-out"></div>
-						<div class="menu-title">Keluar</div>
-					</a>
-				</li>
-				<li class="menu-label"></li>
-				<li class="menu-label"></li>
-
-			</ul>			<!--end navigation-->
-		</div>
-		<!--end sidebar wrapper -->
-		<!--start header -->
-		<header>
-			<div class="topbar d-flex align-items-center">
-				<nav class="navbar navbar-expand">
-					<div class="mobile-toggle-menu"><i class='bx bx-menu'></i>
-					</div>
-					<div class="search-bar flex-grow-1">
-					<div class="position-relative search-bar-box fw-bold fs-5 text-light">
-						Aplikasi e-Rapor |  2026/2027 Ganjil							
-						</div>
-					</div>
-					<div class="top-menu ms-auto">
-						
-					</div>
-					<div class="user-box dropdown">
-						<a class="d-flex align-items-center nav-link dropdown-toggle dropdown-toggle-nocaret" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-						<img src="http://localhost:8535/assets/images/tutwuri.png" class="user-img" alt="user avatar">
-						 	<div class="user-info ps-3">
-								<p class="user-name mb-0">ABDUL PATAH HARIS</p>
-								<p class="designattion mb-0">Guru</p>
-							</div>
-						</a>
-						<ul class="dropdown-menu dropdown-menu-end">
-							<li><a class="dropdown-item" href="http://localhost:8535/profile_guru"><i class="bx bx-user"></i><span>Profil</span></a>
-							</li>
-							<li>
-								<div class="dropdown-divider mb-0"></div>
-							</li>
-							<li><a class="dropdown-item" href="javascript:;" onclick="ubah_thema()"><i class="bx bx-cog"></i><span>Ubah Tampilan</span></a>
-							</li> 
-							<li>
-								<div class="dropdown-divider mb-0"></div>
-							</li>
-							<li><a class="dropdown-item" onClick="info_apperapor()"><i class="bx bxs-info-circle"></i><span>Info Aplikasi</span></a>
-							</li>
-							<li>
-								<div class="dropdown-divider mb-0"></div>
-							</li>
-							<li><a class="dropdown-item" href="http://localhost:8535/logout"><i class='bx bx-log-out-circle'></i><span>Keluar</span></a>
-							</li>
-						</ul>
-					</div>
-				</nav>
-			</div>
-		</header>
-		<!--end header -->
-		<!--start page wrapper -->
-		<div class="page-wrapper">
-			<div class="page-content">
-			<div class="my-3 border-top"></div>  
-												 
-<div class="row">
-	<div class="col-sm-12">
-	<div class="alert alert-primary border-0 bg-primary alert-dismissible fade show py-2">
-		<div class="d-flex align-items-center">
-			<div class="font-35 text-white"><i class='bx bx-check-shield'></i>
-			</div>
-			<div class="ms-3">
-				<h6 class="mb-0 text-white">Selamat Datang di Halaman Guru dan Wali, Aplikasi e-Rapor SD </h6>
-				<div class="my-1 border-top"></div> 
-				<div class="text-white">Anda sedang Login Sebagai Guru pada SD NEGERI NO 101929 PERBAUNGAN, Semester 2026/2027 Ganjil</div>
-			</div>
-		</div>
-		
-	</div>
-	</div>
- 
+      <!-- Tabel Progres Kerja -->
+      <div class="card stat-card p-3">
+        <h6 class="fw-bold mb-3">Status Kerja Guru dan Wali Kelas (Progres: 99.5%)</h6>
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead class="table-light">
+              <tr><th>No</th><th>Kegiatan Utama</th><th>Status</th><th>Progres</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>Input Tujuan Pembelajaran</td><td><span class="badge bg-success">Selesai</span></td><td>100%</td></tr>
+              <tr><td>2</td><td>Input Nilai Pelajaran</td><td><span class="badge bg-success">Selesai</span></td><td>99%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
-										
-<div class="my-3 border-top"></div> 
-			<div class="row"> 
-				<div class="col-sm-8"> 
-					<div class="card"> 
-						<div class="card-header bg-primary"> 
-						<h6 class="mb-0 text-uppercase text-light">Rekap Data</h6>	 
-						</div>
-						<div class="card-body"> 
-							<div class="row row-cols-2 row-cols-sm-2 row-cols-md-3 row-cols-xl-3"> 
-							
-								
-							<div class="col">
-									<div class="card radius-10 bg-gradient-cosmic bg-gradient">
-										<div class="card-body">
-											<div class="d-flex align-items-center">
-												<div>
-													<h6 class="mb-0  text-white">Rombel </h6>
-													<h5 class="my-1  text-white">6</h5>
-												</div>
-												<div class=" text-white ms-auto font-35"><i class='bx bx-buildings'></i>
-												</div>
-											</div>
-										</div>
-									</div>
-								</div>
-			
-								<div class="col">
-									<div class="card radius-10 bg-gradient-ohhappiness">
-										<div class="card-body">
-											<div class="d-flex align-items-center">
-												<div>
-													<h6 class="mb-0 text-white">Siswa</h6>
-													<h5 class="my-1 text-white">142</h5>
-												</div>
-												<div class=" text-white ms-auto font-35"><i class='bx bxs-group'></i>
-												</div>
-											</div>
-										</div>
-									</div>
-								</div>
-			
-								<div class="col">
-									<div class="card radius-10 bg-gradient-ibiza bg-gradient">
-										<div class="card-body">
-											<div class="d-flex align-items-center">
-												<div>
-												<h6 class="mb-0  text-white">Mapel </h6>
-												<h5 class="my-1  text-white">1</h5>
-												</div>
-												<div class="text-white ms-auto font-35 "><i class='bx bx-book'></i>
-												</div>
-											</div>
-										</div>
-									</div>
-								</div>
-								
-								<div class="col">
-									<div class="card radius-10 bg-facebook">
-										<div class="card-body">
-											<div class="d-flex align-items-center">
-												<div>
-												<h6 class="mb-0 text-white">Pembelajaran</h6>
-												<h5 class="my-1 text-white">6</h5>
-												</div>
-												<div class=" text-white ms-auto font-35"><i class='bx bxs-graduation'></i>
-												</div>
-											</div>
-										</div>
-									</div>
-								</div>
-									
-							<div class="col">
-									<div class="card radius-10 bg-gradient-orange">
-										<div class="card-body">
-											<div class="d-flex align-items-center">
-												<div>
-												<h6 class="mb-0 text-white">Ekskul</h6>
-												<h5 class="my-1 text-white">0</h5>
-												</div>
-												<div class=" text-white ms-auto font-35"><i class='bx bxs-diamond'></i>
-												</div>
-											</div>
-										</div>
-									</div>
-								</div>
-			
-								
-								<div class="col">
-									<div class="card radius-10 bg-primary bg-gradient">
-										<div class="card-body">
-											<div class="d-flex align-items-center">
-												<div>
-													<h6 class="mb-0 text-white">Peserta Ekskul</h6>
-													<h5 class="my-1 text-white">0</h5>
-												</div>
-												<div class=" text-white ms-auto font-35"><i class='bx bx-book-content'></i>
-												</div>
-											</div>
-										</div>
-									</div>
-								</div>
-								
-
-							</div>
-						
-						</div>
-					</div>
-				</div>
-				<div class="col-sm-4 d-flex"> 
-					<div class="card"> 
-						<div class="card-header bg-primary"> 
-							<h6 class="mb-0 text-uppercase text-light">Panduan Aplikasi</h6>	 
-						</div>
-						<div class="card-body"> 
-								 <div class="d-grid p-1">
-								 <div class="row">
-									<div class="col-xl-12">
-										<a href="http://localhost:8535/file_panduan/panduan.pdf" target="_blank" data-bs-toggle="tooltip" data-bs-placement="top" title="Panduan penggunaan aplikasi e-Rapor SD untuk Guru dan Wali">
-											<div class="col">
-												<div class="card radius-10 bg-gradient-burning">
-													<div class="card-body">
-														<div class="d-flex align-items-center">
-															<div class="">
-																<p class="mb-0 font-13 text-light">Panduan penggunaan aplikasi e-Rapor SD</p>
-															</div>
-															<div class="ms-auto fs-2 text-light">
-																<i class="bx bx-file"></i>
-															</div>
-														</div>
-													</div>
-												</div>
-											</div>
-										</a>
-									</div>
-
-									<div class="col-xl-12">
-										<a href="https://kurikulum.kemdikbud.go.id/file/1753346301_manage_file.pdf" target="_blank" data-bs-toggle="tooltip" data-bs-placement="top" title="Panduan Pembelajaran dan Asesmen KM">
-											<div class="col">
-												<div class="card radius-10 bg-gradient-moonlit">
-													<div class="card-body">
-														<div class="d-flex align-items-center">
-															<div class="">
-																<p class="mb-0 font-13 text-light">Panduan Pembelajaran dan Asesmen KM</p>
-															</div>
-															<div class="ms-auto fs-2 text-light">
-																<i class="bx bx-file"></i>
-															</div>
-														</div>
-													</div>
-												</div>
-											</div>
-										</a>
-									</div>									
-								</div>
-  
-								</div>
-								
-						</div>
-					</div>
-				</div>
-
-	
-				<div class="col-sm-12"> 
-					<div class="card"> 
-						<div class="card-header bg-primary"> 
-							<h6 class="mb-0 text-uppercase text-light">Status Kerja Guru dan Wali Kelas</h6>	 
-						</div>
-						<div class="card-body"> 
-					  
-							<!-- <div class="my-3 border-top"></div>  -->
-							<label for="tbl_data">Rincian Kerja Utama Guru dan Wali Kelas :</label>
-							<table id="tbl_data" class="table table-striped table-bordered nowrap table-sm" style="width:100%">
-							<thead class="bg-primary text-light">
-
-								<tr>
-									<th>No</th>
-									<th>Jenis Kegiatan Guru dan Wali Kelas</th>
-									<th>Status Pekerjaan</th> 
-									<th>Progress</th> 
-								</tr>
-							</thead>
-							<tbody>
-																	<tr>
-										<td>1</td> 
-										<td>Input Tujuan Pembelajaran</td>
-										<td><span class="badge bg-success font-13 fw-normal"><i class="bx bx-check"></i> Sudah dikerjakan</span></td> 
-										<td class="text-center">
-										<div class="progress-bar progress-bar-striped progress-bar-animated bg-success" role="progressbar" style="width: 100.00%;" aria-valuenow="100.00" aria-valuemin="0" aria-valuemax="100">100.00%</div>	
-										</td> 
-									</tr>
-								 
-																	<tr>
-										<td>2</td> 
-										<td>Input Nilai Mata Pelajaran</td>
-										<td><span class="badge bg-success font-13 fw-normal"><i class="bx bx-check"></i> Sudah dikerjakan</span></td> 
-										<td class="text-center">
-										<div class="progress-bar progress-bar-striped progress-bar-animated bg-warning" role="progressbar" style="width: 99.00%;" aria-valuenow="99.00" aria-valuemin="0" aria-valuemax="100">99.00%</div>	
-										</td> 
-									</tr>
-								 
-								 
-
-							</tbody>
-						</table> 
-						
-						
-						<div class="my-3 border-top"></div> 			
-														<label for="progres">Progres Kerja Utama Guru dan Wali Kelas :</label>
-									
-								<div class="progress" id="progres">
-									<div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 99.5%;" aria-valuenow="99.5" aria-valuemin="0" aria-valuemax="100">99.5%</div>
-								</div>
-							<div class="my-3 border-top"></div> 
-						</div>
-					</div>
-				</div>
-				
-
-			</div>
-			
-			  
-
-				<div class="row">
-				<div class="col-md-12" id="modalku">
-
-				</div>
-				</div>
-
-			</div>
-		</div>
-		<!--end page wrapper -->
-		<!--start overlay-->
-		<div class="overlay toggle-icon"></div>
-		<!--end overlay-->
-		<!--Start Back To Top Button--> <a href="javaScript:;" class="back-to-top"><i class='bx bxs-up-arrow-alt'></i></a>
-		<!--End Back To Top Button-->
-		<footer class="page-footer">
-		<p class="mb-0 text-light"><span> Aplikasi e-Rapor SD </span> | <small class=" ">Versi 2025.1</small> | Direktorat Sekolah Dasar |<small>Ditjen PAUD Dikdasmen </small> | Kemendikdasmen</p>
- 
-		</footer>
-	</div>
-	<!--end wrapper-->
-	<!--start switcher-->
-	<div class="switcher-wrapper"> 
-		<div class="switcher-body">
-			<div class="d-flex align-items-center">
-				<h5 class="mb-0 text-uppercase">Ubah Tampilan</h5>
-				<button type="button" class="btn-close ms-auto close-switcher" aria-label="Close"></button>
-			</div>
-			<hr/>
-			<h6 class="mb-0">Gaya Tampilan</h6>
-			<hr/>
-			<div class="d-flex align-items-center justify-content-between">
-				<div class="form-check">
-					<input class="form-check-input" type="radio" name="flexRadioDefault" id="lightmode"  onclick="temanya('light-theme')"  >
-					<label class="form-check-label" for="lightmode">Terang</label>
-				</div>
-				<div class="form-check">
-					<input class="form-check-input" type="radio" name="flexRadioDefault" id="darkmode" onclick="temanya('dark-theme')"   >
-					<label class="form-check-label" for="darkmode">Gelap</label>
-				</div>
-				<div class="form-check">
-					<input class="form-check-input" type="radio" name="flexRadioDefault" id="semidark" onclick="temanya('semi-dark')"   >
-					<label class="form-check-label" for="semidark">Semi</label>
-				</div>
-			</div>
-			<hr/>
-			 
-			<div class="d-flex align-items-center justify-content-between">
-			<div class="form-check">
-				<input class="form-check-input" type="radio" id="sdtheme" name="flexRadioDefault" onclick="temanya('sd-theme')"  checked>
-				<label class="form-check-label" for="sdtheme">Default</label>
-			</div>
-			<div class="form-check">
-				<input class="form-check-input" type="radio" id="minimaltheme" name="flexRadioDefault" onclick="temanya('minimal-theme')"   >
-				<label class="form-check-label" for="minimaltheme">Minim</label>
-			</div>
-			<div class="form-check">
-				<input class="form-check-input" type="radio" name="resetthema"  onclick="reset_thema()"  >
-				<label class="form-check-label" for="resetthema">Reset</label>
-			</div>
-			</div>
-			<hr/>
-			<h6 class="mb-0">Warna Header</h6>
-			<hr/>
-			<div class="header-colors-indigators">
-				<div class="row row-cols-auto g-3">
-					<div class="col">
-						<div class="indigator headercolor1" onclick="warnaheader('color-header headercolor1')"></div>
-					</div>
-					<div class="col">
-						<div class="indigator headercolor2"  onclick="warnaheader('color-header headercolor2')"></div>
-					</div>
-					<div class="col">
-						<div class="indigator headercolor3"  onclick="warnaheader('color-header headercolor3')"></div>
-					</div>
-					<div class="col">
-						<div class="indigator headercolor4"  onclick="warnaheader('color-header headercolor4')"></div>
-					</div>
-					<div class="col">
-						<div class="indigator headercolor5"  onclick="warnaheader('color-header headercolor5')"></div>
-					</div>
-					<div class="col">
-						<div class="indigator headercolor6" onclick="warnaheader('color-header headercolor6')"></div>
-					</div>
-					<div class="col">
-						<div class="indigator headercolor7"  onclick="warnaheader('color-header headercolor7')"></div>
-					</div>
-					<div class="col">
-						<div class="indigator headercolor8" onclick="warnaheader('color-header headercolor8')"></div>
-					</div>
-				</div>
-			</div>
-			<hr/>
-			<h6 class="mb-0">Warna Menu</h6>
-			<hr/>
-			<div class="header-colors-indigators">
-				<div class="row row-cols-auto g-3">
-					<div class="col">
-						<div class="indigator sidebarcolor1" id="sidebarcolor1" onclick="warnaside('color-sidebar sidebarcolor1')"></div>
-					</div>
-					<div class="col">
-						<div class="indigator sidebarcolor2" id="sidebarcolor2" onclick="warnaside('color-sidebar sidebarcolor2')"></div>
-					</div>
-					<div class="col">
-						<div class="indigator sidebarcolor3" id="sidebarcolor3" onclick="warnaside('color-sidebar sidebarcolor3')"></div>
-					</div>
-					<div class="col">
-						<div class="indigator sidebarcolor4" id="sidebarcolor4" onclick="warnaside('color-sidebar sidebarcolor4')"></div>
-					</div>
-					<div class="col">
-						<div class="indigator sidebarcolor5" id="sidebarcolor5" onclick="warnaside('color-sidebar sidebarcolor5')"></div>
-					</div>
-					<div class="col">
-						<div class="indigator sidebarcolor6" id="sidebarcolor6" onclick="warnaside('color-sidebar sidebarcolor6')"></div>
-					</div>
-					<div class="col">
-						<div class="indigator sidebarcolor7" id="sidebarcolor7" onclick="warnaside('color-sidebar sidebarcolor7')"></div>
-					</div>
-					<div class="col">
-						<div class="indigator sidebarcolor8" id="sidebarcolor8" onclick="warnaside('color-sidebar sidebarcolor8')"></div>
-					</div>
-				</div>
-			</div> 
-					 
-		</div>
-	</div>
-	<!--end switcher-->
-	<!-- Bootstrap JS -->
-	<script src="http://localhost:8535/assets/js/bootstrap.bundle.min.js"></script>
-	<!--plugins-->
-	<script src="http://localhost:8535/assets/js/jquery.min.js"></script>
-	<script src="http://localhost:8535/assets/plugins/simplebar/js/simplebar.min.js"></script>
-	<script src="http://localhost:8535/assets/plugins/metismenu/js/metisMenu.min.js"></script>
-	<script src="http://localhost:8535/assets/plugins/perfect-scrollbar/js/perfect-scrollbar.js"></script>
-	<script src="http://localhost:8535/assets/plugins/datatable/js/jquery.dataTables.min.js"></script>
-	
-	<script src="http://localhost:8535/assets/plugins/datatable/js/dataTables.bootstrap5.min.js"></script>
-	<script src="http://localhost:8535/assets/plugins/datatable/js/responsive.bootstrap5.min.js"></script>
-	<script src="http://localhost:8535/assets/plugins/datatable/js/responsive.bootstrap5.min.js"></script>
-	<script src="http://localhost:8535/assets/plugins/notifications/js/lobibox.min.js"></script>
-	<script src="http://localhost:8535/assets/plugins/notifications/js/notifications.min.js"></script>
-	<script src="http://localhost:8535/assets/plugins/notifications/js/notification-custom-script.js"></script>
-	<!--app JS-->
- 
-	<script src="http://localhost:8535/assets/plugins/bootstrap-material-datetimepicker/js/moment.min.js"></script>	
-	<script src="http://localhost:8535/assets/plugins/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.min.js"></script>
-<script src="http://localhost:8535/assets/plugins/sweetalert/sweetalert.min.js"></script>
-<script src="http://localhost:8535/assets/js/loadingoverlay.min.js"></script>
-	<!--app JS-->
-	<!--app dari lama-->
-	 
-	<!--app dari lama-->
-	<script src="http://localhost:8535/assets/js/app.js"></script>
-	
-	<script type="text/javascript">
-$.LoadingOverlay("show");	
-function load_konten() {
-	$.LoadingOverlay("hide");
-	
-}
-function ubah_thema() { 
-		$(".switcher-wrapper").toggleClass("switcher-toggled");
-}
-
-function temanya(a) {
-		$(".content").LoadingOverlay('show');
-		$.ajax({
-			url: "http://localhost:8535/pilihtema",
-			method: "POST",
-			data: {
-				iddata: a
-			},
-			success: function(f) {
-				location.reload();
-			}
-		})
-
-	}
- 
-	function warnaheader(a) {
-		$(".content").LoadingOverlay('show');
-		$.ajax({
-			url: "http://localhost:8535/pilihwarnaheader",
-			method: "POST",
-			data: {
-				iddata: a
-			},
-			success: function(f) {
-				location.reload();
-			}
-		})
-
-	}
- 
-	function warnaside(a) {
-		$(".content").LoadingOverlay('show');
-		$.ajax({
-			url: "http://localhost:8535/pilihwarnaside",
-			method: "POST",
-			data: {
-				iddata: a
-			},
-			success: function(f) {
-				location.reload();
-			}
-		})
-
-	}
-	function reset_thema() {
-		$(".content").LoadingOverlay('show');
-		$.ajax({
-			url: "http://localhost:8535/resetthema",
-			method: "POST",
-			success: function(f) {
-				location.reload();
-			}
-		})
-
-	}
-function info_apperapor() {
-		$(".content").LoadingOverlay('show');
-		$.post(_BASE_URL + 'info_aplikasi', function(f) {
-			$("#modalku").html(f);
-			$(".content").LoadingOverlay('hide');
-			$("#modal-aplikasi").modal('show');
-		}, 'html');
-	}
-</script>
+<script src="https://jsdelivr.net"></script>
 </body>
-
 </html>
