@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sistem Input Nilai & Cetak Rapor Terpadu</title>
+  <title>SIPADU — Input Data, Nilai & Cetak Rapor Massal</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -26,7 +26,6 @@
       line-height: 1.5;
     }
 
-    /* Gate Ruang Rahasia */
     .gate-overlay {
       position: fixed;
       inset: 0;
@@ -56,7 +55,6 @@
       font-size: 0.92rem;
     }
 
-    /* Layout Utama */
     header.app-header {
       background: var(--primary-dark);
       color: #fff;
@@ -67,10 +65,7 @@
       align-items: center;
       justify-content: space-between;
     }
-    header.app-header h2 {
-      margin: 0;
-      font-size: 1.15rem;
-    }
+    header.app-header h2 { margin: 0; font-size: 1.15rem; }
     .badge-role {
       background: rgba(255,255,255,0.16);
       padding: 4px 10px;
@@ -101,8 +96,11 @@
       padding-bottom: 8px;
     }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
 
     label {
       display: block;
@@ -164,7 +162,6 @@
       margin-top: 24px;
     }
 
-    /* Area Cetak Rapor Massal */
     #printArea { display: none; }
     .rapor-page {
       page-break-after: always;
@@ -195,35 +192,32 @@
 </head>
 <body>
 
-  <!-- RUANG RAHASIA / GATE AKSES -->
+  <!-- RUANG RAHASIA -->
   <div id="gateOverlay" class="gate-overlay">
     <div class="gate-card">
-      <h1>Ruang Rahasia Akses</h1>
-      <p>Masukkan nama pengguna dan kode akses yang telah diberikan oleh pengembang/admin.</p>
+      <h1>Ruang Rahasia SIPADU</h1>
+      <p>Masuk menggunakan username dan password/kode akses yang berhak.</p>
       <div style="margin-bottom:12px;">
-        <label for="gateUser">Nama / Identitas Pengguna</label>
-        <input id="gateUser" type="text" placeholder="Contoh: Guru Kelas 6" />
+        <label for="gateUser">Username</label>
+        <input id="gateUser" type="text" placeholder="admin atau guru" autocomplete="username" />
       </div>
       <div style="margin-bottom:14px;">
-        <label for="gateCode">Kode Akses Rahasia</label>
-        <input id="gateCode" type="password" placeholder="Masukkan kode akses" />
+        <label for="gateCode">Password / Kode Akses</label>
+        <input id="gateCode" type="password" placeholder="ADMIN-2026 atau GURU-2026" autocomplete="current-password" />
       </div>
-      <div class="actions">
-        <button class="btn-primary" style="width:100%" onclick="unlockApp()">Masuk Ruang Rahasia</button>
-      </div>
+      <button class="btn-primary" style="width:100%" onclick="unlockApp()">Masuk Ruang Rahasia</button>
       <p id="gateError" style="color:var(--danger);margin-top:10px;font-size:0.85rem;"></p>
       <hr style="margin:16px 0;border:none;border-top:1px solid #e2e8f0;" />
       <div style="font-size:0.8rem;color:var(--muted);">
         Pengembang: <strong>Abdul Patah Haris, S.Pd.I, Gr</strong><br />
-        Kode default awal: <code>ADMIN-2026</code> (Role: Admin) &amp; <code>GURU-2026</code> (Role: Guru)
+        Default: <code>admin</code> / <code>ADMIN-2026</code> &amp; <code>guru</code> / <code>GURU-2026</code>
       </div>
     </div>
   </div>
 
-  <!-- HEADER APLIKASI -->
   <header class="app-header">
     <div>
-      <h2>Input Data, Nilai Terpadu &amp; Cetak Rapor Massal</h2>
+      <h2>SIPADU — Input Data, Nilai &amp; Cetak Rapor Massal</h2>
       <div style="font-size:0.8rem;opacity:0.9;">CV. Mitra Guru Indonesia</div>
     </div>
     <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
@@ -234,17 +228,16 @@
   </header>
 
   <main class="container">
-    <!-- KELOLA SIAPA SAJA YANG BERHAK MASUK (KHUSUS ADMIN) -->
     <section id="accessSection" class="card" style="display:none;">
       <h3>Pengaturan Ruang Rahasia (Hak Akses Pengguna)</h3>
       <div class="grid-3">
         <div>
-          <label for="newAccessName">Nama Pemilik Akses</label>
-          <input id="newAccessName" type="text" placeholder="Contoh: Wali Kelas 5A" />
+          <label for="newAccessUser">Username</label>
+          <input id="newAccessUser" type="text" placeholder="contoh: walikelas5a" />
         </div>
         <div>
-          <label for="newAccessCode">Kode Rahasia</label>
-          <input id="newAccessCode" type="text" placeholder="Contoh: KLS5A-99" />
+          <label for="newAccessCode">Password / Kode Rahasia</label>
+          <input id="newAccessCode" type="text" placeholder="contoh: KLS5A-99" />
         </div>
         <div>
           <label for="newAccessRole">Peran</label>
@@ -260,8 +253,8 @@
       <table>
         <thead>
           <tr>
-            <th>Nama Pengguna</th>
-            <th>Kode Akses</th>
+            <th>Username</th>
+            <th>Password / Kode</th>
             <th>Peran</th>
             <th>Aksi</th>
           </tr>
@@ -270,7 +263,6 @@
       </table>
     </section>
 
-    <!-- FORM INPUT DATA & NILAI SEKALIGUS -->
     <section class="card">
       <h3>Input Data Siswa &amp; Nilai Sekaligus</h3>
       <form id="gradeForm" onsubmit="saveStudentRecord(event)">
@@ -293,7 +285,7 @@
         <div class="grid-3" style="margin-top:12px;">
           <div>
             <label for="mapel">Mata Pelajaran / Paket</label>
-            <input id="mapel" type="text" placeholder="Contoh: Matematika, Bahasa Indonesia" required />
+            <input id="mapel" type="text" required />
           </div>
           <div>
             <label for="nilaiPengetahuan">Nilai Pengetahuan (0-100)</label>
@@ -315,18 +307,18 @@
             </select>
           </div>
           <div>
-            <label for="skorTambahan">Skor Evaluasi / TKA / SKD (Opsional)</label>
+            <label for="skorTambahan">Skor Evaluasi / SKD / SKB / TKA (Opsional)</label>
             <input id="skorTambahan" type="text" placeholder="Contoh: TKA 88 / SKD 412" />
           </div>
           <div>
             <label for="waliKelas">Nama Wali Kelas</label>
-            <input id="waliKelas" type="text" placeholder="Nama Wali Kelas" required />
+            <input id="waliKelas" type="text" required />
           </div>
         </div>
 
         <div style="margin-top:12px;">
           <label for="catatan">Catatan Rapor / Evaluasi</label>
-          <textarea id="catatan" placeholder="Catatan perkembangan siswa..."></textarea>
+          <textarea id="catatan"></textarea>
         </div>
 
         <div class="actions">
@@ -338,7 +330,6 @@
       </form>
     </section>
 
-    <!-- REKAP DATA & NILAI -->
     <section class="card">
       <h3>Rekap Data &amp; Nilai Tersimpan (<span id="recordCount">0</span> Siswa)</h3>
       <div style="overflow-x:auto;">
@@ -363,26 +354,23 @@
     </section>
   </main>
 
-  <!-- AREA CETAK MASSAL -->
   <div id="printArea"></div>
 
-  <!-- IDENTITAS PENGEMBANG TETAP -->
   <footer class="dev-footer" id="lockedDeveloperFooter">
     Pengembang Sistem: <strong>Abdul Patah Haris, S.Pd.I, Gr</strong> — CV. Mitra Guru Indonesia
   </footer>
 
   <script>
-    const STORAGE_ACCESS = "sipadu_access_users_v1";
+    const STORAGE_ACCESS = "sipadu_access_users_v2";
     const STORAGE_RECORDS = "sipadu_rapor_records_v1";
-    const STORAGE_SESSION = "sipadu_active_session_v1";
+    const STORAGE_SESSION = "sipadu_active_session_v2";
 
-    // Identitas pengembang dikunci agar tidak mudah dihapus dari DOM
     const DEVELOPER_NAME = "Abdul Patah Haris, S.Pd.I, Gr";
     const DEVELOPER_ORG = "CV. Mitra Guru Indonesia";
 
     const DEFAULT_ACCESS = [
-      { name: "Administrator Utama", code: "ADMIN-2026", role: "Admin" },
-      { name: "Guru Penginput", code: "GURU-2026", role: "Guru" }
+      { username: "admin", code: "ADMIN-2026", role: "Admin" },
+      { username: "guru", code: "GURU-2026", role: "Guru" }
     ];
 
     function getAccessUsers() {
@@ -407,21 +395,17 @@
     }
 
     function unlockApp() {
-      const nameInput = document.getElementById("gateUser").value.trim();
+      const userInput = document.getElementById("gateUser").value.trim().toLowerCase();
       const codeInput = document.getElementById("gateCode").value.trim();
       const users = getAccessUsers();
-      const matched = users.find(u => u.code === codeInput);
+      const matched = users.find(u => u.username.toLowerCase() === userInput && u.code === codeInput);
 
       if (!matched) {
-        document.getElementById("gateError").textContent = "Kode akses tidak terdaftar di ruang rahasia.";
+        document.getElementById("gateError").textContent = "Username atau password/kode akses tidak sesuai.";
         return;
       }
 
-      const session = {
-        userName: nameInput || matched.name,
-        role: matched.role,
-        code: matched.code
-      };
+      const session = { userName: matched.username, role: matched.role };
       sessionStorage.setItem(STORAGE_SESSION, JSON.stringify(session));
       applySession(session);
     }
@@ -444,23 +428,25 @@
     }
 
     function addAccessUser() {
-      const name = document.getElementById("newAccessName").value.trim();
+      const username = document.getElementById("newAccessUser").value.trim();
       const code = document.getElementById("newAccessCode").value.trim();
       const role = document.getElementById("newAccessRole").value;
-      if (!name || !code) return alert("Lengkapi nama dan kode rahasia.");
+      if (!username || !code) return alert("Lengkapi username dan password/kode.");
 
       const list = getAccessUsers();
-      if (list.some(u => u.code === code)) return alert("Kode akses sudah digunakan.");
-      list.push({ name, code, role });
+      if (list.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+        return alert("Username sudah terdaftar.");
+      }
+      list.push({ username, code, role });
       saveAccessUsers(list);
-      document.getElementById("newAccessName").value = "";
+      document.getElementById("newAccessUser").value = "";
       document.getElementById("newAccessCode").value = "";
       renderAccessList();
     }
 
-    function removeAccessUser(code) {
-      const list = getAccessUsers().filter(u => u.code !== code);
-      if (list.length === 0) return alert("Minimal harus ada 1 akses aktif.");
+    function removeAccessUser(username) {
+      const list = getAccessUsers().filter(u => u.username !== username);
+      if (list.length === 0) return alert("Minimal harus ada 1 akun aktif.");
       saveAccessUsers(list);
       renderAccessList();
     }
@@ -470,10 +456,10 @@
       const list = getAccessUsers();
       tbody.innerHTML = list.map(u => `
         <tr>
-          <td>${escapeHtml(u.name)}</td>
+          <td>${escapeHtml(u.username)}</td>
           <td><code>${escapeHtml(u.code)}</code></td>
           <td>${escapeHtml(u.role)}</td>
-          <td><button class="btn-danger" onclick="removeAccessUser('${escapeAttr(u.code)}')">Cabut</button></td>
+          <td><button class="btn-danger" onclick="removeAccessUser('${escapeAttr(u.username)}')">Cabut</button></td>
         </tr>
       `).join("");
     }
@@ -500,11 +486,8 @@
       };
 
       const records = getRecords();
-      if (editIdx >= 0) {
-        records[editIdx] = item;
-      } else {
-        records.push(item);
-      }
+      if (editIdx >= 0) records[editIdx] = item;
+      else records.push(item);
       saveRecords(records);
       resetGradeForm();
       renderRecords();
@@ -629,7 +612,6 @@
       return String(str).replace(/'/g, "\\'");
     }
 
-    // Proteksi integritas footer pengembang di sisi klien
     (function protectDeveloperFooter() {
       const footer = document.getElementById("lockedDeveloperFooter");
       const enforce = () => {
@@ -641,13 +623,9 @@
       new MutationObserver(enforce).observe(footer, { childList: true, subtree: true, characterData: true });
     })();
 
-    // Pulihkan sesi jika sudah login di tab ini
     const existingSession = sessionStorage.getItem(STORAGE_SESSION);
-    if (existingSession) {
-      applySession(JSON.parse(existingSession));
-    } else {
-      renderRecords();
-    }
+    if (existingSession) applySession(JSON.parse(existingSession));
+    else renderRecords();
   </script>
 </body>
 </html>
