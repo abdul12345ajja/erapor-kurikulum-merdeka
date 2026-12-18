@@ -3,25 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>e-Rapor SD - Aplikasi e-Rapor Jenjang Sekolah Dasar | Direktorat SD</title>
+  <title>e-Rapor SD - SD NEGERI NO 101929 PERBAUNGAN</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
   <style>
     :root {
-      --erapor-primary: #0d47a1;
-      --erapor-dark: #082d66;
-      --erapor-sidebar: #102a43;
-      --erapor-bg: #f1f5f9;
+      --primary: #0d47a1;
+      --primary-dark: #082d66;
+      --sidebar: #0f2942;
+      --bg: #f1f5f9;
     }
+    * { box-sizing: border-box; }
     body {
-      background: var(--erapor-bg);
-      font-family: "Segoe UI", Roboto, Arial, sans-serif;
       margin: 0;
+      background: var(--bg);
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      color: #1e293b;
     }
+
+    /* Ruang Rahasia */
+    #ruangRahasiaOverlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #082d66 0%, #0d47a1 55%, #0f766e 100%);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    /* Layout */
     .wrapper { display: flex; min-height: 100vh; }
     .sidebar {
-      width: 255px;
-      background: var(--erapor-sidebar);
+      width: 250px;
+      background: var(--sidebar);
       color: #fff;
       flex-shrink: 0;
       display: flex;
@@ -29,7 +45,7 @@
     }
     .sidebar-brand {
       padding: 16px 18px;
-      background: var(--erapor-dark);
+      background: var(--primary-dark);
       font-weight: 700;
       font-size: 1.15rem;
       display: flex;
@@ -38,12 +54,12 @@
     }
     .sidebar .nav-link {
       color: rgba(255,255,255,0.85);
-      padding: 10px 18px;
-      border-radius: 0;
+      padding: 11px 18px;
       display: flex;
       align-items: center;
       gap: 10px;
       font-size: 0.92rem;
+      border-radius: 0;
     }
     .sidebar .nav-link:hover, .sidebar .nav-link.active {
       background: rgba(255,255,255,0.14);
@@ -56,7 +72,7 @@
       min-width: 0;
     }
     .topbar {
-      background: var(--erapor-primary);
+      background: var(--primary);
       color: #fff;
       padding: 12px 20px;
       display: flex;
@@ -64,7 +80,9 @@
       gap: 10px;
       align-items: center;
       justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
     }
+
     .stat-card {
       border: 0;
       border-radius: 12px;
@@ -79,23 +97,11 @@
     .grad-6 { background: linear-gradient(135deg, #4f46e5, #3730a3); }
 
     .page-footer {
-      background: var(--erapor-dark);
+      background: var(--primary-dark);
       color: #fff;
       padding: 14px 20px;
       margin-top: auto;
-      font-size: 0.88rem;
-    }
-
-    /* Ruang Rahasia */
-    #ruangRahasiaOverlay {
-      position: fixed;
-      inset: 0;
-      background: linear-gradient(135deg, #082d66, #0d47a1 60%, #0f766e);
-      z-index: 9999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
+      font-size: 0.86rem;
     }
 
     /* Cetak Rapor Massal */
@@ -130,8 +136,8 @@
 
   <!-- RUANG RAHASIA -->
   <div id="ruangRahasiaOverlay">
-    <div class="card shadow-lg border-0" style="width:100%;max-width:420px;border-radius:14px;">
-      <div class="card-header bg-primary text-white py-3">
+    <div class="card border-0 shadow-lg" style="width:100%;max-width:420px;border-radius:14px;">
+      <div class="card-header bg-primary text-white py-3" style="border-radius:14px 14px 0 0;">
         <h5 class="mb-0"><i class="bx bx-lock-alt me-1"></i> Ruang Rahasia e-Rapor</h5>
       </div>
       <div class="card-body p-4">
@@ -164,8 +170,9 @@
       </div>
       <nav class="nav flex-column py-2">
         <a class="nav-link active" href="#sec-dashboard"><i class="bx bxs-dashboard"></i> Dashboard</a>
+        <a class="nav-link" href="#sec-status"><i class="bx bx-task"></i> Status Kerja</a>
         <a class="nav-link" href="#sec-input"><i class="bx bx-edit"></i> Input Data & Nilai</a>
-        <a class="nav-link" href="#sec-rekap"><i class="bx bx-table"></i> Rekap & Cetak Rapor</a>
+        <a class="nav-link" href="#sec-rekap"><i class="bx bx-table"></i> Rekap Nilai</a>
         <a class="nav-link" href="#panelHakAkses"><i class="bx bx-key"></i> Ruang Rahasia (Admin)</a>
         <a class="nav-link" href="javascript:;" onclick="cetakSemuaRapor()"><i class="bx bx-printer"></i> Cetak Semua Rapor</a>
         <a class="nav-link" href="javascript:;" onclick="kunciRuangRahasia()"><i class="bx bx-log-out"></i> Kunci Ruang</a>
@@ -202,12 +209,12 @@
               <div class="card-header bg-primary text-white fw-semibold">REKAP DATA</div>
               <div class="card-body">
                 <div class="row row-cols-2 row-cols-md-3 g-3">
-                  <div class="col"><div class="card stat-card grad-1"><div class="card-body"><small>Rombel</small><h4 class="mb-0">6</h4></div></div></div>
-                  <div class="col"><div class="card stat-card grad-2"><div class="card-body"><small>Siswa</small><h4 class="mb-0" id="statSiswa">142</h4></div></div></div>
-                  <div class="col"><div class="card stat-card grad-3"><div class="card-body"><small>Mapel</small><h4 class="mb-0">1</h4></div></div></div>
-                  <div class="col"><div class="card stat-card grad-4"><div class="card-body"><small>Pembelajaran</small><h4 class="mb-0">6</h4></div></div></div>
-                  <div class="col"><div class="card stat-card grad-5"><div class="card-body"><small>Ekskul</small><h4 class="mb-0">0</h4></div></div></div>
-                  <div class="col"><div class="card stat-card grad-6"><div class="card-body"><small>Peserta Ekskul</small><h4 class="mb-0">0</h4></div></div></div>
+                  <div class="col"><div class="card stat-card grad-1"><div class="card-body d-flex justify-content-between align-items-center"><div><small>Rombel</small><h4 class="mb-0">6</h4></div><i class="bx bx-buildings fs-1 opacity-75"></i></div></div></div>
+                  <div class="col"><div class="card stat-card grad-2"><div class="card-body d-flex justify-content-between align-items-center"><div><small>Siswa</small><h4 class="mb-0">142</h4></div><i class="bx bxs-group fs-1 opacity-75"></i></div></div></div>
+                  <div class="col"><div class="card stat-card grad-3"><div class="card-body d-flex justify-content-between align-items-center"><div><small>Mapel</small><h4 class="mb-0">1</h4></div><i class="bx bx-book fs-1 opacity-75"></i></div></div></div>
+                  <div class="col"><div class="card stat-card grad-4"><div class="card-body d-flex justify-content-between align-items-center"><div><small>Pembelajaran</small><h4 class="mb-0">6</h4></div><i class="bx bxs-graduation fs-1 opacity-75"></i></div></div></div>
+                  <div class="col"><div class="card stat-card grad-5"><div class="card-body d-flex justify-content-between align-items-center"><div><small>Ekskul</small><h4 class="mb-0">0</h4></div><i class="bx bxs-diamond fs-1 opacity-75"></i></div></div></div>
+                  <div class="col"><div class="card stat-card grad-6"><div class="card-body d-flex justify-content-between align-items-center"><div><small>Peserta Ekskul</small><h4 class="mb-0">0</h4></div><i class="bx bx-book-content fs-1 opacity-75"></i></div></div></div>
                 </div>
               </div>
             </div>
@@ -216,7 +223,7 @@
             <div class="card border-0 shadow-sm h-100">
               <div class="card-header bg-primary text-white fw-semibold">PANDUAN APLIKASI</div>
               <div class="card-body d-flex flex-column gap-2">
-                <a href="https://kurikulum.kemdikbud.go.id/file/1753346301_manage_file.pdf" target="_blank" class="btn btn-outline-primary text-start">
+                <a href="https://kurikulum.kemdikbud.go.id/file/1753346301_manage_file.pdf" target="_blank" rel="noopener" class="btn btn-outline-primary text-start">
                   <i class="bx bx-file me-1"></i> Panduan Pembelajaran & Asesmen KM
                 </a>
                 <button type="button" class="btn btn-success text-start" onclick="cetakSemuaRapor()">
@@ -227,7 +234,37 @@
           </div>
         </div>
 
-        <!-- KELOLA HAK AKSES RUANG RAHASIA (ADMIN) -->
+        <!-- STATUS KERJA -->
+        <div class="card border-0 shadow-sm mb-4" id="sec-status">
+          <div class="card-header bg-primary text-white fw-semibold">STATUS KERJA GURU DAN WALI KELAS</div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-bordered table-striped table-sm mb-3">
+                <thead class="table-primary">
+                  <tr><th>No</th><th>Jenis Kegiatan Guru dan Wali Kelas</th><th>Status Pekerjaan</th><th>Progress</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>Input Tujuan Pembelajaran</td>
+                    <td><span class="badge bg-success"><i class="bx bx-check"></i> Sudah dikerjakan</span></td>
+                    <td><div class="progress"><div class="progress-bar bg-success" style="width:100%">100.00%</div></div></td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>Input Nilai Mata Pelajaran</td>
+                    <td><span class="badge bg-success"><i class="bx bx-check"></i> Sudah dikerjakan</span></td>
+                    <td><div class="progress"><div class="progress-bar bg-warning text-dark" style="width:99%">99.00%</div></div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <label class="form-label small fw-semibold mb-1">Progres Kerja Utama Guru dan Wali Kelas:</label>
+            <div class="progress"><div class="progress-bar progress-bar-striped progress-bar-animated" style="width:99.5%">99.5%</div></div>
+          </div>
+        </div>
+
+        <!-- KELOLA HAK AKSES (ADMIN) -->
         <div class="card border-0 shadow-sm mb-4" id="panelHakAkses" style="display:none;">
           <div class="card-header bg-dark text-white fw-semibold">Pengaturan Ruang Rahasia (Siapa Saja yang Berhak Masuk)</div>
           <div class="card-body">
@@ -310,9 +347,9 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script>
     const PENGEMBANG_TETAP = "Abdul Patah Haris, S.Pd.I, Gr";
-    const KEY_AKSES = "erapor_akses_v2";
-    const KEY_NILAI = "erapor_nilai_v2";
-    const KEY_SESI = "erapor_sesi_v2";
+    const KEY_AKSES = "erapor_akses_v3";
+    const KEY_NILAI = "erapor_nilai_v3";
+    const KEY_SESI = "erapor_sesi_v3";
     const DEFAULT_AKSES = [
       { user: "admin", pass: "ADMIN-2026", role: "Admin" },
       { user: "guru", pass: "GURU-2026", role: "Guru" }
