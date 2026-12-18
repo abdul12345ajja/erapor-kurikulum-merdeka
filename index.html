@@ -354,6 +354,7 @@
     .info-banner-lock { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; padding: 12px 14px; border-radius: 8px; font-size: calc(12px * var(--app-font-scale)); line-height: 1.55; margin-bottom: 16px; display: flex; align-items: flex-start; gap: 10px; }
     .info-banner-ok { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; padding: 12px 14px; border-radius: 8px; font-size: calc(12px * var(--app-font-scale)); line-height: 1.55; margin-bottom: 16px; }
     .excel-toolbar { background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 9px; padding: 12px 14px; margin-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .bulk-edit-box { background: #f5f3ff; border: 1px solid #ddd6fe; border-radius: 9px; padding: 12px 14px; margin-bottom: 14px; }
 
     /* MODAL & TOAST */
     .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); z-index: 60; display: flex; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
@@ -646,7 +647,9 @@
       raporTanggapanTitle: 'Tanggapan Orang Tua/Wali Murid',
       raporLabelOrtu: 'Orang Tua/Wali Murid', raporLabelWali: 'Wali Kelas', raporLabelKepsek: 'Kepala Sekolah',
       raporCellPad: 3.5, raporSecGap: 9, raporBoxCatatanH: 44, raporBoxTanggapanH: 52,
-      raporTtdTop: 10, raporTtdSpace: 44, raporTtdCenterTop: 10, raporPagePadV: 9, raporPagePadH: 11
+      raporTtdTop: 10, raporTtdSpace: 44, raporTtdCenterTop: 10, raporPagePadV: 9, raporPagePadH: 11,
+      caperOptimalPrefix: 'Mencapai Kompetensi dengan sangat baik dalam hal',
+      caperKurangPrefix: 'Perlu peningkatan dalam hal'
     };
 
     const DEFAULT_RAMAH_SVG = `
@@ -694,6 +697,7 @@
     let activeNilaiSubTab = 'permapel';
     let selectedSingleMapelId = 'pai';
     let selectedPrintStudentId = '';
+    let printAllMode = false;
     let printContentScale = 100;
 
     function createAdamArShakiBucket() {
@@ -1159,11 +1163,15 @@
     }
 
     // =========================================================================
-    // CAPAIAN KOMPETENSI OTOMATIS — SATU PARAGRAF UTUH
+    // CAPAIAN KOMPETENSI OTOMATIS — BISA DIEDIT SEKALI UNTUK SEMUA SISWA
     // =========================================================================
     function generateAutoDescription(studentName, subjectId, nilai, entryObj = null) {
       const n = Number(nilai);
       if (isNaN(n) || nilai === '' || nilai === null) return '';
+      const cfg = getCfg();
+      const optPrefix = (cfg.caperOptimalPrefix || 'Mencapai Kompetensi dengan sangat baik dalam hal').trim();
+      const minPrefix = (cfg.caperKurangPrefix || 'Perlu peningkatan dalam hal').trim();
+
       const bucket = getCurrentBucket();
       const tps = (bucket.tpList[subjectId] || []).filter(t => t && t.trim());
 
@@ -1174,20 +1182,20 @@
         const optTexts = optIdx.map(i => tps[i]).filter(Boolean).map(t => t.trim().replace(/\.+$/, ''));
         const minTexts = minIdx.map(i => tps[i]).filter(Boolean).map(t => t.trim().replace(/\.+$/, ''));
         let parts = [];
-        if (optTexts.length > 0) parts.push(`Mencapai Kompetensi dengan sangat baik dalam hal ${optTexts.join(', ')}.`);
-        if (minTexts.length > 0 && n < 100) parts.push(`Perlu peningkatan dalam hal ${minTexts.join(', ')}.`);
+        if (optTexts.length > 0) parts.push(`${optPrefix} ${optTexts.join(', ')}.`);
+        if (minTexts.length > 0 && n < 100) parts.push(`${minPrefix} ${minTexts.join(', ')}.`);
         if (parts.length > 0) return parts.join(' ');
       }
 
       if (tps.length === 0) {
-        if (n >= 100) return `Mencapai Kompetensi dengan sangat baik dalam seluruh materi pembelajaran pada semester ini.`;
-        return `Mencapai Kompetensi dengan sangat baik dalam memahami kompetensi dasar pembelajaran. Perlu peningkatan dalam ketelitian dan penguasaan materi lanjutan.`;
+        if (n >= 100) return `${optPrefix} seluruh materi pembelajaran pada semester ini.`;
+        return `${optPrefix} memahami kompetensi dasar pembelajaran. ${minPrefix} ketelitian dan penguasaan materi lanjutan.`;
       }
 
       const tp1 = tps[0].trim().replace(/\.+$/, '');
       const tp2 = tps.length > 1 ? tps[1].trim().replace(/\.+$/, '') : '';
-      if (n >= 100 || !tp2) return `Mencapai Kompetensi dengan sangat baik dalam hal ${tp2 ? tp1 + ', ' + tp2 : tp1}.`;
-      return `Mencapai Kompetensi dengan sangat baik dalam hal ${tp1}. Perlu peningkatan dalam hal ${tp2}.`;
+      if (n >= 100 || !tp2) return `${optPrefix} ${tp2 ? tp1 + ', ' + tp2 : tp1}.`;
+      return `${optPrefix} ${tp1}. ${minPrefix} ${tp2}.`;
     }
 
     function getStudentFinalDescription(student, subjectId) {
@@ -1198,6 +1206,61 @@
         return generateAutoDescription(student.nama, subjectId, entry.nilai, entry);
       }
       return '-';
+    }
+
+    function saveGlobalCaperPhrases() {
+      const optVal = (document.getElementById('global-caper-opt')?.value || '').trim();
+      const minVal = (document.getElementById('global-caper-min')?.value || '').trim();
+      if (!optVal || !minVal) { showToast('Kalimat tidak boleh kosong.', 'warn'); return; }
+      appState.themeConfig.caperOptimalPrefix = optVal;
+      appState.themeConfig.caperKurangPrefix = minVal;
+      saveState();
+      switchTab('nilai');
+      showToast('Kalimat deskripsi global berhasil diperbarui untuk semua siswa!');
+    }
+
+    function resetGlobalCaperPhrases() {
+      appState.themeConfig.caperOptimalPrefix = DEFAULT_THEME_CONFIG.caperOptimalPrefix;
+      appState.themeConfig.caperKurangPrefix = DEFAULT_THEME_CONFIG.caperKurangPrefix;
+      saveState();
+      switchTab('nilai');
+      showToast('Kalimat deskripsi dikembalikan ke bawaan.');
+    }
+
+    function bulkReplaceManualCaperText() {
+      const findTxt = document.getElementById('bulk-find-text')?.value || '';
+      const replaceTxt = document.getElementById('bulk-replace-text')?.value || '';
+      if (!findTxt) { showToast('Masukkan kata/kalimat yang ingin dicari.', 'warn'); return; }
+
+      const bucket = getCurrentBucket();
+      let changedCount = 0;
+
+      // Update template global juga jika teks yang dicari ada di dalamnya
+      if ((appState.themeConfig.caperOptimalPrefix || '').includes(findTxt)) {
+        appState.themeConfig.caperOptimalPrefix = appState.themeConfig.caperOptimalPrefix.split(findTxt).join(replaceTxt);
+        changedCount++;
+      }
+      if ((appState.themeConfig.caperKurangPrefix || '').includes(findTxt)) {
+        appState.themeConfig.caperKurangPrefix = appState.themeConfig.caperKurangPrefix.split(findTxt).join(replaceTxt);
+        changedCount++;
+      }
+
+      // Update seluruh deskripsi manual pada semua siswa & semua mapel
+      bucket.students.forEach(st => {
+        const stGrades = bucket.grades[st.id];
+        if (!stGrades) return;
+        SUBJECT_LIST.forEach(sub => {
+          const entry = stGrades[sub.id];
+          if (entry && entry.deskripsi && entry.deskripsi.includes(findTxt)) {
+            entry.deskripsi = entry.deskripsi.split(findTxt).join(replaceTxt);
+            changedCount++;
+          }
+        });
+      });
+
+      saveState();
+      switchTab('nilai');
+      showToast(`Selesai! ${changedCount} kalimat deskripsi berhasil diganti.`);
     }
 
     // =========================================================================
@@ -1499,12 +1562,14 @@
     function deleteTpItem(subId, idx) { getCurrentBucket().tpList[subId].splice(idx, 1); saveState(); switchTab('tp'); }
 
     // =========================================================================
-    // INPUT NILAI + EXCEL
+    // INPUT NILAI + EXCEL + EDIT DESKRIPSI MASSAL
     // =========================================================================
     function renderNilaiTab() {
       const bucket = getCurrentBucket();
       const students = bucket.students;
       if (students.length === 0) return `<div class="card" style="text-align:center; padding:32px;">Belum ada data murid. Silakan tambahkan murid terlebih dahulu.</div>`;
+
+      const cfg = getCfg();
 
       const excelToolbar = `
         <div class="excel-toolbar">
@@ -1518,6 +1583,37 @@
               📤 Unggah Excel Nilai
               <input type="file" accept=".xlsx,.xls,.csv" style="display:none;" onchange="importExcelNilai(event)" />
             </label>
+          </div>
+        </div>
+      `;
+
+      const bulkEditBox = `
+        <div class="bulk-edit-box">
+          <div style="font-weight:800; color:#5b21b6; margin-bottom:8px;">✏️ Edit Kalimat Deskripsi Rapor Massal (Sekali Edit, Semua Siswa Berubah)</div>
+          <div class="form-grid" style="margin-bottom:10px;">
+            <div class="form-group">
+              <label>Kalimat Awal (TP Optimal)</label>
+              <input type="text" id="global-caper-opt" class="form-control" value="${(cfg.caperOptimalPrefix || '').replace(/"/g, '&quot;')}" placeholder="Contoh: Mencapai Kompetensi dengan sangat baik dalam hal" />
+            </div>
+            <div class="form-group">
+              <label>Kalimat Awal (Perlu Peningkatan)</label>
+              <input type="text" id="global-caper-min" class="form-control" value="${(cfg.caperKurangPrefix || '').replace(/"/g, '&quot;')}" placeholder="Contoh: Perlu peningkatan dalam hal" />
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:12px;">
+            <button type="button" class="btn btn-purple btn-sm" onclick="saveGlobalCaperPhrases()">💾 Terapkan ke Semua Siswa</button>
+            <button type="button" class="btn btn-slate btn-sm" onclick="resetGlobalCaperPhrases()">↺ Reset Bawaan</button>
+          </div>
+          <div style="border-top:1px dashed #c4b5fd; padding-top:10px; display:flex; gap:8px; flex-wrap:wrap; align-items:flex-end;">
+            <div class="form-group" style="flex:1; min-width:180px;">
+              <label>Cari Kata/Kalimat (Deskripsi Manual &amp; Global)</label>
+              <input type="text" id="bulk-find-text" class="form-control" placeholder="Contoh: Mencapai Kompetensi" />
+            </div>
+            <div class="form-group" style="flex:1; min-width:180px;">
+              <label>Ganti Menjadi</label>
+              <input type="text" id="bulk-replace-text" class="form-control" placeholder="Contoh: Menunjukkan penguasaan" />
+            </div>
+            <button type="button" class="btn btn-amber btn-sm" style="height:36px;" onclick="bulkReplaceManualCaperText()">🔁 Ganti Semua</button>
           </div>
         </div>
       `;
@@ -1540,7 +1636,7 @@
               return `<td style="text-align:center;"><input type="number" min="0" max="100" value="${val}" style="width:56px; text-align:center; padding:4px; border:1px solid #d1d5db; border-radius:4px;" onchange="updateSingleGradeValue('${st.id}', '${sub.id}', this.value)" /></td>`;
             }).join('')}
           </tr>`).join('');
-        return `<div class="card"><div class="card-header"><h3>📊 Input Nilai Keseluruhan</h3></div>${excelToolbar}${modeSwitcher}<div class="table-wrap"><table class="ui-table"><thead><tr><th>No</th><th>Nama Murid</th>${headCols}</tr></thead><tbody>${bodyRows}</tbody></table></div></div>`;
+        return `<div class="card"><div class="card-header"><h3>📊 Input Nilai Keseluruhan</h3></div>${excelToolbar}${bulkEditBox}${modeSwitcher}<div class="table-wrap"><table class="ui-table"><thead><tr><th>No</th><th>Nama Murid</th>${headCols}</tr></thead><tbody>${bodyRows}</tbody></table></div></div>`;
       }
 
       const subObj = SUBJECT_LIST.find(s => s.id === selectedSingleMapelId) || SUBJECT_LIST[0];
@@ -1598,6 +1694,7 @@
             </select>
           </div>
           ${excelToolbar}
+          ${bulkEditBox}
           ${modeSwitcher}
           <div class="table-wrap"><table class="ui-table"><thead><tr><th>No</th><th>Nama Murid</th><th>Nilai</th><th>Predikat</th><th>Pilihan TP &amp; Pratinjau Caper</th></tr></thead><tbody>${rows}</tbody></table></div>
         </div>
@@ -1819,7 +1916,7 @@
     }
 
     // =========================================================================
-    // CETAK RAPOR 2 HALAMAN
+    // CETAK RAPOR 2 HALAMAN (SATU SISWA & SEMUA SISWA 1 KLIK)
     // =========================================================================
     function buildRaporIdentityHeaderHtml(student, prof) {
       const periodParts = appState.activePeriod.split(' ');
@@ -1931,25 +2028,43 @@
       return page1 + page2;
     }
 
+    function printAllStudentsOneClick() {
+      const students = getCurrentBucket().students;
+      if (!students.length) { showToast('Belum ada data murid untuk dicetak.', 'warn'); return; }
+      printAllMode = true;
+      switchTab('cetak');
+      showToast(`Menyiapkan ${students.length} rapor (${students.length * 2} halaman) untuk dicetak...`);
+      setTimeout(() => {
+        window.print();
+      }, 300);
+    }
+
     function renderCetakTab() {
       const prof = getActiveProfile();
       const students = getCurrentBucket().students;
       if (!students.length) return `<div class="card" style="text-align:center; padding:32px;">Belum ada data murid.</div>`;
       if (!selectedPrintStudentId || !students.some(s => s.id === selectedPrintStudentId)) selectedPrintStudentId = students[0].id;
       const st = students.find(s => s.id === selectedPrintStudentId) || students[0];
+
+      const renderedPages = printAllMode
+        ? students.map(s => buildStudentBodyRaporHtml(s, prof)).join('')
+        : buildStudentBodyRaporHtml(st, prof);
+
       return `
         <div class="card no-print">
           <div class="card-header">
             <h3>🖨️ Cetak Rapor Resmi (2 Halaman Presisi)</h3>
-            <div style="display:flex; gap:8px;">
-              <select class="form-control" style="width:auto;" onchange="selectedPrintStudentId=this.value; switchTab('cetak');">
-                ${students.map((s, i) => `<option value="${s.id}" ${s.id === st.id ? 'selected' : ''}>${i + 1}. ${s.nama}</option>`).join('')}
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <select class="form-control" style="width:auto;" onchange="printAllMode=false; selectedPrintStudentId=this.value; switchTab('cetak');">
+                ${students.map((s, i) => `<option value="${s.id}" ${!printAllMode && s.id === st.id ? 'selected' : ''}>${i + 1}. ${s.nama}</option>`).join('')}
               </select>
-              <button type="button" class="btn btn-green btn-sm" onclick="window.print()">🖨️ Cetak / Save as PDF</button>
+              <button type="button" class="btn btn-green btn-sm" onclick="printAllMode=false; switchTab('cetak'); setTimeout(()=>window.print(), 150);">🖨️ Cetak Siswa Ini</button>
+              <button type="button" class="btn btn-maroon btn-sm" onclick="printAllStudentsOneClick()">📚 Cetak Semua (${students.length} Murid) - 1 Klik</button>
             </div>
           </div>
+          ${printAllMode ? `<div style="font-size:12px; color:#15803d; font-weight:700;">Mode Cetak Massal Aktif: Menampilkan seluruh ${students.length} murid (${students.length * 2} halaman A4).</div>` : ''}
         </div>
-        <div id="rapor-print-container" class="rapor-document">${buildStudentBodyRaporHtml(st, prof)}</div>
+        <div id="rapor-print-container" class="rapor-document">${renderedPages}</div>
       `;
     }
 
@@ -2089,6 +2204,8 @@
           <ul style="padding-left:18px; font-size:13px; line-height:1.7;">
             <li><strong>Login Guru:</strong> <code>guru5a</code> / <code>123456</code></li>
             <li><strong>Login Pengembang / Ruang Rahasia:</strong> <code>harisdev</code> / <code>haris2025</code> (atau klik teks <em>Versi 2026.1</em> di halaman login 7x).</li>
+            <li>Di <strong>Input Nilai Rapor &amp; Caper</strong>, gunakan kotak ungu <em>Edit Kalimat Deskripsi Rapor Massal</em> untuk mengubah kata pembuka (misalnya <em>Mencapai Kompetensi...</em>) sekaligus bagi seluruh siswa.</li>
+            <li>Di <strong>Cetak Rapor (2 Hal.)</strong>, klik tombol <em>Cetak Semua - 1 Klik</em> untuk mencetak seluruh rapor kelas sekaligus dalam satu file PDF.</li>
             <li>Di <strong>Ruang Rahasia Pengembang</strong>, Anda bisa menambah akun <strong>Guru &amp; Sekolah Lain</strong> agar aplikasi dapat digunakan bersama-sama.</li>
             <li>Di menu <strong>Leger, Jumlah &amp; Ranking</strong>, total nilai, rata-rata, dan peringkat otomatis dihitung dan bisa diekspor ke Excel.</li>
             <li>Di menu <strong>Absensi &amp; Catatan Kelas</strong>, klik tombol <em>Generate Catatan Semua Murid Berdasarkan Ranking</em> untuk mengisi otomatis.</li>
