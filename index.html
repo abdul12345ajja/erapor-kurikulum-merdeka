@@ -320,19 +320,6 @@
     .hero-banner h2 { font-size: calc(19px * var(--app-font-scale)); font-weight: 800; }
     .hero-banner p { font-size: calc(12.5px * var(--app-font-scale)); color: #ffe4e6; margin-top: 4px; }
 
-    .ppa-guide-box {
-      background: #fffbeb;
-      border: 1px solid #fcd34d;
-      border-left: 5px solid #d97706;
-      border-radius: 8px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      font-size: calc(11.8px * var(--app-font-scale));
-      color: #78350f;
-      line-height: 1.5;
-    }
-    .ppa-guide-box ul { padding-left: 18px; margin-top: 4px; }
-
     .badge-pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: calc(11px * var(--app-font-scale)); font-weight: 700; }
     .badge-ok { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
     .badge-no { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
@@ -365,6 +352,7 @@
     table.ui-table td { padding: 9px 10px; border-bottom: 1px solid #f3f4f6; vertical-align: top; }
 
     .info-banner-lock { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; padding: 12px 14px; border-radius: 8px; font-size: calc(12px * var(--app-font-scale)); line-height: 1.55; margin-bottom: 16px; display: flex; align-items: flex-start; gap: 10px; }
+    .info-banner-ok { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; padding: 12px 14px; border-radius: 8px; font-size: calc(12px * var(--app-font-scale)); line-height: 1.55; margin-bottom: 16px; }
     .excel-toolbar { background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 9px; padding: 12px 14px; margin-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
 
     /* MODAL & TOAST */
@@ -378,7 +366,7 @@
     .toast-item { padding: 10px 16px; border-radius: 8px; font-size: 12px; font-weight: 700; color: #ffffff; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); }
 
     /* =========================================================================
-       3. DOKUMEN CETAK RAPOR 2 HALAMAN
+       3. DOKUMEN CETAK RAPOR 2 HALAMAN & LEGER
        ========================================================================= */
     .rapor-document, .rapor-document * { font-family: var(--rapor-font-family) !important; color: var(--rapor-text-color) !important; }
     .a4-page {
@@ -405,8 +393,8 @@
     table.rapor-grid th { font-weight: 700; text-align: center; background-color: #f3f4f6 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .subhead-row td { font-weight: 700; background-color: #fafafa !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: var(--rapor-cell-pad) 5.5px; }
 
-    table.leger-compact-grid { width: 100%; border-collapse: collapse; }
-    table.leger-compact-grid th, table.leger-compact-grid td { border: 1px solid var(--rapor-text-color) !important; padding: 2.5px 4px; vertical-align: middle; }
+    table.leger-compact-grid { width: 100%; border-collapse: collapse; font-size: 9pt; }
+    table.leger-compact-grid th, table.leger-compact-grid td { border: 1px solid var(--rapor-text-color) !important; padding: 4px 5px; vertical-align: middle; }
     table.leger-compact-grid th { font-weight: 700; text-align: center; background-color: #f3f4f6 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
     .no-break-block, table.rapor-grid tr, table.leger-compact-grid tr, .ttd-grid, .ttd-center, .box-outline { break-inside: avoid !important; page-break-inside: avoid !important; }
@@ -428,7 +416,6 @@
       body { background: #ffffff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .no-print, .sidebar, .topbar, #login-screen, #toast-container, .modal-backdrop { display: none !important; }
       #app-workspace, .main-container, .content-body { display: block !important; padding: 0 !important; margin: 0 !important; max-width: 100% !important; background: #ffffff !important; }
-      #protected-pdf-overlay:not(.hidden) { position: static !important; background: #ffffff !important; padding: 0 !important; overflow: visible !important; }
       .a4-page {
         width: 100% !important; height: 283mm !important; min-height: 283mm !important; max-height: 283mm !important;
         margin: 0 !important; padding: 2mm 3mm !important; box-shadow: none !important; overflow: hidden !important;
@@ -437,9 +424,8 @@
       }
       .a4-page:last-child { page-break-after: auto; break-after: auto; }
       .a4-landscape {
-        width: 100% !important; min-height: auto !important; height: 196mm !important;
-        margin: 0 !important; padding: 1.5mm 3mm !important; box-shadow: none !important;
-        overflow: hidden !important; page-break-after: avoid !important; break-after: avoid !important;
+        width: 100% !important; min-height: auto !important;
+        margin: 0 !important; padding: 2mm 3mm !important; box-shadow: none !important;
       }
     }
   </style>
@@ -539,7 +525,7 @@
             </div>
 
             <button type="submit" class="btn-submit-masuk"><span>Masuk ke Aplikasi</span></button>
-            <div class="below-btn-hint">Identitas Sekolah, Kepsek &amp; Guru Terkunci Resmi oleh Pengembang</div>
+            <div class="below-btn-hint">Data tersimpan otomatis &amp; dapat di-backup ke file JSON permanen</div>
             <div id="login-error-box" class="login-error-alert hidden"></div>
           </form>
         </div>
@@ -582,7 +568,7 @@
 
           <div class="nav-section-title">Cetak &amp; Arsip</div>
           <button type="button" class="nav-btn" data-tab="cetak" onclick="switchTab('cetak')">🖨️ Cetak Rapor (2 Hal.)</button>
-          <button type="button" class="nav-btn" data-tab="leger" onclick="switchTab('leger')">📑 Cetak Leger Nilai</button>
+          <button type="button" class="nav-btn" data-tab="leger" onclick="switchTab('leger')">📑 Leger, Jumlah &amp; Ranking</button>
           <button type="button" class="nav-btn" data-tab="arsip" onclick="switchTab('arsip')">📦 Backup &amp; Restore</button>
           <button type="button" class="nav-btn" data-tab="panduan" onclick="switchTab('panduan')">📘 Panduan &amp; Hak Cipta</button>
 
@@ -806,6 +792,7 @@
         activePeriod: '2026/2027 Semester 1',
         selectedLoginSchoolName: 'SD NEGERI NO 101929 PERBAUNGAN',
         lastPreviewAccountId: 'acc-guru-5a',
+        lastBackupTime: '',
         themeConfig: { ...DEFAULT_THEME_CONFIG },
         assets: { twhLogo: '', eraporLogo: '', ramahLogo: '', schoolPhoto: '' },
         accounts: [
@@ -849,7 +836,14 @@
       ensurePeriodBucket(appState.activePeriod || '2026/2027 Semester 1');
     }
 
-    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); }
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        showToast('Penyimpanan browser penuh! Segera unduh Backup JSON.', 'error');
+      }
+    }
+
     function getCfg() { return { ...DEFAULT_THEME_CONFIG, ...(appState.themeConfig || {}) }; }
 
     function applyGlobalThemeAndLayout() {
@@ -950,7 +944,7 @@
     }
 
     // =========================================================================
-    // 1. PERBAIKAN AKSES RUANG RAHASIA ADMIN / PENGEMBANG
+    // AKSES RUANG RAHASIA PENGEMBANG
     // =========================================================================
     let secretClickCount = 0;
     function handleVersionSecretClick() {
@@ -989,7 +983,7 @@
       errBox.classList.add('hidden');
       const found = appState.accounts.find(a => a.username.toLowerCase() === uname.toLowerCase() && a.password === pass);
       if (!found) { errBox.textContent = 'Username atau Password tidak sesuai.'; errBox.classList.remove('hidden'); return; }
-      if (!found.active) { errBox.textContent = 'Akun dinonaktifkan sementara.'; errBox.classList.remove('hidden'); return; }
+      if (!found.active) { errBox.textContent = 'Akun dinonaktifkan sementara oleh Pengembang.'; errBox.classList.remove('hidden'); return; }
       loginSuccess(found, found.role === 'developer' ? 'devroom' : 'dashboard');
     }
 
@@ -1051,8 +1045,8 @@
         ekskul: 'Ekstrakurikuler & Kokurikuler',
         catatan: 'Absensi & Catatan Wali Kelas',
         cetak: 'Cetak Rapor Resmi (2 Hal.)',
-        leger: 'Leger Nilai',
-        arsip: 'Backup & Restore Data',
+        leger: 'Leger Nilai, Jumlah & Ranking',
+        arsip: 'Backup & Restore Data Permanen',
         panduan: 'Panduan & Hak Cipta',
         devroom: 'Ruang Rahasia Pengembang'
       };
@@ -1082,7 +1076,90 @@
     }
 
     // =========================================================================
-    // 6. CAPAIAN KOMPETENSI OTOMATIS — SATU PARAGRAF UTUH (BUKAN \n)
+    // HELPER HITUNG JUMLAH, RATA-RATA & RANKING OTOMATIS
+    // =========================================================================
+    function computeStudentStatsAndRanks() {
+      const bucket = getCurrentBucket();
+      const list = bucket.students.map(st => {
+        let total = 0;
+        let count = 0;
+        SUBJECT_LIST.forEach(sub => {
+          const val = bucket.grades[st.id]?.[sub.id]?.nilai;
+          if (val !== '' && val !== null && val !== undefined && !isNaN(Number(val))) {
+            total += Number(val);
+            count++;
+          }
+        });
+        const rata = count > 0 ? total / count : 0;
+        return { student: st, total, count, rata, rank: 0 };
+      });
+
+      const sorted = [...list].sort((a, b) => {
+        if (b.total !== a.total) return b.total - a.total;
+        return b.rata - a.rata;
+      });
+
+      let currentRank = 0;
+      let prevTotal = null;
+      sorted.forEach((item, idx) => {
+        if (item.count === 0) {
+          item.rank = 0;
+        } else {
+          if (prevTotal === null || item.total !== prevTotal) currentRank = idx + 1;
+          item.rank = currentRank;
+          prevTotal = item.total;
+        }
+      });
+
+      const rankMap = {};
+      sorted.forEach(item => { rankMap[item.student.id] = item; });
+      return { list, sorted, rankMap, totalRanked: sorted.filter(x => x.count > 0).length };
+    }
+
+    function buildAutoCatatanByRank(student, rank, totalStudents) {
+      const nama = student.nama || 'Ananda';
+      if (!rank || rank === 0) {
+        return `Ananda ${nama} menunjukkan perkembangan belajar yang baik. Terus tingkatkan semangat belajar dan kedisiplinan agar hasil di semester berikutnya semakin optimal.`;
+      }
+      if (rank === 1) {
+        return `Selamat! Ananda ${nama} meraih Peringkat 1 di kelas. Pertahankan prestasi gemilang, kerendahan hati, serta semangat belajar yang tinggi agar terus menjadi teladan bagi teman-teman.`;
+      }
+      if (rank <= 3) {
+        return `Luar biasa! Ananda ${nama} berhasil meraih Peringkat ${rank} dari ${totalStudents} murid. Pertahankan semangat belajar, ketekunan, dan sikap positif ini di semester berikutnya.`;
+      }
+      if (rank <= 10) {
+        return `Ananda ${nama} menunjukkan prestasi yang sangat baik dengan meraih Peringkat ${rank} di kelas. Terus tingkatkan ketelitian dan keaktifan belajar agar mampu meraih hasil yang lebih tinggi.`;
+      }
+      return `Ananda ${nama} berada pada Peringkat ${rank} dan memiliki potensi besar untuk terus berkembang. Perbanyak latihan serta pendampingan belajar di rumah agar hasil semester depan semakin meningkat.`;
+    }
+
+    function generateAutoCatatanAllByRank() {
+      const bucket = getCurrentBucket();
+      if (bucket.students.length === 0) { showToast('Belum ada data murid.', 'warn'); return; }
+      const { rankMap, totalRanked } = computeStudentStatsAndRanks();
+      bucket.students.forEach(st => {
+        const info = rankMap[st.id];
+        st.catatanWali = buildAutoCatatanByRank(st, info ? info.rank : 0, totalRanked || bucket.students.length);
+      });
+      saveState();
+      switchTab('catatan');
+      showToast('Catatan wali kelas berhasil dibuat otomatis berdasarkan ranking!');
+    }
+
+    function generateAutoCatatanSingleByRank(studentId) {
+      const bucket = getCurrentBucket();
+      const st = bucket.students.find(s => s.id === studentId);
+      if (!st) return;
+      const { rankMap, totalRanked } = computeStudentStatsAndRanks();
+      const info = rankMap[st.id];
+      st.catatanWali = buildAutoCatatanByRank(st, info ? info.rank : 0, totalRanked || bucket.students.length);
+      saveState();
+      switchTab('catatan');
+      showToast(`Catatan otomatis untuk ${st.nama} (Ranking ${info?.rank || '-'}) berhasil diisi.`);
+    }
+
+    // =========================================================================
+    // CAPAIAN KOMPETENSI OTOMATIS — SATU PARAGRAF UTUH
     // =========================================================================
     function generateAutoDescription(studentName, subjectId, nilai, entryObj = null) {
       const n = Number(nilai);
@@ -1124,7 +1201,7 @@
     }
 
     // =========================================================================
-    // HELPER EXCEL (SHEETJS) UNTUK TEMPLATE & UPLOAD MASSAL
+    // HELPER EXCEL (SHEETJS)
     // =========================================================================
     function downloadExcelFile(rows, sheetName, fileName) {
       if (typeof XLSX === 'undefined') { showToast('Library Excel belum termuat. Periksa koneksi internet.', 'error'); return; }
@@ -1164,6 +1241,8 @@
     function renderDashboardTab() {
       const prof = getActiveProfile();
       const bucket = getCurrentBucket();
+      const { sorted } = computeStudentStatsAndRanks();
+      const topStudent = sorted.find(x => x.rank === 1);
       return `
         <div class="hero-banner">
           <div>
@@ -1177,8 +1256,8 @@
         </div>
         <div class="stats-grid">
           <div class="stat-box"><div class="s-label">Jumlah Murid</div><div class="s-val">${bucket.students.length}</div></div>
-          <div class="stat-box"><div class="s-label">Mata Pelajaran</div><div class="s-val">${SUBJECT_LIST.length}</div></div>
-          <div class="stat-box"><div class="s-label">Format Cetak</div><div class="s-val" style="font-size:16px;margin-top:8px;">2 Halaman Presisi</div></div>
+          <div class="stat-box"><div class="s-label">Total Akun Guru / Sekolah</div><div class="s-val">${appState.accounts.length}</div></div>
+          <div class="stat-box"><div class="s-label">Peringkat 1 Sementara</div><div class="s-val" style="font-size:15px;margin-top:8px;">${topStudent ? `${topStudent.student.nama} (${topStudent.total})` : '-'}</div></div>
         </div>
       `;
     }
@@ -1187,7 +1266,7 @@
       const prof = getActiveProfile();
       const isDev = prof.role === 'developer';
       return `
-        <div class="info-banner-lock"><div>🔒 Identitas Sekolah, NPSN, Kepala Sekolah, dan Guru dikunci oleh Pengembang Utama (${DEV_NAME_FULL}).</div></div>
+        <div class="info-banner-lock"><div>🔒 Identitas Sekolah, NPSN, Kepala Sekolah, dan Guru dikunci oleh Pengembang Utama (${DEV_NAME_FULL}). Untuk menambah guru/sekolah lain, login ke Ruang Rahasia Pengembang.</div></div>
         <div class="card">
           <div class="card-header"><h3>🏫 Data Satuan Pendidikan &amp; Wali Kelas</h3></div>
           <form onsubmit="saveEditableSchoolAndTeacher(event)">
@@ -1229,7 +1308,7 @@
     }
 
     // =========================================================================
-    // 2 & 5. DATA MURID + NAMA WALI MURID + TEMPLATE & UNGGAH EXCEL
+    // DATA MURID + EXCEL
     // =========================================================================
     function renderMuridTab() {
       const students = getCurrentBucket().students;
@@ -1420,7 +1499,7 @@
     function deleteTpItem(subId, idx) { getCurrentBucket().tpList[subId].splice(idx, 1); saveState(); switchTab('tp'); }
 
     // =========================================================================
-    // 2. INPUT NILAI + TEMPLATE & UNGGAH EXCEL NILAI KESELURUHAN
+    // INPUT NILAI + EXCEL
     // =========================================================================
     function renderNilaiTab() {
       const bucket = getCurrentBucket();
@@ -1446,7 +1525,7 @@
       const modeSwitcher = `
         <div style="display:flex; gap:8px; margin-bottom:14px;">
           <button type="button" class="btn ${activeNilaiSubTab === 'matriks' ? 'btn-maroon' : 'btn-slate'} btn-sm" onclick="activeNilaiSubTab='matriks'; switchTab('nilai');">📊 Nilai Keseluruhan</button>
-          <button type="button" class="btn ${activeNilaiSubTab === 'permapel' ? 'btn-maroon' : 'btn-slate'} btn-sm" onclick="activeNilaiSubTab='permapel'; switchTab('nilai');">📝 Per Mapel &amp; Pilih TP (Panduan PPA)</button>
+          <button type="button" class="btn ${activeNilaiSubTab === 'permapel' ? 'btn-maroon' : 'btn-slate'} btn-sm" onclick="activeNilaiSubTab='permapel'; switchTab('nilai');">📝 Per Mapel &amp; Pilih TP</button>
         </div>
       `;
 
@@ -1471,16 +1550,13 @@
         const entry = bucket.grades[st.id]?.[subObj.id] || { nilai: '', deskripsi: '', optimalTp: [], kurangTp: [] };
         const optList = Array.isArray(entry.optimalTp) ? entry.optimalTp : [];
         const minList = Array.isArray(entry.kurangTp) ? entry.kurangTp : [];
-        const nilaiNum = (entry.nilai !== '' && entry.nilai !== null && entry.nilai !== undefined) ? Number(entry.nilai) : null;
-        const needCheck = nilaiNum !== null && nilaiNum < 100;
-        const warningMissing = needCheck && (optList.length < 1 || minList.length < 1);
         const previewDesc = getStudentFinalDescription(st, subObj.id);
 
         const tpCheckHtml = mapelTps.length === 0
           ? `<div style="font-size:11px; color:#b45309; margin-bottom:6px;">Belum ada TP pada mapel ini. Tambahkan dulu di menu Tujuan Pembelajaran (TP).</div>`
-          : `<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:6px; background:#fff; border:1px solid ${warningMissing ? '#f59e0b' : '#cbd5e1'}; border-radius:6px; padding:8px;">
+          : `<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:6px; background:#fff; border:1px solid #cbd5e1; border-radius:6px; padding:8px;">
               <div>
-                <div style="font-size:10.5px; font-weight:800; color:#15803d; margin-bottom:4px;">✅ TP Sudah Optimal (min. 1)</div>
+                <div style="font-size:10.5px; font-weight:800; color:#15803d; margin-bottom:4px;">✅ TP Sudah Optimal</div>
                 ${mapelTps.map((tp, tIdx) => `
                   <label style="display:flex; gap:5px; align-items:flex-start; font-size:10.5px; margin-bottom:4px; cursor:pointer;">
                     <input type="checkbox" ${optList.includes(tIdx) ? 'checked' : ''} onchange="toggleGradeTp('${st.id}', '${subObj.id}', 'optimalTp', ${tIdx}, this.checked)" />
@@ -1488,7 +1564,7 @@
                   </label>`).join('')}
               </div>
               <div>
-                <div style="font-size:10.5px; font-weight:800; color:#b45309; margin-bottom:4px;">⚠️ Perlu Peningkatan ${needCheck ? '(min. 1)' : '(opsional jika 100)'}</div>
+                <div style="font-size:10.5px; font-weight:800; color:#b45309; margin-bottom:4px;">⚠️ Perlu Peningkatan</div>
                 ${mapelTps.map((tp, tIdx) => `
                   <label style="display:flex; gap:5px; align-items:flex-start; font-size:10.5px; margin-bottom:4px; cursor:pointer;">
                     <input type="checkbox" ${minList.includes(tIdx) ? 'checked' : ''} onchange="toggleGradeTp('${st.id}', '${subObj.id}', 'kurangTp', ${tIdx}, this.checked)" />
@@ -1523,7 +1599,7 @@
           </div>
           ${excelToolbar}
           ${modeSwitcher}
-          <div class="table-wrap"><table class="ui-table"><thead><tr><th>No</th><th>Nama Murid</th><th>Nilai</th><th>Predikat</th><th>Pilihan TP (Optimal &amp; Perlu Peningkatan) &amp; Pratinjau Caper</th></tr></thead><tbody>${rows}</tbody></table></div>
+          <div class="table-wrap"><table class="ui-table"><thead><tr><th>No</th><th>Nama Murid</th><th>Nilai</th><th>Predikat</th><th>Pilihan TP &amp; Pratinjau Caper</th></tr></thead><tbody>${rows}</tbody></table></div>
         </div>
       `;
     }
@@ -1532,9 +1608,7 @@
       const bucket = getCurrentBucket();
       const rows = bucket.students.map(st => {
         const obj = { 'NIS': st.nis, 'Nama Murid': st.nama };
-        SUBJECT_LIST.forEach(sub => {
-          obj[sub.singkat] = bucket.grades[st.id]?.[sub.id]?.nilai ?? '';
-        });
+        SUBJECT_LIST.forEach(sub => { obj[sub.singkat] = bucket.grades[st.id]?.[sub.id]?.nilai ?? ''; });
         return obj;
       });
       downloadExcelFile(rows, 'Nilai_Rapor', 'Template_Nilai_Seluruh_Mapel.xlsx');
@@ -1543,11 +1617,9 @@
     function importExcelNilai(event) {
       const file = event.target.files[0]; if (!file) return;
       readExcelFile(file, rows => {
-        const bucket = getCurrentBucket();
-        let updated = 0;
+        const bucket = getCurrentBucket(); let updated = 0;
         rows.forEach(r => {
-          const st = findStudentByRow(bucket, r);
-          if (!st) return;
+          const st = findStudentByRow(bucket, r); if (!st) return;
           if (!bucket.grades[st.id]) bucket.grades[st.id] = {};
           SUBJECT_LIST.forEach(sub => {
             const raw = r[sub.singkat] ?? r[sub.nama];
@@ -1561,8 +1633,7 @@
           });
           updated++;
         });
-        saveState(); switchTab('nilai');
-        showToast(`Nilai berhasil diperbarui untuk ${updated} murid!`);
+        saveState(); switchTab('nilai'); showToast(`Nilai berhasil diperbarui untuk ${updated} murid!`);
       });
       event.target.value = '';
     }
@@ -1597,7 +1668,7 @@
     }
 
     // =========================================================================
-    // 3. TAB KHUSUS EKSTRAKURIKULER & KOKURIKULER (TEMPLATE, UNGGAH & EDIT)
+    // EKSTRAKURIKULER & KOKURIKULER
     // =========================================================================
     function renderEkskulTab() {
       const students = getCurrentBucket().students;
@@ -1668,27 +1739,38 @@
     }
 
     // =========================================================================
-    // 4. TAB KHUSUS ABSENSI & CATATAN WALI KELAS (TEMPLATE, UNGGAH & EDIT)
+    // ABSENSI & CATATAN WALI KELAS (OTOMATIS BERDASARKAN RANKING)
     // =========================================================================
     function renderCatatanTab() {
       const students = getCurrentBucket().students;
       if (students.length === 0) return `<div class="card" style="text-align:center; padding:32px;">Belum ada data murid.</div>`;
-      const rows = students.map((st, idx) => `
+      const { rankMap } = computeStudentStatsAndRanks();
+      const rows = students.map((st, idx) => {
+        const info = rankMap[st.id] || { total: 0, rata: 0, rank: 0 };
+        const rankBadge = info.rank > 0 ? `<span class="badge-pill ${info.rank <= 3 ? 'badge-ok' : 'badge-info'}">Rank ${info.rank}</span>` : `<span class="badge-pill badge-warn">-</span>`;
+        return `
         <tr>
           <td>${idx + 1}</td>
-          <td style="min-width:150px;"><strong>${st.nama}</strong><br/><span style="font-size:11px;color:#6b7280;">NIS: ${st.nis}</span></td>
+          <td style="min-width:155px;"><strong>${st.nama}</strong><br/><span style="font-size:11px;color:#6b7280;">NIS: ${st.nis} • Jml: ${info.total}</span><br/>${rankBadge}</td>
           <td style="width:72px;"><input type="number" min="0" class="form-control" style="text-align:center;" value="${st.sakit || 0}" onchange="updateStudentField('${st.id}','sakit',Number(this.value)||0)" /></td>
           <td style="width:72px;"><input type="number" min="0" class="form-control" style="text-align:center;" value="${st.izin || 0}" onchange="updateStudentField('${st.id}','izin',Number(this.value)||0)" /></td>
           <td style="width:72px;"><input type="number" min="0" class="form-control" style="text-align:center;" value="${st.alpa || 0}" onchange="updateStudentField('${st.id}','alpa',Number(this.value)||0)" /></td>
-          <td><textarea rows="2" class="form-control" style="font-size:11.5px;" placeholder="Catatan wali kelas..." onchange="updateStudentField('${st.id}','catatanWali',this.value)">${st.catatanWali || ''}</textarea></td>
-        </tr>`).join('');
+          <td>
+            <textarea rows="2" class="form-control" style="font-size:11.5px;margin-bottom:4px;" placeholder="Catatan wali kelas..." onchange="updateStudentField('${st.id}','catatanWali',this.value)">${st.catatanWali || ''}</textarea>
+            <button type="button" class="btn btn-purple btn-sm" onclick="generateAutoCatatanSingleByRank('${st.id}')">✨ Isi Otomatis Sesuai Ranking</button>
+          </td>
+        </tr>`;
+      }).join('');
       return `
         <div class="card">
-          <div class="card-header"><h3>📒 Absensi &amp; Catatan Wali Kelas</h3></div>
+          <div class="card-header">
+            <h3>📒 Absensi &amp; Catatan Wali Kelas</h3>
+            <button type="button" class="btn btn-purple btn-sm" onclick="generateAutoCatatanAllByRank()">✨ Generate Catatan Semua Murid Berdasarkan Ranking</button>
+          </div>
           <div class="excel-toolbar">
             <div>
               <strong>📥 Template &amp; Unggah Massal Absensi &amp; Catatan Kelas</strong>
-              <div style="font-size:11px;color:#4b5563;">Unduh template, isi absensi (Sakit/Izin/Alpa) &amp; catatan seluruh murid, lalu unggah kembali.</div>
+              <div style="font-size:11px;color:#4b5563;">Unduh template, isi absensi (Sakit/Izin/Alpa) &amp; catatan seluruh murid, atau klik tombol ungu di atas untuk membuat catatan otomatis berdasarkan ranking.</div>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button type="button" class="btn btn-blue btn-sm" onclick="downloadTemplateCatatan()">📄 Unduh Template Absen &amp; Catatan (.xlsx)</button>
@@ -1698,14 +1780,16 @@
               </label>
             </div>
           </div>
-          <div class="table-wrap"><table class="ui-table"><thead><tr><th>No</th><th>Nama Murid</th><th>Sakit</th><th>Izin</th><th>Alpa</th><th>Catatan Wali Kelas</th></tr></thead><tbody>${rows}</tbody></table></div>
+          <div class="table-wrap"><table class="ui-table"><thead><tr><th>No</th><th>Nama Murid &amp; Ranking</th><th>Sakit</th><th>Izin</th><th>Alpa</th><th>Catatan Wali Kelas</th></tr></thead><tbody>${rows}</tbody></table></div>
         </div>
       `;
     }
 
     function downloadTemplateCatatan() {
+      const { rankMap } = computeStudentStatsAndRanks();
       const rows = getCurrentBucket().students.map(st => ({
         'NIS': st.nis, 'Nama Murid': st.nama,
+        'Ranking': rankMap[st.id]?.rank || '-',
         'Sakit': st.sakit || 0, 'Izin': st.izin || 0, 'Alpa': st.alpa || 0,
         'Catatan Wali Kelas': st.catatanWali || ''
       }));
@@ -1735,7 +1819,7 @@
     }
 
     // =========================================================================
-    // CETAK RAPOR 2 HALAMAN (NAMA WALI MURID & 1 PARAGRAF TP)
+    // CETAK RAPOR 2 HALAMAN
     // =========================================================================
     function buildRaporIdentityHeaderHtml(student, prof) {
       const periodParts = appState.activePeriod.split(' ');
@@ -1869,22 +1953,133 @@
       `;
     }
 
+    // =========================================================================
+    // LEGER NILAI LENGKAP: JUMLAH, RATA-RATA & RANKING
+    // =========================================================================
     function renderLegerTab() {
       const prof = getActiveProfile();
       const bucket = getCurrentBucket();
-      const rows = bucket.students.map((st, idx) => `
+      const { sorted } = computeStudentStatsAndRanks();
+      const rows = sorted.map((item, idx) => {
+        const st = item.student;
+        return `
         <tr>
-          <td>${idx + 1}</td><td>${st.nis}</td><td>${st.nama}</td>
+          <td style="text-align:center;">${idx + 1}</td>
+          <td style="text-align:center;">${st.nis}</td>
+          <td><strong>${st.nama}</strong></td>
           ${SUBJECT_LIST.map(s => `<td style="text-align:center;">${bucket.grades[st.id]?.[s.id]?.nilai ?? '-'}</td>`).join('')}
-        </tr>`).join('');
+          <td style="text-align:center;font-weight:700;background:#f8fafc;">${item.count > 0 ? item.total : '-'}</td>
+          <td style="text-align:center;font-weight:700;background:#f8fafc;">${item.count > 0 ? item.rata.toFixed(1) : '-'}</td>
+          <td style="text-align:center;font-weight:800;background:${item.rank >= 1 && item.rank <= 3 ? '#dcfce7' : '#fef9c3'};">${item.rank > 0 ? item.rank : '-'}</td>
+        </tr>`;
+      }).join('');
       return `
-        <div class="card no-print"><div class="card-header"><h3>📑 Leger Nilai</h3><button type="button" class="btn btn-green btn-sm" onclick="window.print()">🖨️ Cetak</button></div></div>
-        <div class="rapor-document"><div class="a4-landscape"><div><h3 style="text-align:center;margin-bottom:8px;">LEGER NILAI - ${prof.namaSekolah} (${prof.kelas})</h3><table class="leger-compact-grid"><thead><tr><th>No</th><th>NIS</th><th>Nama Murid</th>${SUBJECT_LIST.map(s => `<th>${s.singkat}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div></div></div>
+        <div class="card no-print">
+          <div class="card-header">
+            <h3>📑 Leger Nilai, Jumlah, Rata-rata &amp; Peringkat</h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-blue btn-sm" onclick="downloadLegerExcel()">📥 Unduh Leger (.xlsx)</button>
+              <button type="button" class="btn btn-green btn-sm" onclick="window.print()">🖨️ Cetak Leger</button>
+            </div>
+          </div>
+        </div>
+        <div class="rapor-document">
+          <div class="a4-landscape">
+            <div>
+              <h3 style="text-align:center;margin-bottom:4px;">LEGER NILAI - ${prof.namaSekolah}</h3>
+              <p style="text-align:center;font-size:9pt;margin-bottom:10px;">Kelas: ${prof.kelas} | Fase: ${prof.fase} | Periode: ${appState.activePeriod}</p>
+              <table class="leger-compact-grid">
+                <thead>
+                  <tr>
+                    <th>No</th><th>NIS</th><th>Nama Murid</th>
+                    ${SUBJECT_LIST.map(s => `<th>${s.singkat}</th>`).join('')}
+                    <th>Jumlah</th><th>Rata-rata</th><th>Rank</th>
+                  </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>
+          </div>
+        </div>
       `;
     }
 
+    function downloadLegerExcel() {
+      const bucket = getCurrentBucket();
+      const { sorted } = computeStudentStatsAndRanks();
+      const rows = sorted.map((item, idx) => {
+        const obj = { 'No': idx + 1, 'NIS': item.student.nis, 'Nama Murid': item.student.nama };
+        SUBJECT_LIST.forEach(s => { obj[s.singkat] = bucket.grades[item.student.id]?.[s.id]?.nilai ?? ''; });
+        obj['Jumlah'] = item.count > 0 ? item.total : '';
+        obj['Rata-rata'] = item.count > 0 ? Number(item.rata.toFixed(1)) : '';
+        obj['Ranking'] = item.rank > 0 ? item.rank : '';
+        return obj;
+      });
+      downloadExcelFile(rows, 'Leger_Nilai', 'Leger_Nilai_dan_Ranking.xlsx');
+    }
+
+    // =========================================================================
+    // BACKUP & RESTORE PERMANEN (.JSON)
+    // =========================================================================
     function renderArsipTab() {
-      return `<div class="card"><div class="card-header"><h3>📦 Backup &amp; Restore</h3></div><p style="font-size:12.5px;margin-bottom:12px;">Data tersimpan otomatis di browser Anda.</p></div>`;
+      const totalAccounts = appState.accounts.length;
+      const totalStudents = getCurrentBucket().students.length;
+      return `
+        <div class="info-banner-ok">
+          <strong>✅ Status Penyimpanan Otomatis Aktif:</strong> Semua perubahan data tersimpan otomatis di memori browser perangkat ini. Untuk memastikan data <strong>100% permanen dan tidak hilang</strong> (serta bisa dipindahkan ke komputer/HP lain), silakan unduh file Backup <strong>.json</strong> secara berkala.
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>📦 Backup &amp; Restore Database Permanen</h3></div>
+          <div class="stats-grid">
+            <div class="stat-box"><div class="s-label">Total Akun Guru / Sekolah</div><div class="s-val">${totalAccounts}</div></div>
+            <div class="stat-box"><div class="s-label">Murid di Periode Aktif</div><div class="s-val">${totalStudents}</div></div>
+            <div class="stat-box"><div class="s-label">Backup Terakhir</div><div class="s-val" style="font-size:14px;margin-top:8px;">${appState.lastBackupTime || 'Belum pernah'}</div></div>
+          </div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-maroon" onclick="exportFullBackupJson()">💾 Download Backup Lengkap (.json)</button>
+            <label class="btn btn-green" style="margin:0;">
+              📂 Restore / Pulihkan Backup (.json)
+              <input type="file" accept=".json" style="display:none;" onchange="importFullBackupJson(event)" />
+            </label>
+          </div>
+        </div>
+      `;
+    }
+
+    function exportFullBackupJson() {
+      appState.lastBackupTime = new Date().toLocaleString('id-ID');
+      saveState();
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      const stamp = new Date().toISOString().slice(0, 10);
+      a.download = `Backup_eRaporSD_${stamp}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      switchTab('arsip');
+      showToast('File Backup JSON berhasil diunduh! Simpan di tempat aman.');
+    }
+
+    function importFullBackupJson(event) {
+      const file = event.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed.accounts || !Array.isArray(parsed.accounts)) throw new Error('Format file backup tidak valid.');
+          appState = parsed;
+          if (!appState.themeConfig) appState.themeConfig = { ...DEFAULT_THEME_CONFIG };
+          saveState();
+          syncSidebarAndTopbar();
+          switchTab('arsip');
+          showToast('Data berhasil dipulihkan dari file backup!');
+        } catch (err) {
+          showToast('Gagal memulihkan backup: ' + err.message, 'error');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
     }
 
     function renderPanduanTab() {
@@ -1894,16 +2089,51 @@
           <ul style="padding-left:18px; font-size:13px; line-height:1.7;">
             <li><strong>Login Guru:</strong> <code>guru5a</code> / <code>123456</code></li>
             <li><strong>Login Pengembang / Ruang Rahasia:</strong> <code>harisdev</code> / <code>haris2025</code> (atau klik teks <em>Versi 2026.1</em> di halaman login 7x).</li>
-            <li>Gunakan tombol <strong>Unduh Template (.xlsx)</strong> dan <strong>Unggah Excel</strong> pada menu Data Murid, Input Nilai, Ekskul &amp; Kokurikuler, serta Absensi &amp; Catatan Kelas.</li>
-            <li>Capaian kompetensi (TP pertama dan kedua) otomatis digabung menjadi <strong>satu paragraf utuh</strong> di rapor.</li>
+            <li>Di <strong>Ruang Rahasia Pengembang</strong>, Anda bisa menambah akun <strong>Guru &amp; Sekolah Lain</strong> agar aplikasi dapat digunakan bersama-sama.</li>
+            <li>Di menu <strong>Leger, Jumlah &amp; Ranking</strong>, total nilai, rata-rata, dan peringkat otomatis dihitung dan bisa diekspor ke Excel.</li>
+            <li>Di menu <strong>Absensi &amp; Catatan Kelas</strong>, klik tombol <em>Generate Catatan Semua Murid Berdasarkan Ranking</em> untuk mengisi otomatis.</li>
+            <li>Gunakan menu <strong>Backup &amp; Restore</strong> untuk mengunduh salinan database permanen (<code>.json</code>).</li>
           </ul>
         </div>
       `;
     }
 
+    // =========================================================================
+    // RUANG RAHASIA PENGEMBANG: KELOLA GURU & SEKOLAH LAIN
+    // =========================================================================
     function renderDevRoomTab() {
+      const rows = appState.accounts.map((acc, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td><strong>${acc.username}</strong><br/><span style="font-size:11px;color:#6b7280;">Pass: ${acc.password}</span></td>
+          <td><strong>${acc.namaGuru}</strong><br/><span style="font-size:11px;color:#6b7280;">NIP: ${acc.nipGuru || '-'}</span></td>
+          <td><strong>${acc.namaSekolah}</strong><br/><span style="font-size:11px;color:#6b7280;">NPSN: ${acc.npsn} • ${acc.kelas} (Fase ${acc.fase})</span></td>
+          <td><span class="badge-pill ${acc.active ? 'badge-ok' : 'badge-no'}">${acc.active ? 'Aktif' : 'Nonaktif'}</span></td>
+          <td>
+            <div style="display:flex;gap:4px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-blue btn-sm" onclick="openEditAccountModal('${acc.id}')">Edit</button>
+              ${acc.role !== 'developer' ? `
+                <button type="button" class="btn btn-amber btn-sm" onclick="toggleAccountStatus('${acc.id}')">${acc.active ? 'Nonaktifkan' : 'Aktifkan'}</button>
+                <button type="button" class="btn btn-red btn-sm" onclick="deleteAccount('${acc.id}')">Hapus</button>
+              ` : ''}
+            </div>
+          </td>
+        </tr>`).join('');
+
       return `
-        <div class="hero-banner"><div><h2>🔐 Ruang Rahasia Pengembang</h2><p>${DEV_NAME_FULL}</p></div></div>
+        <div class="hero-banner"><div><h2>🔐 Ruang Rahasia Pengembang</h2><p>${DEV_NAME_FULL} — Kelola Multi-Guru, Multi-Sekolah &amp; Pengaturan Sistem</p></div></div>
+        <div class="card">
+          <div class="card-header">
+            <h3>👥 Manajemen Akun Guru &amp; Sekolah Lain (${appState.accounts.length})</h3>
+            <button type="button" class="btn btn-maroon btn-sm" onclick="openAddAccountModal()">+ Tambah Guru / Sekolah Baru</button>
+          </div>
+          <div class="table-wrap">
+            <table class="ui-table">
+              <thead><tr><th>No</th><th>Akun Login</th><th>Nama Guru</th><th>Sekolah &amp; Kelas</th><th>Status</th><th>Aksi</th></tr></thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        </div>
         <div class="card">
           <div class="card-header"><h3>🖼️ Ganti Logo Tut Wuri Handayani (Opsional Lokal)</h3></div>
           <p style="font-size:12px; color:#4b5563; margin-bottom:10px;">Secara default aplikasi membaca file permanen <strong>tut-wuri.png</strong> dari repositori GitHub Anda.</p>
@@ -1912,6 +2142,87 @@
         </div>
       `;
     }
+
+    function openAddAccountModal() { openModal('+ Tambah Akun Guru / Sekolah Baru', renderAccountFormHtml(null)); }
+    function openEditAccountModal(id) {
+      const acc = appState.accounts.find(a => a.id === id);
+      if (acc) openModal('✏️ Edit Akun Guru / Sekolah', renderAccountFormHtml(acc));
+    }
+    function renderAccountFormHtml(acc) {
+      const isEdit = !!acc;
+      return `
+        <form onsubmit="saveAccountForm(event, '${isEdit ? acc.id : ''}')">
+          <div class="form-grid">
+            <div class="form-group"><label>Username Login</label><input type="text" id="acc-username" class="form-control" value="${isEdit ? acc.username : ''}" required /></div>
+            <div class="form-group"><label>Password Login</label><input type="text" id="acc-password" class="form-control" value="${isEdit ? acc.password : '123456'}" required /></div>
+            <div class="form-group full"><label>Nama Lengkap Guru / Wali Kelas</label><input type="text" id="acc-namaguru" class="form-control" value="${isEdit ? acc.namaGuru : ''}" required /></div>
+            <div class="form-group"><label>NIP Guru</label><input type="text" id="acc-nipguru" class="form-control" value="${isEdit ? (acc.nipGuru||'') : ''}" /></div>
+            <div class="form-group"><label>Kelas / Rombel</label><input type="text" id="acc-kelas" class="form-control" value="${isEdit ? acc.kelas : 'Kelas 1a'}" required /></div>
+            <div class="form-group"><label>Fase</label><select id="acc-fase" class="form-control"><option value="A" ${isEdit && acc.fase==='A'?'selected':''}>A</option><option value="B" ${isEdit && acc.fase==='B'?'selected':''}>B</option><option value="C" ${isEdit && acc.fase==='C'?'selected':''}>C</option></select></div>
+            <div class="form-group"><label>NPSN Sekolah</label><input type="text" id="acc-npsn" class="form-control" value="${isEdit ? acc.npsn : ''}" required /></div>
+            <div class="form-group full"><label>Nama Sekolah</label><input type="text" id="acc-namasekolah" class="form-control" value="${isEdit ? acc.namaSekolah : ''}" required /></div>
+            <div class="form-group"><label>Nama Kepala Sekolah</label><input type="text" id="acc-namakepsek" class="form-control" value="${isEdit ? (acc.namaKepsek||'') : ''}" /></div>
+            <div class="form-group"><label>NIP Kepala Sekolah</label><input type="text" id="acc-nipkepsek" class="form-control" value="${isEdit ? (acc.nipKepsek||'') : ''}" /></div>
+            <div class="form-group"><label>Kota Titi Mangsa</label><input type="text" id="acc-kabkota" class="form-control" value="${isEdit ? (acc.kabKota||'') : 'Perbaungan'}" /></div>
+            <div class="form-group"><label>Tanggal Rapor</label><input type="text" id="acc-tglrapor" class="form-control" value="${isEdit ? (acc.tanggalRapor||'19 Desember 2026') : '19 Desember 2026'}" /></div>
+            <div class="form-group full"><label>Alamat Sekolah</label><input type="text" id="acc-alamat" class="form-control" value="${isEdit ? (acc.alamatSekolah||'') : ''}" /></div>
+          </div>
+          <div style="margin-top:16px; display:flex; justify-content:flex-end; gap:8px;">
+            <button type="button" class="btn btn-slate" onclick="closeModal()">Batal</button>
+            <button type="submit" class="btn btn-maroon">💾 Simpan Akun</button>
+          </div>
+        </form>
+      `;
+    }
+    function saveAccountForm(e, editId) {
+      e.preventDefault();
+      const username = document.getElementById('acc-username').value.trim();
+      const duplicate = appState.accounts.find(a => a.username.toLowerCase() === username.toLowerCase() && a.id !== editId);
+      if (duplicate) { showToast('Username sudah dipakai akun lain!', 'error'); return; }
+      const payload = {
+        username,
+        password: document.getElementById('acc-password').value.trim(),
+        namaGuru: document.getElementById('acc-namaguru').value.trim(),
+        nipGuru: document.getElementById('acc-nipguru').value.trim(),
+        kelas: document.getElementById('acc-kelas').value.trim(),
+        fase: document.getElementById('acc-fase').value,
+        npsn: document.getElementById('acc-npsn').value.trim(),
+        namaSekolah: document.getElementById('acc-namasekolah').value.trim(),
+        namaKepsek: document.getElementById('acc-namakepsek').value.trim(),
+        nipKepsek: document.getElementById('acc-nipkepsek').value.trim(),
+        kabKota: document.getElementById('acc-kabkota').value.trim(),
+        tanggalRapor: document.getElementById('acc-tglrapor').value.trim(),
+        alamatSekolah: document.getElementById('acc-alamat').value.trim()
+      };
+      if (editId) {
+        const idx = appState.accounts.findIndex(a => a.id === editId);
+        if (idx >= 0) appState.accounts[idx] = { ...appState.accounts[idx], ...payload };
+        showToast('Akun guru/sekolah berhasil diperbarui.');
+      } else {
+        const newId = 'acc-' + Date.now();
+        appState.accounts.push({ id: newId, role: 'guru', active: true, ...payload });
+        ensurePeriodBucket(appState.activePeriod, newId);
+        showToast(`Akun baru "${username}" berhasil ditambahkan!`);
+      }
+      saveState(); closeModal(); renderLoginVisualAssets(); switchTab('devroom');
+    }
+    function toggleAccountStatus(id) {
+      const acc = appState.accounts.find(a => a.id === id);
+      if (!acc || acc.role === 'developer') return;
+      acc.active = !acc.active;
+      saveState(); switchTab('devroom');
+      showToast(`Status akun ${acc.username} diubah menjadi ${acc.active ? 'Aktif' : 'Nonaktif'}.`);
+    }
+    function deleteAccount(id) {
+      const acc = appState.accounts.find(a => a.id === id);
+      if (!acc || acc.role === 'developer') return;
+      if (!confirm(`Hapus permanen akun "${acc.username}" (${acc.namaGuru}) beserta seluruh datanya?`)) return;
+      appState.accounts = appState.accounts.filter(a => a.id !== id);
+      delete appState.userData[id];
+      saveState(); renderLoginVisualAssets(); switchTab('devroom');
+      showToast('Akun berhasil dihapus.');
+    }
+
     function uploadVisualAsset(key, event) {
       const file = event.target.files[0]; if (!file) return;
       const reader = new FileReader();
