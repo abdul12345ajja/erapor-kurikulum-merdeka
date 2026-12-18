@@ -1,631 +1,968 @@
-<!DOCTYPE html>
-<html lang="id">
+<!doctype html>
+<html lang="en"  class="sd-theme     ">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SIPADU — Input Data, Nilai & Cetak Rapor Massal</title>
-  <style>
-    :root {
-      --bg: #f4f6f9;
-      --surface: #ffffff;
-      --primary: #0f4c81;
-      --primary-dark: #093256;
-      --accent: #0d9488;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #cbd5e1;
-      --danger: #b91c1c;
-    }
-
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: "Segoe UI", Roboto, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-
-    .gate-overlay {
-      position: fixed;
-      inset: 0;
-      background: linear-gradient(135deg, #093256, #0f4c81 60%, #0d9488);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 9999;
-    }
-    .gate-card {
-      background: var(--surface);
-      width: 100%;
-      max-width: 440px;
-      border-radius: 14px;
-      padding: 28px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
-    }
-    .gate-card h1 {
-      margin: 0 0 6px;
-      font-size: 1.35rem;
-      color: var(--primary-dark);
-    }
-    .gate-card p {
-      margin: 0 0 18px;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    header.app-header {
-      background: var(--primary-dark);
-      color: #fff;
-      padding: 16px 24px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-    }
-    header.app-header h2 { margin: 0; font-size: 1.15rem; }
-    .badge-role {
-      background: rgba(255,255,255,0.16);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-    }
-
-    .container {
-      max-width: 1200px;
-      margin: 24px auto;
-      padding: 0 18px;
-      display: grid;
-      gap: 20px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-    }
-    .card h3 {
-      margin: 0 0 14px;
-      font-size: 1.05rem;
-      color: var(--primary);
-      border-bottom: 1px solid #e2e8f0;
-      padding-bottom: 8px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.84rem;
-      font-weight: 600;
-      margin-bottom: 4px;
-      color: #334155;
-    }
-    input, select, textarea {
-      width: 100%;
-      padding: 9px 11px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.92rem;
-      background: #fff;
-    }
-    textarea { min-height: 70px; resize: vertical; }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
-    }
-    button {
-      border: none;
-      border-radius: 8px;
-      padding: 10px 16px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-accent { background: var(--accent); color: #fff; }
-    .btn-danger { background: var(--danger); color: #fff; }
-    .btn-secondary { background: #e2e8f0; color: #0f172a; }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-      margin-top: 10px;
-    }
-    th, td {
-      border: 1px solid var(--border);
-      padding: 8px 10px;
-      text-align: left;
-      vertical-align: top;
-    }
-    th { background: #f1f5f9; color: var(--primary-dark); }
-
-    .dev-footer {
-      text-align: center;
-      padding: 16px;
-      color: var(--muted);
-      font-size: 0.86rem;
-      border-top: 1px solid var(--border);
-      background: #fff;
-      margin-top: 24px;
-    }
-
-    #printArea { display: none; }
-    .rapor-page {
-      page-break-after: always;
-      border: 2px solid #0f172a;
-      padding: 24px;
-      margin-bottom: 20px;
-      background: #fff;
-    }
-    .rapor-page:last-child { page-break-after: auto; }
-    .rapor-kop {
-      text-align: center;
-      border-bottom: 3px double #0f172a;
-      padding-bottom: 10px;
-      margin-bottom: 16px;
-    }
-    .rapor-ttd {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 32px;
-      font-size: 0.9rem;
-    }
-
-    @media print {
-      body > *:not(#printArea) { display: none !important; }
-      #printArea { display: block !important; }
-    }
-  </style>
+	<!-- Required meta tags -->
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<!--favicon-->
+	<link rel="icon" href="http://localhost:8535/assets/images/favicon-32x32.png" type="image/png" />
+	<!--plugins-->
+	<link rel="stylesheet" href="http://localhost:8535/assets/plugins/notifications/css/lobibox.min.css" />
+	<link href="http://localhost:8535/assets/plugins/simplebar/css/simplebar.css" rel="stylesheet" />
+	<link href="http://localhost:8535/assets/plugins/perfect-scrollbar/css/perfect-scrollbar.css" rel="stylesheet" />
+	<link href="http://localhost:8535/assets/plugins/metismenu/css/metisMenu.min.css" rel="stylesheet" />
+	 
+	<link href="http://localhost:8535/assets/plugins/select2/css/select2.min.css" rel="stylesheet" />
+	<link href="http://localhost:8535/assets/plugins/select2/css/select2-bootstrap4.css" rel="stylesheet" />
+	<link href="http://localhost:8535/assets/plugins/datatable/css/responsive.bootstrap5.min.css" rel="stylesheet" />
+	<link rel="stylesheet" href="http://localhost:8535/assets/plugins/bootstrap-material-datetimepicker/css/bootstrap-material-datetimepicker.min.css">
+	<!-- loader-->
+	<link rel="stylesheet" href="http://localhost:8535/assets/plugins/sweetalert/sweetalert.css">
+	
+	<link href="http://localhost:8535/assets/css/pace.min.css" rel="stylesheet" />
+	<script src="http://localhost:8535/assets/js/pace.min.js"></script>
+	<!-- Bootstrap CSS -->
+	<link href="http://localhost:8535/assets/css/bootstrap.min.css" rel="stylesheet">
+	<link href="http://localhost:8535/assets/css/bootstrap-extended.css" rel="stylesheet">
+	<link href="http://localhost:8535/assets/material/css/roboto.min.css?family=Roboto%3Awght%40400%3B500&display=swap" rel="stylesheet">
+	<link href="http://localhost:8535/assets/material/css/material-icons.min.css?family=Material+Icons" rel="stylesheet">
+	<link href="http://localhost:8535/assets/css/app.css" rel="stylesheet">
+	<link href="http://localhost:8535/assets/css/icons.css" rel="stylesheet">
+	<!-- Theme Style CSS -->
+	<link rel="stylesheet" href="http://localhost:8535/assets/css/dark-theme.css" />
+	<link rel="stylesheet" href="http://localhost:8535/assets/css/semi-dark.css" />
+	<link rel="stylesheet" href="http://localhost:8535/assets/css/sd-theme.css" />
+	<link rel="stylesheet" href="http://localhost:8535/assets/css/header-colors.css" />
+	
+	<title>e-Rapor SD - Aplikasi e-Rapor Jenjang Sekolah Dasar | Direktorat SD </title>
+	<script type="text/javascript">
+		const _BASE_URL = 'http://localhost:8535/',
+			_CURRENT_URL = 'http://localhost:8535/dashboard/guru';
+	</script>
+	<style>
+		/* Tambahan Ruang Rahasia & Cetak Rapor Massal */
+		#ruangRahasiaOverlay {
+			position: fixed;
+			inset: 0;
+			background: rgba(9, 50, 86, 0.94);
+			z-index: 99999;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			padding: 16px;
+		}
+		#printRaporMassal { display: none; }
+		.rapor-lembar {
+			page-break-after: always;
+			border: 2px solid #0f172a;
+			padding: 24px;
+			margin-bottom: 16px;
+			background: #fff;
+			color: #0f172a;
+		}
+		.rapor-lembar:last-child { page-break-after: auto; }
+		@media print {
+			.wrapper, .switcher-wrapper, #ruangRahasiaOverlay { display: none !important; }
+			#printRaporMassal { display: block !important; }
+		}
+	</style>
 </head>
-<body>
 
-  <!-- RUANG RAHASIA -->
-  <div id="gateOverlay" class="gate-overlay">
-    <div class="gate-card">
-      <h1>Ruang Rahasia SIPADU</h1>
-      <p>Masuk menggunakan username dan password/kode akses yang berhak.</p>
-      <div style="margin-bottom:12px;">
-        <label for="gateUser">Username</label>
-        <input id="gateUser" type="text" placeholder="admin atau guru" autocomplete="username" />
-      </div>
-      <div style="margin-bottom:14px;">
-        <label for="gateCode">Password / Kode Akses</label>
-        <input id="gateCode" type="password" placeholder="ADMIN-2026 atau GURU-2026" autocomplete="current-password" />
-      </div>
-      <button class="btn-primary" style="width:100%" onclick="unlockApp()">Masuk Ruang Rahasia</button>
-      <p id="gateError" style="color:var(--danger);margin-top:10px;font-size:0.85rem;"></p>
-      <hr style="margin:16px 0;border:none;border-top:1px solid #e2e8f0;" />
-      <div style="font-size:0.8rem;color:var(--muted);">
-        Pengembang: <strong>Abdul Patah Haris, S.Pd.I, Gr</strong><br />
-        Default: <code>admin</code> / <code>ADMIN-2026</code> &amp; <code>guru</code> / <code>GURU-2026</code>
-      </div>
-    </div>
-  </div>
+<body  onload="load_konten()" class="content">
+	<!-- Ruang Rahasia Akses -->
+	<div id="ruangRahasiaOverlay">
+		<div class="card shadow-lg" style="width:100%;max-width:420px;">
+			<div class="card-header bg-primary text-white">
+				<h6 class="mb-0 text-white">Ruang Rahasia e-Rapor</h6>
+			</div>
+			<div class="card-body">
+				<p class="small text-muted mb-3">Masukkan username dan password/kode akses yang berhak masuk.</p>
+				<div class="mb-2">
+					<label class="form-label">Username</label>
+					<input type="text" id="rahasiaUser" class="form-control" placeholder="admin atau guru" autocomplete="username">
+				</div>
+				<div class="mb-3">
+					<label class="form-label">Password / Kode Akses</label>
+					<input type="password" id="rahasiaPass" class="form-control" placeholder="ADMIN-2026 atau GURU-2026" autocomplete="current-password">
+				</div>
+				<button type="button" class="btn btn-primary w-100" onclick="masukRuangRahasia()">Masuk Ruang Rahasia</button>
+				<div id="rahasiaError" class="text-danger small mt-2"></div>
+				<hr>
+				<div class="small text-muted">
+					Pengembang: <strong>Abdul Patah Haris, S.Pd.I, Gr</strong><br>
+					Default: <code>admin</code> / <code>ADMIN-2026</code> & <code>guru</code> / <code>GURU-2026</code>
+				</div>
+			</div>
+		</div>
+	</div>
 
-  <header class="app-header">
-    <div>
-      <h2>SIPADU — Input Data, Nilai &amp; Cetak Rapor Massal</h2>
-      <div style="font-size:0.8rem;opacity:0.9;">CV. Mitra Guru Indonesia</div>
-    </div>
-    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-      <span id="activeUserBadge" class="badge-role">Terkunci</span>
-      <button class="btn-accent" onclick="printAllRapor()">Cetak Semua Rapor</button>
-      <button class="btn-secondary" onclick="lockApp()">Kunci Ruang</button>
-    </div>
-  </header>
+	<!--wrapper-->
+	<div class="wrapper">
+		<!--sidebar wrapper -->
+		<div class="sidebar-wrapper" data-simplebar="true">
+			<div class="sidebar-header">
+				<div>
+					<img src="http://localhost:8535/assets/images/logo-icon.png" class="logo-icon" alt="logo icon">
+				</div>
+				<div>
+				<h4 class="logo-text">e-Rapor SD</h4>
+				</div>
+				<div class="toggle-icon ms-auto"><i class='bx bx-arrow-to-left'></i>
+				</div>
+			</div>
+			<!--navigation-->
+			<ul class="metismenu" id="menu">
+				<li class="mm-active">
+					<a href="http://localhost:8535/dashboard">
+						<div class="parent-icon"> <i class="bx bxs-dashboard"></i>
+						</div>
+						<div class="menu-title">Dashboard</div>
+					</a>
+				</li>
+				<li class="">
+					<a href="http://localhost:8535/profile_guru">
+						<div class="bx bx-id-card"></div>
+						<div class="menu-title">Profile</div>
+					</a>
+				</li>
 
-  <main class="container">
-    <section id="accessSection" class="card" style="display:none;">
-      <h3>Pengaturan Ruang Rahasia (Hak Akses Pengguna)</h3>
-      <div class="grid-3">
-        <div>
-          <label for="newAccessUser">Username</label>
-          <input id="newAccessUser" type="text" placeholder="contoh: walikelas5a" />
-        </div>
-        <div>
-          <label for="newAccessCode">Password / Kode Rahasia</label>
-          <input id="newAccessCode" type="text" placeholder="contoh: KLS5A-99" />
-        </div>
-        <div>
-          <label for="newAccessRole">Peran</label>
-          <select id="newAccessRole">
-            <option value="Guru">Guru / Penguji</option>
-            <option value="Admin">Admin</option>
-          </select>
-        </div>
-      </div>
-      <div class="actions">
-        <button class="btn-primary" onclick="addAccessUser()">Beri Hak Masuk</button>
-      </div>
-      <table>
-        <thead>
-          <tr>
-            <th>Username</th>
-            <th>Password / Kode</th>
-            <th>Peran</th>
-            <th>Aksi</th>
-          </tr>
-        </thead>
-        <tbody id="accessListBody"></tbody>
-      </table>
-    </section>
+				<li class="">
+					<a href="http://localhost:8535/tujuan_pembelajaran">
+						<div class="parent-icon"> <i class="bx bx-add-to-queue"></i>
+						</div>
+						<div class="menu-title">Tujuan Pembelajaran</div>
+					</a>
+				</li>
+				   
 
-    <section class="card">
-      <h3>Input Data Siswa &amp; Nilai Sekaligus</h3>
-      <form id="gradeForm" onsubmit="saveStudentRecord(event)">
-        <input type="hidden" id="editIndex" value="-1" />
-        <div class="grid-3">
-          <div>
-            <label for="namaSiswa">Nama Lengkap Siswa</label>
-            <input id="namaSiswa" type="text" required />
-          </div>
-          <div>
-            <label for="nisn">NIS / NISN</label>
-            <input id="nisn" type="text" required />
-          </div>
-          <div>
-            <label for="kelas">Kelas / Rombel</label>
-            <input id="kelas" type="text" placeholder="Contoh: VI-A" required />
-          </div>
-        </div>
+			
+				<li class="">
+					<a href="javascript:;" class="has-arrow">
+						<div class="parent-icon"><i class='bx bx-book'></i>
+						</div>
+						<div class="menu-title">Input Nilai Rapor</div>
+					</a>
+					<ul>
+						<li class=""> <a href="http://localhost:8535/input_nil_rapor"><i class="bx bx-right-arrow-alt"></i>Input Nilai Rapor</a>
+						</li>
+						<li class=""> <a href="http://localhost:8535/import_nil_rapor"><i class="bx bx-right-arrow-alt"></i>Import Nilai Rapor</a>
+						</li>
+						 
+					</ul>
+				</li>
+				<li class="">
+					<a href="javascript:;" class="has-arrow">
+						<div class="parent-icon"><i class='bx bx-book'></i>
+						</div>
+						<div class="menu-title">Nilai Tersimpan</div>
+					</a>
+					<ul>
+					
+						<li class=""> <a href="http://localhost:8535/nilai_raporterkirim"><i class="bx bx-right-arrow-alt"></i>Cek Nilai Rapor</a>
+						</li>
+						<li class=""> <a href="http://localhost:8535/deskripsi_raporterkirim"><i class="bx bx-right-arrow-alt"></i>Cek Deskripsi Rapor</a>
+						</li>
+						 
+					</ul>
+				</li>
+				
+								 			 
+							 
+				<li class="">
+					<a href="javascript:;" class="has-arrow">
+						<div class="parent-icon"><i class="bx bxs-graduation"></i>
+						</div>
+						<div class="menu-title">Cek Penilaian</div>
+					</a>
+					<ul>
+					<li class=""> <a href="http://localhost:8535/status_nilaiguru"><i class="bx bx-right-arrow-alt"></i>Status Penilaian</a></li>
+					<li class=""> <a href="http://localhost:8535/guruperkembangan_nilai"><i class="bx bx-right-arrow-alt"></i>Capaian Nilai Rapor</a></li> 
+					<li class=""> <a href="http://localhost:8535/guru_grafriwayatnilai"><i class="bx bx-right-arrow-alt"></i>Grafik Nilai Rapor</a></li> 
+					 	 
+					</ul>
+				</li> 
 
-        <div class="grid-3" style="margin-top:12px;">
-          <div>
-            <label for="mapel">Mata Pelajaran / Paket</label>
-            <input id="mapel" type="text" required />
-          </div>
-          <div>
-            <label for="nilaiPengetahuan">Nilai Pengetahuan (0-100)</label>
-            <input id="nilaiPengetahuan" type="number" min="0" max="100" step="0.01" required />
-          </div>
-          <div>
-            <label for="nilaiKeterampilan">Nilai Keterampilan (0-100)</label>
-            <input id="nilaiKeterampilan" type="number" min="0" max="100" step="0.01" required />
-          </div>
-        </div>
+							 <li class="menu-label">Keluar</li>
+				<li> 
+					<a href="http://localhost:8535/logout">
+						<div class="bx bx-log-out"></div>
+						<div class="menu-title">Keluar</div>
+					</a>
+				</li>
+				<li class="menu-label"></li>
+				<li class="menu-label"></li>
 
-        <div class="grid-3" style="margin-top:12px;">
-          <div>
-            <label for="nilaiSikap">Predikat Sikap</label>
-            <select id="nilaiSikap">
-              <option value="Sangat Baik (A)">Sangat Baik (A)</option>
-              <option value="Baik (B)">Baik (B)</option>
-              <option value="Cukup (C)">Cukup (C)</option>
-            </select>
-          </div>
-          <div>
-            <label for="skorTambahan">Skor Evaluasi / SKD / SKB / TKA (Opsional)</label>
-            <input id="skorTambahan" type="text" placeholder="Contoh: TKA 88 / SKD 412" />
-          </div>
-          <div>
-            <label for="waliKelas">Nama Wali Kelas</label>
-            <input id="waliKelas" type="text" required />
-          </div>
-        </div>
+			</ul>			<!--end navigation-->
+		</div>
+		<!--end sidebar wrapper -->
+		<!--start header -->
+		<header>
+			<div class="topbar d-flex align-items-center">
+				<nav class="navbar navbar-expand">
+					<div class="mobile-toggle-menu"><i class='bx bx-menu'></i>
+					</div>
+					<div class="search-bar flex-grow-1">
+					<div class="position-relative search-bar-box fw-bold fs-5 text-light">
+						Aplikasi e-Rapor |  2026/2027 Ganjil							
+						</div>
+					</div>
+					<div class="top-menu ms-auto d-flex align-items-center gap-2">
+						<span id="badgeAksesRahasia" class="badge bg-light text-dark">Terkunci</span>
+						<button type="button" class="btn btn-sm btn-warning" onclick="cetakSemuaRapor()">Cetak Semua Rapor</button>
+						<button type="button" class="btn btn-sm btn-outline-light" onclick="kunciRuangRahasia()">Kunci</button>
+					</div>
+					<div class="user-box dropdown">
+						<a class="d-flex align-items-center nav-link dropdown-toggle dropdown-toggle-nocaret" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+						<img src="http://localhost:8535/assets/images/tutwuri.png" class="user-img" alt="user avatar">
+						 	<div class="user-info ps-3">
+								<p class="user-name mb-0">ABDUL PATAH HARIS</p>
+								<p class="designattion mb-0">Guru</p>
+							</div>
+						</a>
+						<ul class="dropdown-menu dropdown-menu-end">
+							<li><a class="dropdown-item" href="http://localhost:8535/profile_guru"><i class="bx bx-user"></i><span>Profil</span></a>
+							</li>
+							<li>
+								<div class="dropdown-divider mb-0"></div>
+							</li>
+							<li><a class="dropdown-item" href="javascript:;" onclick="ubah_thema()"><i class="bx bx-cog"></i><span>Ubah Tampilan</span></a>
+							</li> 
+							<li>
+								<div class="dropdown-divider mb-0"></div>
+							</li>
+							<li><a class="dropdown-item" onClick="info_apperapor()"><i class="bx bxs-info-circle"></i><span>Info Aplikasi</span></a>
+							</li>
+							<li>
+								<div class="dropdown-divider mb-0"></div>
+							</li>
+							<li><a class="dropdown-item" href="http://localhost:8535/logout"><i class='bx bx-log-out-circle'></i><span>Keluar</span></a>
+							</li>
+						</ul>
+					</div>
+				</nav>
+			</div>
+		</header>
+		<!--end header -->
+		<!--start page wrapper -->
+		<div class="page-wrapper">
+			<div class="page-content">
+			<div class="my-3 border-top"></div>  
+												 
+<div class="row">
+	<div class="col-sm-12">
+	<div class="alert alert-primary border-0 bg-primary alert-dismissible fade show py-2">
+		<div class="d-flex align-items-center">
+			<div class="font-35 text-white"><i class='bx bx-check-shield'></i>
+			</div>
+			<div class="ms-3">
+				<h6 class="mb-0 text-white">Selamat Datang di Halaman Guru dan Wali, Aplikasi e-Rapor SD </h6>
+				<div class="my-1 border-top"></div> 
+				<div class="text-white">Anda sedang Login Sebagai Guru pada SD NEGERI NO 101929 PERBAUNGAN, Semester 2026/2027 Ganjil</div>
+			</div>
+		</div>
+		
+	</div>
+	</div>
+ 
+</div>
+										
+<div class="my-3 border-top"></div> 
+			<div class="row"> 
+				<div class="col-sm-8"> 
+					<div class="card"> 
+						<div class="card-header bg-primary"> 
+						<h6 class="mb-0 text-uppercase text-light">Rekap Data</h6>	 
+						</div>
+						<div class="card-body"> 
+							<div class="row row-cols-2 row-cols-sm-2 row-cols-md-3 row-cols-xl-3"> 
+							
+								
+							<div class="col">
+									<div class="card radius-10 bg-gradient-cosmic bg-gradient">
+										<div class="card-body">
+											<div class="d-flex align-items-center">
+												<div>
+													<h6 class="mb-0  text-white">Rombel </h6>
+													<h5 class="my-1  text-white">6</h5>
+												</div>
+												<div class=" text-white ms-auto font-35"><i class='bx bx-buildings'></i>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+			
+								<div class="col">
+									<div class="card radius-10 bg-gradient-ohhappiness">
+										<div class="card-body">
+											<div class="d-flex align-items-center">
+												<div>
+													<h6 class="mb-0 text-white">Siswa</h6>
+													<h5 class="my-1 text-white">142</h5>
+												</div>
+												<div class=" text-white ms-auto font-35"><i class='bx bxs-group'></i>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+			
+								<div class="col">
+									<div class="card radius-10 bg-gradient-ibiza bg-gradient">
+										<div class="card-body">
+											<div class="d-flex align-items-center">
+												<div>
+												<h6 class="mb-0  text-white">Mapel </h6>
+												<h5 class="my-1  text-white">1</h5>
+												</div>
+												<div class="text-white ms-auto font-35 "><i class='bx bx-book'></i>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								
+								<div class="col">
+									<div class="card radius-10 bg-facebook">
+										<div class="card-body">
+											<div class="d-flex align-items-center">
+												<div>
+												<h6 class="mb-0 text-white">Pembelajaran</h6>
+												<h5 class="my-1 text-white">6</h5>
+												</div>
+												<div class=" text-white ms-auto font-35"><i class='bx bxs-graduation'></i>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+									
+							<div class="col">
+									<div class="card radius-10 bg-gradient-orange">
+										<div class="card-body">
+											<div class="d-flex align-items-center">
+												<div>
+												<h6 class="mb-0 text-white">Ekskul</h6>
+												<h5 class="my-1 text-white">0</h5>
+												</div>
+												<div class=" text-white ms-auto font-35"><i class='bx bxs-diamond'></i>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+			
+								
+								<div class="col">
+									<div class="card radius-10 bg-primary bg-gradient">
+										<div class="card-body">
+											<div class="d-flex align-items-center">
+												<div>
+													<h6 class="mb-0 text-white">Peserta Ekskul</h6>
+													<h5 class="my-1 text-white">0</h5>
+												</div>
+												<div class=" text-white ms-auto font-35"><i class='bx bx-book-content'></i>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								
 
-        <div style="margin-top:12px;">
-          <label for="catatan">Catatan Rapor / Evaluasi</label>
-          <textarea id="catatan"></textarea>
-        </div>
+							</div>
+						
+						</div>
+					</div>
+				</div>
+				<div class="col-sm-4 d-flex"> 
+					<div class="card"> 
+						<div class="card-header bg-primary"> 
+							<h6 class="mb-0 text-uppercase text-light">Panduan Aplikasi</h6>	 
+						</div>
+						<div class="card-body"> 
+								 <div class="d-grid p-1">
+								 <div class="row">
+									<div class="col-xl-12">
+										<a href="http://localhost:8535/file_panduan/panduan.pdf" target="_blank" data-bs-toggle="tooltip" data-bs-placement="top" title="Panduan penggunaan aplikasi e-Rapor SD untuk Guru dan Wali">
+											<div class="col">
+												<div class="card radius-10 bg-gradient-burning">
+													<div class="card-body">
+														<div class="d-flex align-items-center">
+															<div class="">
+																<p class="mb-0 font-13 text-light">Panduan penggunaan aplikasi e-Rapor SD</p>
+															</div>
+															<div class="ms-auto fs-2 text-light">
+																<i class="bx bx-file"></i>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+										</a>
+									</div>
 
-        <div class="actions">
-          <button type="submit" class="btn-primary">Simpan Data &amp; Nilai</button>
-          <button type="button" class="btn-secondary" onclick="resetGradeForm()">Bersihkan Form</button>
-          <button type="button" class="btn-accent" onclick="printAllRapor()">Cetak Semua Rapor</button>
-          <button type="button" class="btn-danger" onclick="clearAllRecords()">Hapus Semua Data</button>
-        </div>
-      </form>
-    </section>
+									<div class="col-xl-12">
+										<a href="https://kurikulum.kemdikbud.go.id/file/1753346301_manage_file.pdf" target="_blank" data-bs-toggle="tooltip" data-bs-placement="top" title="Panduan Pembelajaran dan Asesmen KM">
+											<div class="col">
+												<div class="card radius-10 bg-gradient-moonlit">
+													<div class="card-body">
+														<div class="d-flex align-items-center">
+															<div class="">
+																<p class="mb-0 font-13 text-light">Panduan Pembelajaran dan Asesmen KM</p>
+															</div>
+															<div class="ms-auto fs-2 text-light">
+																<i class="bx bx-file"></i>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+										</a>
+									</div>									
+								</div>
+  
+								</div>
+								
+						</div>
+					</div>
+				</div>
 
-    <section class="card">
-      <h3>Rekap Data &amp; Nilai Tersimpan (<span id="recordCount">0</span> Siswa)</h3>
-      <div style="overflow-x:auto;">
-        <table>
-          <thead>
-            <tr>
-              <th>No</th>
-              <th>Nama &amp; NISN</th>
-              <th>Kelas</th>
-              <th>Mapel</th>
-              <th>Pengetahuan</th>
-              <th>Keterampilan</th>
-              <th>Rata-rata</th>
-              <th>Sikap</th>
-              <th>Skor Tambahan</th>
-              <th>Aksi</th>
-            </tr>
-          </thead>
-          <tbody id="recordsBody"></tbody>
-        </table>
-      </div>
-    </section>
-  </main>
+	
+				<div class="col-sm-12"> 
+					<div class="card"> 
+						<div class="card-header bg-primary"> 
+							<h6 class="mb-0 text-uppercase text-light">Status Kerja Guru dan Wali Kelas</h6>	 
+						</div>
+						<div class="card-body"> 
+					  
+							<!-- <div class="my-3 border-top"></div>  -->
+							<label for="tbl_data">Rincian Kerja Utama Guru dan Wali Kelas :</label>
+							<table id="tbl_data" class="table table-striped table-bordered nowrap table-sm" style="width:100%">
+							<thead class="bg-primary text-light">
 
-  <div id="printArea"></div>
+								<tr>
+									<th>No</th>
+									<th>Jenis Kegiatan Guru dan Wali Kelas</th>
+									<th>Status Pekerjaan</th> 
+									<th>Progress</th> 
+								</tr>
+							</thead>
+							<tbody>
+																	<tr>
+										<td>1</td> 
+										<td>Input Tujuan Pembelajaran</td>
+										<td><span class="badge bg-success font-13 fw-normal"><i class="bx bx-check"></i> Sudah dikerjakan</span></td> 
+										<td class="text-center">
+										<div class="progress-bar progress-bar-striped progress-bar-animated bg-success" role="progressbar" style="width: 100.00%;" aria-valuenow="100.00" aria-valuemin="0" aria-valuemax="100">100.00%</div>	
+										</td> 
+									</tr>
+								 
+																	<tr>
+										<td>2</td> 
+										<td>Input Nilai Mata Pelajaran</td>
+										<td><span class="badge bg-success font-13 fw-normal"><i class="bx bx-check"></i> Sudah dikerjakan</span></td> 
+										<td class="text-center">
+										<div class="progress-bar progress-bar-striped progress-bar-animated bg-warning" role="progressbar" style="width: 99.00%;" aria-valuenow="99.00" aria-valuemin="0" aria-valuemax="100">99.00%</div>	
+										</td> 
+									</tr>
+								 
+								 
 
-  <footer class="dev-footer" id="lockedDeveloperFooter">
-    Pengembang Sistem: <strong>Abdul Patah Haris, S.Pd.I, Gr</strong> — CV. Mitra Guru Indonesia
-  </footer>
+							</tbody>
+						</table> 
+						
+						
+						<div class="my-3 border-top"></div> 			
+														<label for="progres">Progres Kerja Utama Guru dan Wali Kelas :</label>
+									
+								<div class="progress" id="progres">
+									<div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 99.5%;" aria-valuenow="99.5" aria-valuemin="0" aria-valuemax="100">99.5%</div>
+								</div>
+							<div class="my-3 border-top"></div> 
+						</div>
+					</div>
+				</div>
 
-  <script>
-    const STORAGE_ACCESS = "sipadu_access_users_v2";
-    const STORAGE_RECORDS = "sipadu_rapor_records_v1";
-    const STORAGE_SESSION = "sipadu_active_session_v2";
+				<!-- TAMBAHAN: KELOLA HAK AKSES RUANG RAHASIA (ADMIN) -->
+				<div class="col-sm-12" id="panelHakAkses" style="display:none;">
+					<div class="card">
+						<div class="card-header bg-dark">
+							<h6 class="mb-0 text-uppercase text-light">Kelola Hak Akses Ruang Rahasia</h6>
+						</div>
+						<div class="card-body">
+							<div class="row g-2 mb-3">
+								<div class="col-md-4"><input type="text" id="aksesUserBaru" class="form-control" placeholder="Username baru"></div>
+								<div class="col-md-4"><input type="text" id="aksesPassBaru" class="form-control" placeholder="Password / kode baru"></div>
+								<div class="col-md-2">
+									<select id="aksesRoleBaru" class="form-select">
+										<option value="Guru">Guru</option>
+										<option value="Admin">Admin</option>
+									</select>
+								</div>
+								<div class="col-md-2"><button type="button" class="btn btn-primary w-100" onclick="tambahHakAkses()">Tambah</button></div>
+							</div>
+							<div class="table-responsive">
+								<table class="table table-bordered table-sm">
+									<thead><tr><th>Username</th><th>Password/Kode</th><th>Role</th><th>Aksi</th></tr></thead>
+									<tbody id="daftarHakAksesBody"></tbody>
+								</table>
+							</div>
+						</div>
+					</div>
+				</div>
 
-    const DEVELOPER_NAME = "Abdul Patah Haris, S.Pd.I, Gr";
-    const DEVELOPER_ORG = "CV. Mitra Guru Indonesia";
+				<!-- TAMBAHAN: INPUT DATA & NILAI SEKALIGUS + CETAK SEMUA RAPOR -->
+				<div class="col-sm-12">
+					<div class="card">
+						<div class="card-header bg-primary d-flex justify-content-between align-items-center">
+							<h6 class="mb-0 text-uppercase text-light">Input Data & Nilai Sekaligus (Cetak Massal)</h6>
+							<button type="button" class="btn btn-sm btn-light" onclick="cetakSemuaRapor()">Cetak Semua Rapor</button>
+						</div>
+						<div class="card-body">
+							<form id="formNilaiTerpadu" onsubmit="simpanNilaiTerpadu(event)">
+								<input type="hidden" id="idxEditNilai" value="-1">
+								<div class="row g-2">
+									<div class="col-md-4"><label class="form-label">Nama Siswa</label><input type="text" id="inpNama" class="form-control" required></div>
+									<div class="col-md-4"><label class="form-label">NIS / NISN</label><input type="text" id="inpNisn" class="form-control" required></div>
+									<div class="col-md-4"><label class="form-label">Kelas / Rombel</label><input type="text" id="inpKelas" class="form-control" required></div>
+									<div class="col-md-4"><label class="form-label">Mata Pelajaran</label><input type="text" id="inpMapel" class="form-control" required></div>
+									<div class="col-md-4"><label class="form-label">Nilai Pengetahuan</label><input type="number" id="inpP" class="form-control" min="0" max="100" step="0.01" required></div>
+									<div class="col-md-4"><label class="form-label">Nilai Keterampilan</label><input type="number" id="inpK" class="form-control" min="0" max="100" step="0.01" required></div>
+									<div class="col-md-4"><label class="form-label">Sikap</label><select id="inpSikap" class="form-select"><option>Sangat Baik (A)</option><option>Baik (B)</option><option>Cukup (C)</option></select></div>
+									<div class="col-md-4"><label class="form-label">Skor Tambahan (TKA/SKD/SKB)</label><input type="text" id="inpSkor" class="form-control"></div>
+									<div class="col-md-4"><label class="form-label">Wali Kelas</label><input type="text" id="inpWali" class="form-control" required></div>
+									<div class="col-12"><label class="form-label">Catatan Rapor</label><textarea id="inpCatatan" class="form-control" rows="2"></textarea></div>
+								</div>
+								<div class="mt-3 d-flex flex-wrap gap-2">
+									<button type="submit" class="btn btn-primary">Simpan Data & Nilai</button>
+									<button type="button" class="btn btn-success" onclick="cetakSemuaRapor()">Cetak Semua Rapor</button>
+									<button type="reset" class="btn btn-secondary" onclick="document.getElementById('idxEditNilai').value='-1'">Reset</button>
+								</div>
+							</form>
+							<div class="table-responsive mt-3">
+								<table class="table table-bordered table-striped table-sm">
+									<thead><tr><th>No</th><th>Siswa</th><th>Kelas</th><th>Mapel</th><th>Rata-rata</th><th>Sikap</th><th>Skor</th><th>Aksi</th></tr></thead>
+									<tbody id="rekapNilaiBody"></tbody>
+								</table>
+							</div>
+						</div>
+					</div>
+				</div>
+				
 
-    const DEFAULT_ACCESS = [
-      { username: "admin", code: "ADMIN-2026", role: "Admin" },
-      { username: "guru", code: "GURU-2026", role: "Guru" }
-    ];
+			</div>
+			
+			  
 
-    function getAccessUsers() {
-      const raw = localStorage.getItem(STORAGE_ACCESS);
-      if (!raw) {
-        localStorage.setItem(STORAGE_ACCESS, JSON.stringify(DEFAULT_ACCESS));
-        return [...DEFAULT_ACCESS];
-      }
-      return JSON.parse(raw);
-    }
+				<div class="row">
+				<div class="col-md-12" id="modalku">
 
-    function saveAccessUsers(list) {
-      localStorage.setItem(STORAGE_ACCESS, JSON.stringify(list));
-    }
+				</div>
+				</div>
 
-    function getRecords() {
-      return JSON.parse(localStorage.getItem(STORAGE_RECORDS) || "[]");
-    }
+			</div>
+		</div>
+		<!--end page wrapper -->
+		<!--start overlay-->
+		<div class="overlay toggle-icon"></div>
+		<!--end overlay-->
+		<!--Start Back To Top Button--> <a href="javaScript:;" class="back-to-top"><i class='bx bxs-up-arrow-alt'></i></a>
+		<!--End Back To Top Button-->
+		<footer class="page-footer">
+		<p class="mb-0 text-light"><span> Aplikasi e-Rapor SD </span> | <small class=" ">Versi 2025.1</small> | Direktorat Sekolah Dasar |<small>Ditjen PAUD Dikdasmen </small> | Kemendikdasmen</p>
+		<p id="pengembangTetap" class="mb-0 text-light small">Pengembang: <strong>Abdul Patah Haris, S.Pd.I, Gr</strong> — CV. Mitra Guru Indonesia</p>
+ 
+		</footer>
+	</div>
+	<!--end wrapper-->
+	<!-- Area Cetak Rapor Massal -->
+	<div id="printRaporMassal"></div>
+	<!--start switcher-->
+	<div class="switcher-wrapper"> 
+		<div class="switcher-body">
+			<div class="d-flex align-items-center">
+				<h5 class="mb-0 text-uppercase">Ubah Tampilan</h5>
+				<button type="button" class="btn-close ms-auto close-switcher" aria-label="Close"></button>
+			</div>
+			<hr/>
+			<h6 class="mb-0">Gaya Tampilan</h6>
+			<hr/>
+			<div class="d-flex align-items-center justify-content-between">
+				<div class="form-check">
+					<input class="form-check-input" type="radio" name="flexRadioDefault" id="lightmode"  onclick="temanya('light-theme')"  >
+					<label class="form-check-label" for="lightmode">Terang</label>
+				</div>
+				<div class="form-check">
+					<input class="form-check-input" type="radio" name="flexRadioDefault" id="darkmode" onclick="temanya('dark-theme')"   >
+					<label class="form-check-label" for="darkmode">Gelap</label>
+				</div>
+				<div class="form-check">
+					<input class="form-check-input" type="radio" name="flexRadioDefault" id="semidark" onclick="temanya('semi-dark')"   >
+					<label class="form-check-label" for="semidark">Semi</label>
+				</div>
+			</div>
+			<hr/>
+			 
+			<div class="d-flex align-items-center justify-content-between">
+			<div class="form-check">
+				<input class="form-check-input" type="radio" id="sdtheme" name="flexRadioDefault" onclick="temanya('sd-theme')"  checked>
+				<label class="form-check-label" for="sdtheme">Default</label>
+			</div>
+			<div class="form-check">
+				<input class="form-check-input" type="radio" id="minimaltheme" name="flexRadioDefault" onclick="temanya('minimal-theme')"   >
+				<label class="form-check-label" for="minimaltheme">Minim</label>
+			</div>
+			<div class="form-check">
+				<input class="form-check-input" type="radio" name="resetthema"  onclick="reset_thema()"  >
+				<label class="form-check-label" for="resetthema">Reset</label>
+			</div>
+			</div>
+			<hr/>
+			<h6 class="mb-0">Warna Header</h6>
+			<hr/>
+			<div class="header-colors-indigators">
+				<div class="row row-cols-auto g-3">
+					<div class="col">
+						<div class="indigator headercolor1" onclick="warnaheader('color-header headercolor1')"></div>
+					</div>
+					<div class="col">
+						<div class="indigator headercolor2"  onclick="warnaheader('color-header headercolor2')"></div>
+					</div>
+					<div class="col">
+						<div class="indigator headercolor3"  onclick="warnaheader('color-header headercolor3')"></div>
+					</div>
+					<div class="col">
+						<div class="indigator headercolor4"  onclick="warnaheader('color-header headercolor4')"></div>
+					</div>
+					<div class="col">
+						<div class="indigator headercolor5"  onclick="warnaheader('color-header headercolor5')"></div>
+					</div>
+					<div class="col">
+						<div class="indigator headercolor6" onclick="warnaheader('color-header headercolor6')"></div>
+					</div>
+					<div class="col">
+						<div class="indigator headercolor7"  onclick="warnaheader('color-header headercolor7')"></div>
+					</div>
+					<div class="col">
+						<div class="indigator headercolor8" onclick="warnaheader('color-header headercolor8')"></div>
+					</div>
+				</div>
+			</div>
+			<hr/>
+			<h6 class="mb-0">Warna Menu</h6>
+			<hr/>
+			<div class="header-colors-indigators">
+				<div class="row row-cols-auto g-3">
+					<div class="col">
+						<div class="indigator sidebarcolor1" id="sidebarcolor1" onclick="warnaside('color-sidebar sidebarcolor1')"></div>
+					</div>
+					<div class="col">
+						<div class="indigator sidebarcolor2" id="sidebarcolor2" onclick="warnaside('color-sidebar sidebarcolor2')"></div>
+					</div>
+					<div class="col">
+						<div class="indigator sidebarcolor3" id="sidebarcolor3" onclick="warnaside('color-sidebar sidebarcolor3')"></div>
+					</div>
+					<div class="col">
+						<div class="indigator sidebarcolor4" id="sidebarcolor4" onclick="warnaside('color-sidebar sidebarcolor4')"></div>
+					</div>
+					<div class="col">
+						<div class="indigator sidebarcolor5" id="sidebarcolor5" onclick="warnaside('color-sidebar sidebarcolor5')"></div>
+					</div>
+					<div class="col">
+						<div class="indigator sidebarcolor6" id="sidebarcolor6" onclick="warnaside('color-sidebar sidebarcolor6')"></div>
+					</div>
+					<div class="col">
+						<div class="indigator sidebarcolor7" id="sidebarcolor7" onclick="warnaside('color-sidebar sidebarcolor7')"></div>
+					</div>
+					<div class="col">
+						<div class="indigator sidebarcolor8" id="sidebarcolor8" onclick="warnaside('color-sidebar sidebarcolor8')"></div>
+					</div>
+				</div>
+			</div> 
+					 
+		</div>
+	</div>
+	<!--end switcher-->
+	<!-- Bootstrap JS -->
+	<script src="http://localhost:8535/assets/js/bootstrap.bundle.min.js"></script>
+	<!--plugins-->
+	<script src="http://localhost:8535/assets/js/jquery.min.js"></script>
+	<script src="http://localhost:8535/assets/plugins/simplebar/js/simplebar.min.js"></script>
+	<script src="http://localhost:8535/assets/plugins/metismenu/js/metisMenu.min.js"></script>
+	<script src="http://localhost:8535/assets/plugins/perfect-scrollbar/js/perfect-scrollbar.js"></script>
+	<script src="http://localhost:8535/assets/plugins/datatable/js/jquery.dataTables.min.js"></script>
+	
+	<script src="http://localhost:8535/assets/plugins/datatable/js/dataTables.bootstrap5.min.js"></script>
+	<script src="http://localhost:8535/assets/plugins/datatable/js/responsive.bootstrap5.min.js"></script>
+	<script src="http://localhost:8535/assets/plugins/datatable/js/responsive.bootstrap5.min.js"></script>
+	<script src="http://localhost:8535/assets/plugins/notifications/js/lobibox.min.js"></script>
+	<script src="http://localhost:8535/assets/plugins/notifications/js/notifications.min.js"></script>
+	<script src="http://localhost:8535/assets/plugins/notifications/js/notification-custom-script.js"></script>
+	<!--app JS-->
+ 
+	<script src="http://localhost:8535/assets/plugins/bootstrap-material-datetimepicker/js/moment.min.js"></script>	
+	<script src="http://localhost:8535/assets/plugins/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.min.js"></script>
+<script src="http://localhost:8535/assets/plugins/sweetalert/sweetalert.min.js"></script>
+<script src="http://localhost:8535/assets/js/loadingoverlay.min.js"></script>
+	<!--app JS-->
+	<!--app dari lama-->
+	 
+	<!--app dari lama-->
+	<script src="http://localhost:8535/assets/js/app.js"></script>
+	
+	<script type="text/javascript">
+$.LoadingOverlay("show");	
+function load_konten() {
+	$.LoadingOverlay("hide");
+	
+}
+function ubah_thema() { 
+		$(".switcher-wrapper").toggleClass("switcher-toggled");
+}
 
-    function saveRecords(list) {
-      localStorage.setItem(STORAGE_RECORDS, JSON.stringify(list));
-    }
+function temanya(a) {
+		$(".content").LoadingOverlay('show');
+		$.ajax({
+			url: "http://localhost:8535/pilihtema",
+			method: "POST",
+			data: {
+				iddata: a
+			},
+			success: function(f) {
+				location.reload();
+			}
+		})
 
-    function unlockApp() {
-      const userInput = document.getElementById("gateUser").value.trim().toLowerCase();
-      const codeInput = document.getElementById("gateCode").value.trim();
-      const users = getAccessUsers();
-      const matched = users.find(u => u.username.toLowerCase() === userInput && u.code === codeInput);
+	}
+ 
+	function warnaheader(a) {
+		$(".content").LoadingOverlay('show');
+		$.ajax({
+			url: "http://localhost:8535/pilihwarnaheader",
+			method: "POST",
+			data: {
+				iddata: a
+			},
+			success: function(f) {
+				location.reload();
+			}
+		})
 
-      if (!matched) {
-        document.getElementById("gateError").textContent = "Username atau password/kode akses tidak sesuai.";
-        return;
-      }
+	}
+ 
+	function warnaside(a) {
+		$(".content").LoadingOverlay('show');
+		$.ajax({
+			url: "http://localhost:8535/pilihwarnaside",
+			method: "POST",
+			data: {
+				iddata: a
+			},
+			success: function(f) {
+				location.reload();
+			}
+		})
 
-      const session = { userName: matched.username, role: matched.role };
-      sessionStorage.setItem(STORAGE_SESSION, JSON.stringify(session));
-      applySession(session);
-    }
+	}
+	function reset_thema() {
+		$(".content").LoadingOverlay('show');
+		$.ajax({
+			url: "http://localhost:8535/resetthema",
+			method: "POST",
+			success: function(f) {
+				location.reload();
+			}
+		})
 
-    function lockApp() {
-      sessionStorage.removeItem(STORAGE_SESSION);
-      document.getElementById("gateOverlay").style.display = "flex";
-      document.getElementById("gateCode").value = "";
-      document.getElementById("gateError").textContent = "";
-      document.getElementById("activeUserBadge").textContent = "Terkunci";
-      document.getElementById("accessSection").style.display = "none";
-    }
+	}
+function info_apperapor() {
+		$(".content").LoadingOverlay('show');
+		$.post(_BASE_URL + 'info_aplikasi', function(f) {
+			$("#modalku").html(f);
+			$(".content").LoadingOverlay('hide');
+			$("#modal-aplikasi").modal('show');
+		}, 'html');
+	}
 
-    function applySession(session) {
-      document.getElementById("gateOverlay").style.display = "none";
-      document.getElementById("activeUserBadge").textContent = `${session.userName} (${session.role})`;
-      document.getElementById("accessSection").style.display = session.role === "Admin" ? "block" : "none";
-      renderAccessList();
-      renderRecords();
-    }
+	// === TAMBAHAN FITUR RUANG RAHASIA, INPUT TERPADU & CETAK MASSAL ===
+	const PENGEMBANG_TETAP = "Abdul Patah Haris, S.Pd.I, Gr";
+	const KEY_AKSES = "erapor_akses_v1";
+	const KEY_NILAI = "erapor_nilai_v1";
+	const KEY_SESI = "erapor_sesi_v1";
+	const DEFAULT_AKSES = [
+		{ user: "admin", pass: "ADMIN-2026", role: "Admin" },
+		{ user: "guru", pass: "GURU-2026", role: "Guru" }
+	];
 
-    function addAccessUser() {
-      const username = document.getElementById("newAccessUser").value.trim();
-      const code = document.getElementById("newAccessCode").value.trim();
-      const role = document.getElementById("newAccessRole").value;
-      if (!username || !code) return alert("Lengkapi username dan password/kode.");
+	function ambilAkses() {
+		const raw = localStorage.getItem(KEY_AKSES);
+		if (!raw) { localStorage.setItem(KEY_AKSES, JSON.stringify(DEFAULT_AKSES)); return [...DEFAULT_AKSES]; }
+		return JSON.parse(raw);
+	}
+	function ambilNilai() { return JSON.parse(localStorage.getItem(KEY_NILAI) || "[]"); }
+	function simpanNilai(d) { localStorage.setItem(KEY_NILAI, JSON.stringify(d)); }
 
-      const list = getAccessUsers();
-      if (list.some(u => u.username.toLowerCase() === username.toLowerCase())) {
-        return alert("Username sudah terdaftar.");
-      }
-      list.push({ username, code, role });
-      saveAccessUsers(list);
-      document.getElementById("newAccessUser").value = "";
-      document.getElementById("newAccessCode").value = "";
-      renderAccessList();
-    }
+	function masukRuangRahasia() {
+		const u = document.getElementById("rahasiaUser").value.trim().toLowerCase();
+		const p = document.getElementById("rahasiaPass").value.trim();
+		const cocok = ambilAkses().find(x => x.user.toLowerCase() === u && x.pass === p);
+		if (!cocok) {
+			document.getElementById("rahasiaError").textContent = "Username atau password/kode salah.";
+			return;
+		}
+		sessionStorage.setItem(KEY_SESI, JSON.stringify(cocok));
+		terapkanSesi(cocok);
+	}
 
-    function removeAccessUser(username) {
-      const list = getAccessUsers().filter(u => u.username !== username);
-      if (list.length === 0) return alert("Minimal harus ada 1 akun aktif.");
-      saveAccessUsers(list);
-      renderAccessList();
-    }
+	function kunciRuangRahasia() {
+		sessionStorage.removeItem(KEY_SESI);
+		document.getElementById("ruangRahasiaOverlay").style.display = "flex";
+		document.getElementById("rahasiaPass").value = "";
+		document.getElementById("badgeAksesRahasia").textContent = "Terkunci";
+		document.getElementById("panelHakAkses").style.display = "none";
+	}
 
-    function renderAccessList() {
-      const tbody = document.getElementById("accessListBody");
-      const list = getAccessUsers();
-      tbody.innerHTML = list.map(u => `
-        <tr>
-          <td>${escapeHtml(u.username)}</td>
-          <td><code>${escapeHtml(u.code)}</code></td>
-          <td>${escapeHtml(u.role)}</td>
-          <td><button class="btn-danger" onclick="removeAccessUser('${escapeAttr(u.username)}')">Cabut</button></td>
-        </tr>
-      `).join("");
-    }
+	function terapkanSesi(sesi) {
+		document.getElementById("ruangRahasiaOverlay").style.display = "none";
+		document.getElementById("badgeAksesRahasia").textContent = `${sesi.user} (${sesi.role})`;
+		document.getElementById("panelHakAkses").style.display = sesi.role === "Admin" ? "block" : "none";
+		renderHakAkses();
+		renderRekapNilai();
+	}
 
-    function saveStudentRecord(e) {
-      e.preventDefault();
-      const editIdx = Number(document.getElementById("editIndex").value);
-      const p = Number(document.getElementById("nilaiPengetahuan").value);
-      const k = Number(document.getElementById("nilaiKeterampilan").value);
-      const avg = ((p + k) / 2).toFixed(2);
+	function tambahHakAkses() {
+		const user = document.getElementById("aksesUserBaru").value.trim();
+		const pass = document.getElementById("aksesPassBaru").value.trim();
+		const role = document.getElementById("aksesRoleBaru").value;
+		if (!user || !pass) return alert("Lengkapi username dan password.");
+		const list = ambilAkses();
+		list.push({ user, pass, role });
+		localStorage.setItem(KEY_AKSES, JSON.stringify(list));
+		document.getElementById("aksesUserBaru").value = "";
+		document.getElementById("aksesPassBaru").value = "";
+		renderHakAkses();
+	}
 
-      const item = {
-        nama: document.getElementById("namaSiswa").value.trim(),
-        nisn: document.getElementById("nisn").value.trim(),
-        kelas: document.getElementById("kelas").value.trim(),
-        mapel: document.getElementById("mapel").value.trim(),
-        pengetahuan: p.toFixed(2),
-        keterampilan: k.toFixed(2),
-        rataRata: avg,
-        sikap: document.getElementById("nilaiSikap").value,
-        skorTambahan: document.getElementById("skorTambahan").value.trim(),
-        waliKelas: document.getElementById("waliKelas").value.trim(),
-        catatan: document.getElementById("catatan").value.trim()
-      };
+	function hapusHakAkses(user) {
+		const list = ambilAkses().filter(x => x.user !== user);
+		if (!list.length) return alert("Minimal 1 akun aktif.");
+		localStorage.setItem(KEY_AKSES, JSON.stringify(list));
+		renderHakAkses();
+	}
 
-      const records = getRecords();
-      if (editIdx >= 0) records[editIdx] = item;
-      else records.push(item);
-      saveRecords(records);
-      resetGradeForm();
-      renderRecords();
-    }
+	function renderHakAkses() {
+		const tb = document.getElementById("daftarHakAksesBody");
+		tb.innerHTML = ambilAkses().map(x => `
+			<tr><td>${esc(x.user)}</td><td><code>${esc(x.pass)}</code></td><td>${esc(x.role)}</td>
+			<td><button class="btn btn-sm btn-danger" onclick="hapusHakAkses('${esc(x.user)}')">Cabut</button></td></tr>
+		`).join("");
+	}
 
-    function editRecord(index) {
-      const r = getRecords()[index];
-      if (!r) return;
-      document.getElementById("editIndex").value = index;
-      document.getElementById("namaSiswa").value = r.nama;
-      document.getElementById("nisn").value = r.nisn;
-      document.getElementById("kelas").value = r.kelas;
-      document.getElementById("mapel").value = r.mapel;
-      document.getElementById("nilaiPengetahuan").value = r.pengetahuan;
-      document.getElementById("nilaiKeterampilan").value = r.keterampilan;
-      document.getElementById("nilaiSikap").value = r.sikap;
-      document.getElementById("skorTambahan").value = r.skorTambahan || "";
-      document.getElementById("waliKelas").value = r.waliKelas;
-      document.getElementById("catatan").value = r.catatan || "";
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+	function simpanNilaiTerpadu(e) {
+		e.preventDefault();
+		const idx = Number(document.getElementById("idxEditNilai").value);
+		const p = Number(document.getElementById("inpP").value);
+		const k = Number(document.getElementById("inpK").value);
+		const item = {
+			nama: document.getElementById("inpNama").value.trim(),
+			nisn: document.getElementById("inpNisn").value.trim(),
+			kelas: document.getElementById("inpKelas").value.trim(),
+			mapel: document.getElementById("inpMapel").value.trim(),
+			p: p.toFixed(2), k: k.toFixed(2), rata: ((p + k) / 2).toFixed(2),
+			sikap: document.getElementById("inpSikap").value,
+			skor: document.getElementById("inpSkor").value.trim(),
+			wali: document.getElementById("inpWali").value.trim(),
+			catatan: document.getElementById("inpCatatan").value.trim()
+		};
+		const list = ambilNilai();
+		if (idx >= 0) list[idx] = item; else list.push(item);
+		simpanNilai(list);
+		document.getElementById("formNilaiTerpadu").reset();
+		document.getElementById("idxEditNilai").value = "-1";
+		renderRekapNilai();
+	}
 
-    function deleteRecord(index) {
-      const records = getRecords();
-      records.splice(index, 1);
-      saveRecords(records);
-      renderRecords();
-    }
+	function editNilai(i) {
+		const r = ambilNilai()[i]; if (!r) return;
+		document.getElementById("idxEditNilai").value = i;
+		document.getElementById("inpNama").value = r.nama;
+		document.getElementById("inpNisn").value = r.nisn;
+		document.getElementById("inpKelas").value = r.kelas;
+		document.getElementById("inpMapel").value = r.mapel;
+		document.getElementById("inpP").value = r.p;
+		document.getElementById("inpK").value = r.k;
+		document.getElementById("inpSikap").value = r.sikap;
+		document.getElementById("inpSkor").value = r.skor || "";
+		document.getElementById("inpWali").value = r.wali;
+		document.getElementById("inpCatatan").value = r.catatan || "";
+	}
 
-    function clearAllRecords() {
-      if (!confirm("Yakin hapus semua data dan nilai siswa?")) return;
-      saveRecords([]);
-      renderRecords();
-    }
+	function hapusNilai(i) {
+		const list = ambilNilai(); list.splice(i, 1); simpanNilai(list); renderRekapNilai();
+	}
 
-    function resetGradeForm() {
-      document.getElementById("gradeForm").reset();
-      document.getElementById("editIndex").value = "-1";
-    }
+	function renderRekapNilai() {
+		const list = ambilNilai();
+		const tb = document.getElementById("rekapNilaiBody");
+		if (!list.length) {
+			tb.innerHTML = `<tr><td colspan="8" class="text-center text-muted">Belum ada data.</td></tr>`;
+			return;
+		}
+		tb.innerHTML = list.map((r, i) => `
+			<tr>
+				<td>${i + 1}</td><td><strong>${esc(r.nama)}</strong><br><small>${esc(r.nisn)}</small></td>
+				<td>${esc(r.kelas)}</td><td>${esc(r.mapel)}</td><td><strong>${r.rata}</strong></td>
+				<td>${esc(r.sikap)}</td><td>${esc(r.skor || "-")}</td>
+				<td class="text-nowrap">
+					<button class="btn btn-sm btn-secondary" onclick="editNilai(${i})">Edit</button>
+					<button class="btn btn-sm btn-danger" onclick="hapusNilai(${i})">Hapus</button>
+				</td>
+			</tr>
+		`).join("");
+	}
 
-    function renderRecords() {
-      const records = getRecords();
-      document.getElementById("recordCount").textContent = records.length;
-      const tbody = document.getElementById("recordsBody");
-      if (!records.length) {
-        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;color:#64748b;">Belum ada data tersimpan.</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = records.map((r, i) => `
-        <tr>
-          <td>${i + 1}</td>
-          <td><strong>${escapeHtml(r.nama)}</strong><br><small>${escapeHtml(r.nisn)}</small></td>
-          <td>${escapeHtml(r.kelas)}</td>
-          <td>${escapeHtml(r.mapel)}</td>
-          <td>${r.pengetahuan}</td>
-          <td>${r.keterampilan}</td>
-          <td><strong>${r.rataRata}</strong></td>
-          <td>${escapeHtml(r.sikap)}</td>
-          <td>${escapeHtml(r.skorTambahan || "-")}</td>
-          <td style="white-space:nowrap;">
-            <button class="btn-secondary" onclick="editRecord(${i})">Edit</button>
-            <button class="btn-danger" onclick="deleteRecord(${i})">Hapus</button>
-          </td>
-        </tr>
-      `).join("");
-    }
+	function cetakSemuaRapor() {
+		const list = ambilNilai();
+		if (!list.length) return alert("Belum ada data nilai untuk dicetak.");
+		document.getElementById("printRaporMassal").innerHTML = list.map(r => `
+			<div class="rapor-lembar">
+				<h4 class="text-center mb-1">LAPORAN HASIL BELAJAR (RAPOR)</h4>
+				<p class="text-center small mb-3">SD NEGERI NO 101929 PERBAUNGAN — Semester 2026/2027 Ganjil</p>
+				<p><strong>Nama:</strong> ${esc(r.nama)} | <strong>NIS/NISN:</strong> ${esc(r.nisn)} | <strong>Kelas:</strong> ${esc(r.kelas)}</p>
+				<table class="table table-bordered table-sm">
+					<thead><tr><th>Mapel</th><th>Pengetahuan</th><th>Keterampilan</th><th>Rata-rata</th><th>Sikap</th><th>Skor Tambahan</th></tr></thead>
+					<tbody><tr><td>${esc(r.mapel)}</td><td>${r.p}</td><td>${r.k}</td><td><strong>${r.rata}</strong></td><td>${esc(r.sikap)}</td><td>${esc(r.skor || "-")}</td></tr></tbody>
+				</table>
+				<p><strong>Catatan:</strong> ${esc(r.catatan || "-")}</p>
+				<div class="d-flex justify-content-between mt-4">
+					<div>Wali Kelas,<br><br><br><strong>${esc(r.wali)}</strong></div>
+					<div>Pengembang Sistem,<br><br><br><strong>${PENGEMBANG_TETAP}</strong></div>
+				</div>
+			</div>
+		`).join("");
+		window.print();
+	}
 
-    function printAllRapor() {
-      const records = getRecords();
-      if (!records.length) return alert("Belum ada data siswa untuk dicetak.");
+	function esc(s) {
+		return String(s).replace(/&/g,"&").replace(/</g,"<").replace(/>/g,">").replace(/"/g,""");
+	}
 
-      const printArea = document.getElementById("printArea");
-      printArea.innerHTML = records.map(r => `
-        <div class="rapor-page">
-          <div class="rapor-kop">
-            <h2 style="margin:0;">LAPORAN HASIL BELAJAR (RAPOR)</h2>
-            <div style="font-size:0.9rem;">${DEVELOPER_ORG}</div>
-          </div>
-          <p><strong>Nama Siswa:</strong> ${escapeHtml(r.nama)} &nbsp;|&nbsp; <strong>NIS/NISN:</strong> ${escapeHtml(r.nisn)} &nbsp;|&nbsp; <strong>Kelas:</strong> ${escapeHtml(r.kelas)}</p>
-          <table>
-            <thead>
-              <tr>
-                <th>Mata Pelajaran</th>
-                <th>Pengetahuan</th>
-                <th>Keterampilan</th>
-                <th>Rata-rata</th>
-                <th>Sikap</th>
-                <th>Skor Tambahan</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>${escapeHtml(r.mapel)}</td>
-                <td>${r.pengetahuan}</td>
-                <td>${r.keterampilan}</td>
-                <td><strong>${r.rataRata}</strong></td>
-                <td>${escapeHtml(r.sikap)}</td>
-                <td>${escapeHtml(r.skorTambahan || "-")}</td>
-              </tr>
-            </tbody>
-          </table>
-          <p style="margin-top:14px;"><strong>Catatan Evaluasi:</strong> ${escapeHtml(r.catatan || "-")}</p>
-          <div class="rapor-ttd">
-            <div>Wali Kelas,<br><br><br><strong>${escapeHtml(r.waliKelas)}</strong></div>
-            <div>Pengembang Sistem,<br><br><br><strong>${DEVELOPER_NAME}</strong></div>
-          </div>
-        </div>
-      `).join("");
+	(function kunciFooterPengembang() {
+		const el = document.getElementById("pengembangTetap");
+		const cek = () => {
+			if (!el.textContent.includes(PENGEMBANG_TETAP)) {
+				el.innerHTML = `Pengembang: <strong>${PENGEMBANG_TETAP}</strong> — CV. Mitra Guru Indonesia`;
+			}
+		};
+		cek();
+		new MutationObserver(cek).observe(el, { childList: true, subtree: true, characterData: true });
+	})();
 
-      window.print();
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function escapeAttr(str) {
-      return String(str).replace(/'/g, "\\'");
-    }
-
-    (function protectDeveloperFooter() {
-      const footer = document.getElementById("lockedDeveloperFooter");
-      const enforce = () => {
-        if (!footer.textContent.includes(DEVELOPER_NAME)) {
-          footer.innerHTML = `Pengembang Sistem: <strong>${DEVELOPER_NAME}</strong> — ${DEVELOPER_ORG}`;
-        }
-      };
-      enforce();
-      new MutationObserver(enforce).observe(footer, { childList: true, subtree: true, characterData: true });
-    })();
-
-    const existingSession = sessionStorage.getItem(STORAGE_SESSION);
-    if (existingSession) applySession(JSON.parse(existingSession));
-    else renderRecords();
-  </script>
+	const sesiAktif = sessionStorage.getItem(KEY_SESI);
+	if (sesiAktif) terapkanSesi(JSON.parse(sesiAktif));
+	else renderRekapNilai();
+	</script>
 </body>
+
 </html>
