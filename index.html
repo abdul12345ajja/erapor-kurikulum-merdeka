@@ -1,87 +1,2401 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>e-Rapor SD - Portal Guru</title>
-  <link href="https://jsdelivr.net" rel="stylesheet">
-  <link href="https://jsdelivr.net" rel="stylesheet">
-  <style>
-    body { background-color: #f4f6f9; font-family: system-ui, -apple-system, sans-serif; }
-    .sidebar { min-height: 100vh; background: #1e293b; color: #fff; }
-    .sidebar a { color: #cbd5e1; text-decoration: none; display: block; padding: 10px 16px; border-radius: 6px; margin-bottom: 4px; }
-    .sidebar a:hover, .sidebar a.active { background: #0d6efd; color: #fff; }
-    .stat-card { border: none; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
-  </style>
-</head>
-<body>
-<div class="d-flex">
-  <!-- Sidebar Kiri dengan Icon e-Rapor -->
-  <div class="sidebar p-3" style="width: 250px;">
-    <div class="d-flex align-items-center mb-4 pb-2 border-bottom border-secondary">
-      <svg width="36" height="36" viewBox="0 0 64 64" class="me-2">
-        <rect width="64" height="64" rx="14" fill="#0d6efd"/>
-        <path d="M12 24l20-9 20 9-20 9-20-9z" fill="#ffffff"/>
-        <path d="M18 29v10c0 4 6 8 14 8s14-4 14-8V29l-14 6-14-6z" fill="#ffc107"/>
-      </svg>
-      <span class="fw-bold fs-5">e-Rapor SD</span>
-    </div>
-    <a href="#dashboard" class="active"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a>
-    <a href="#profil"><i class="bi bi-person me-2"></i>Profil Guru</a>
-    <a href="#tp"><i class="bi bi-list-check me-2"></i>Tujuan Pembelajaran</a>
-    <a href="#input"><i class="bi bi-pencil-square me-2"></i>Input Nilai</a>
-    <a href="#rekap"><i class="bi bi-table me-2"></i>Nilai Tersimpan</a>
-    <a href="#cek"><i class="bi bi-bar-chart me-2"></i>Cek Penilaian</a>
-  </div>
-
-  <!-- Konten Utama -->
-  <div class="flex-grow-1">
-    <!-- Header Atas dengan Logo Tut Wuri Handayani -->
-    <nav class="navbar bg-white shadow-sm px-4 py-2 d-flex justify-content-between">
-      <span class="badge bg-primary fs-6">Semester 2026/2027 Ganjil</span>
-      <div class="d-flex align-items-center">
-        <div class="text-end me-3">
-          <div class="fw-bold small">ABDUL PATAH HARIS</div>
-          <div class="text-muted" style="font-size: 12px;">Guru / Wali Kelas</div>
-        </div>
-        <img src="https://wikimedia.org" alt="Logo Tut Wuri" width="40" height="40" class="rounded-circle border p-1">
-      </div>
-    </nav>
-
-    <div class="container-fluid p-4">
-      <div class="alert alert-primary border-0 shadow-sm">
-        <h6 class="fw-bold mb-1">Selamat Datang di Portal e-Rapor SD</h6>
-        <small>Login sebagai Guru pada <strong>SDN 101929 Perbaungan</strong></small>
-      </div>
-
-      <!-- Kartu Rekap Data -->
-      <div class="row g-3 mb-4">
-        <div class="col-md-2 col-6"><div class="card stat-card p-3"><small class="text-muted">Rombel</small><h4 class="fw-bold text-primary mb-0">6</h4></div></div>
-        <div class="col-md-2 col-6"><div class="card stat-card p-3"><small class="text-muted">Siswa</small><h4 class="fw-bold text-success mb-0">142</h4></div></div>
-        <div class="col-md-2 col-6"><div class="card stat-card p-3"><small class="text-muted">Mapel</small><h4 class="fw-bold text-info mb-0">1</h4></div></div>
-        <div class="col-md-2 col-6"><div class="card stat-card p-3"><small class="text-muted">Pembelajaran</small><h4 class="fw-bold text-warning mb-0">6</h4></div></div>
-        <div class="col-md-2 col-6"><div class="card stat-card p-3"><small class="text-muted">Ekskul</small><h4 class="fw-bold text-secondary mb-0">0</h4></div></div>
-        <div class="col-md-2 col-6"><div class="card stat-card p-3"><small class="text-muted">Peserta Ekskul</small><h4 class="fw-bold text-secondary mb-0">0</h4></div></div>
-      </div>
-
-      <!-- Tabel Progres Kerja -->
-      <div class="card stat-card p-3">
-        <h6 class="fw-bold mb-3">Status Kerja Guru dan Wali Kelas (Progres: 99.5%)</h6>
-        <div class="table-responsive">
-          <table class="table table-bordered align-middle mb-0">
-            <thead class="table-light">
-              <tr><th>No</th><th>Kegiatan Utama</th><th>Status</th><th>Progres</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>1</td><td>Input Tujuan Pembelajaran</td><td><span class="badge bg-success">Selesai</span></td><td>100%</td></tr>
-              <tr><td>2</td><td>Input Nilai Pelajaran</td><td><span class="badge bg-success">Selesai</span></td><td>99%</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-<script src="https://jsdelivr.net"></script>
-</body>
-</html>
+{
+  "exportedAt": "2026-12-15T10:14:38.649Z",
+  "profile": {
+    "id": "acc-dev-1",
+    "username": "harisdev",
+    "password": "haris2025",
+    "namaGuru": "LISNAWATI, S.Pd",
+    "nipGuru": "198909162024212030",
+    "role": "developer",
+    "kelas": "Kelas 3",
+    "fase": "B",
+    "npsn": "10209518",
+    "namaSekolah": "SD NEGERI NO 101949 PEMATANG TATAL",
+    "namaKepsek": "TUTI ASMUNAH LUBIS, S.Pd",
+    "nipKepsek": "198609252010012031",
+    "alamatSekolah": "Desa Pematang Tatal Kecamatan Perbaungan",
+    "kabKota": "Pematang Tatal",
+    "tanggalRapor": "19 Desember 2026",
+    "active": true
+  },
+  "activePeriod": "2026/2027 Semester 1",
+  "periods": {
+    "2025/2026 Semester 2": {
+      "students": [
+        {
+          "id": "std-1",
+          "nis": "5966",
+          "nisn": "3161891527",
+          "nama": "FIRAZ FATULLAH",
+          "jk": "Laki-laki",
+          "tempatLahir": "Perbaungan",
+          "tglLahir": "14 Mei 2016",
+          "agama": "Islam",
+          "alamat": "Jalan Rumah Sakit Perbaungan",
+          "namaAyah": "ZULKIFLI",
+          "namaIbu": "NURHAYATI",
+          "pekerjaanOrtu": "Wiraswasta",
+          "sakit": 0,
+          "izin": 0,
+          "alpa": 0,
+          "ekskul1Nama": "",
+          "ekskul1Ket": "",
+          "ekskul2Nama": "",
+          "ekskul2Ket": "",
+          "kokurikuler": "Pada semester ini, ananda menunjukkan capaian yang baik dalam penguatan profil lulusan, yang ditunjukkan melalui kegiatan kokurikuler Senam Anak Indonesia Hebat, Geser Muse (Geser Musala dan Mesjid), Aku cinta Indonesia.\nPada dimensi kewargaan, ananda cakap dalam subdimensi kewargaan nasional.\nPada dimensi kolaborasi, ananda cakap dalam subdimensi berbagi.\nPada dimensi kesehatan, ananda cakap dalam subdimensi kebugaran, kesehatan fisik, dan kesehatan mental.",
+          "catatanWali": "Kurangi waktu bermain dan mengobrol dengan teman. Tingkatkan motivasi belajarmu ya!",
+          "statusKenaikan": "Naik ke kelas V"
+        },
+        {
+          "id": "std-2",
+          "nis": "5967",
+          "nisn": "3168923410",
+          "nama": "AISYAH PUTRI RAMADHANI",
+          "jk": "Perempuan",
+          "tempatLahir": "Medan",
+          "tglLahir": "22 Agustus 2016",
+          "agama": "Islam",
+          "alamat": "Jl. Kabupaten Perbaungan",
+          "namaAyah": "HENDRA SAPUTRA",
+          "namaIbu": "RINA MARLINA",
+          "pekerjaanOrtu": "Guru",
+          "sakit": 0,
+          "izin": 1,
+          "alpa": 0,
+          "ekskul1Nama": "Pramuka",
+          "ekskul1Ket": "Sangat Baik dalam kegiatan kepramukaan.",
+          "ekskul2Nama": "",
+          "ekskul2Ket": "",
+          "kokurikuler": "Pada semester ini, ananda menunjukkan capaian yang baik dalam penguatan profil lulusan, yang ditunjukkan melalui kegiatan kokurikuler Senam Anak Indonesia Hebat, Geser Muse (Geser Musala dan Mesjid), Aku cinta Indonesia.\nPada dimensi kewargaan, ananda cakap dalam subdimensi kewargaan nasional.\nPada dimensi kolaborasi, ananda cakap dalam subdimensi berbagi.\nPada dimensi kesehatan, ananda cakap dalam subdimensi kebugaran, kesehatan fisik, dan kesehatan mental.",
+          "catatanWali": "Ananda aktif berdiskusi di kelas dan memiliki kepedulian tinggi terhadap teman sebaya.",
+          "statusKenaikan": "Naik ke kelas V"
+        }
+      ],
+      "tpList": {
+        "pai": [
+          "Menerapkan makna Asmaul Husna tersebut dalam kehidupan sehari-hari Menanamkan sikap saling menghargai keragaman sebagai ketentuan (sunnatullah)",
+          "Membaca dan menghafal surah-surah pendek (misalnya Surah At-Tin) dengan tartil"
+        ],
+        "pancasila": [
+          "mengidentifikasi keberagaman suku, budaya, dan bahasa di indonesia. mendeskripsikan makna sila-sila pancasila di lingkungan keluarga dan sekolah., menerapkan sikap teladan perumus pancasila., mengimplementasikan sikap karakter para perumus pancasila dalam kehidupan sehari-hari",
+          "menerapkan norma dan aturan di lingkungan sekolah serta masyarakat"
+        ],
+        "bindo": [
+          "memahami dan menggunakan tanda baca dalam penulisan angka atau nilai uang., menyampaikan pendapat tentang isi dan ilustrasi teks serta menggunakan kalimat efektif., membedakan informasi fakta dan opini serta menulis dengan struktur awal-tengah-akhir dengan benar",
+          "memahami tujuan dan pesan yang disampaikan penulis dalam tulisannya., membuat teks narasi menggunakan kata penghubung antarkalimat"
+        ],
+        "bing": [
+          "menyusun kalimat dasar menggunakan kosa kata sehari-hari",
+          "menggunakan ungkapan sapaan dan perkenalan diri dengan santun"
+        ],
+        "mtk": [
+          "mendeskripsikan, menyusun dan mengurai berbagai bentuk bangun datar(segiempat, segitiga, segibanyak), menyajikan dan menginterpretasikan data dalam bentuk piktogram dan diagram batang",
+          "mengukur luas dan volume dengan menggunakan satuan tidak baku dan satuan baku"
+        ],
+        "ipas": [
+          "mengidentifikasi dan menunjukkan kekayaan alam yang ada di daerah tempat tinggal., mendeskripsikan, mengetahui manfaat dan pelestarian keragaman budaya dan kearifan lokal di Indonesia, mengenal cara mendapatkan barang kebutuhan dan menjelaskan alur kegiatan ekonomi (kegiatan jual beli), mengidentifikasi norma dan adat istiadat, membedakan peraturan tertulis dan tidak tertulis",
+          "menjelaskan hubungan timbal balik makhluk hidup dalam ekosistem sekitar"
+        ],
+        "pjok": [
+          "menerapkan dan menyesuaikan strategi untuk meningkatkan kinerja dalam berbagai aktivitas gerak, menerapkan strategi gerak untuk menyelesaikan masalah gerak yang lebih komplek",
+          "mempraktikkan pola hidup bersih dan sehat"
+        ],
+        "seni": [
+          "mengidentifikasi dan mempraktikkan gerak tari berdasarkan unsur utama seni tari., menirukan ragam gerak tari daerah atau kreasi dan mengekspresikan emosi melalui gerak tubuh., mendeskripsikan unsur-unsur utama tari secara lisan maupun tulisan, baik tari tradisi maupun kreasi., memperkenalkan teknik perspektif dalam seni rupa dasar",
+          "mengekspresikan karya seni rupa dua dimensi bertema lingkungan"
+        ],
+        "seni_daerah": [
+          "menjelaskan macam-macam budaya melayu pesisir.. memahami dan menyebutkan berbagai jenis tarian melayu",
+          "mempraktikkan gerak dasar tari tradisional daerah setempat"
+        ]
+      },
+      "grades": {
+        "std-1": {
+          "pai": {
+            "nilai": 81,
+            "deskripsi": ""
+          },
+          "pancasila": {
+            "nilai": 82,
+            "deskripsi": ""
+          },
+          "bindo": {
+            "nilai": 76,
+            "deskripsi": ""
+          },
+          "bing": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "mtk": {
+            "nilai": 77,
+            "deskripsi": ""
+          },
+          "ipas": {
+            "nilai": 81,
+            "deskripsi": ""
+          },
+          "pjok": {
+            "nilai": 86,
+            "deskripsi": ""
+          },
+          "seni": {
+            "nilai": 80,
+            "deskripsi": ""
+          },
+          "seni_daerah": {
+            "nilai": 80,
+            "deskripsi": ""
+          }
+        },
+        "std-2": {
+          "pai": {
+            "nilai": 90,
+            "deskripsi": ""
+          },
+          "pancasila": {
+            "nilai": 91,
+            "deskripsi": ""
+          },
+          "bindo": {
+            "nilai": 89,
+            "deskripsi": ""
+          },
+          "bing": {
+            "nilai": 88,
+            "deskripsi": ""
+          },
+          "mtk": {
+            "nilai": 87,
+            "deskripsi": ""
+          },
+          "ipas": {
+            "nilai": 90,
+            "deskripsi": ""
+          },
+          "pjok": {
+            "nilai": 88,
+            "deskripsi": ""
+          },
+          "seni": {
+            "nilai": 92,
+            "deskripsi": ""
+          },
+          "seni_daerah": {
+            "nilai": 90,
+            "deskripsi": ""
+          }
+        }
+      }
+    },
+    "2026/2027 Semester 1": {
+      "students": [
+        {
+          "id": "std-1797329534213-0-vdl",
+          "nis": "3156",
+          "nisn": "3179606953",
+          "nama": "AISYAH AZZARAH",
+          "jk": "Laki-laki",
+          "tempatLahir": "",
+          "tglLahir": "",
+          "agama": "Islam",
+          "alamat": "",
+          "namaAyah": "SUGIONO",
+          "namaIbu": "",
+          "pekerjaanOrtu": "",
+          "sakit": 1,
+          "izin": 0,
+          "alpa": 2,
+          "ekskul1Nama": "Pendidikan Kepramukaan (Pramuka)",
+          "ekskul1Ket": "",
+          "ekskul2Nama": "",
+          "ekskul2Ket": "",
+          "kokurikuler": "Pada semester ini, ananda menunjukkan capaian yang baik dalam penguatan profil pelajar Pancasila melalui kegiatan Projek Gaya Hidup Berkelanjutan dan Senam Anak Indonesia Hebat.\nPada dimensi Bergotong Royong, ananda cakap dalam bekerja sama dan berbagi peran bersama teman kelompok.\nPada dimensi Kreatif dan Mandiri, ananda mampu menghasilkan karya sederhana serta menunjukkan tanggung jawab yang baik selama kegiatan berlangsung.",
+          "catatanWali": "Terima kasih atas usahamu hingga meraih peringkat kesembilan belas. Tingkatkan lagi kedisiplinan dalam belajar agar hasilmu semakin optimal.",
+          "statusKenaikan": "Naik ke kelas VI"
+        },
+        {
+          "id": "std-1797329534213-1-8wy",
+          "nis": "3159",
+          "nisn": "3182946227",
+          "nama": "AL - SAVA SHALITA",
+          "jk": "Laki-laki",
+          "tempatLahir": "",
+          "tglLahir": "",
+          "agama": "Islam",
+          "alamat": "",
+          "namaAyah": "HENGKI HERISANDI",
+          "namaIbu": "",
+          "pekerjaanOrtu": "",
+          "sakit": 2,
+          "izin": 1,
+          "alpa": 0,
+          "ekskul1Nama": "Pendidikan Kepramukaan (Pramuka)",
+          "ekskul1Ket": "",
+          "ekskul2Nama": "",
+          "ekskul2Ket": "",
+          "kokurikuler": "Pada semester ini, ananda menunjukkan capaian yang baik dalam penguatan profil pelajar Pancasila melalui kegiatan Projek Gaya Hidup Berkelanjutan dan Senam Anak Indonesia Hebat.\nPada dimensi Bergotong Royong, ananda cakap dalam bekerja sama dan berbagi peran bersama teman kelompok.\nPada dimensi Kreatif dan Mandiri, ananda mampu menghasilkan karya sederhana serta menunjukkan tanggung jawab yang baik selama kegiatan berlangsung.",
+          "catatanWali": "Menempati peringkat kedua puluh adalah hasil dari proses belajarmu. Terus gali potensi dirimu dan jangan pernah lelah untuk mencoba hal baru.",
+          "statusKenaikan": "Naik ke kelas VI"
+        },
+        {
+          "id": "std-1797329534213-2-nsy",
+          "nis": "3157",
+          "nisn": "3175988602",
+          "nama": "ALDINA TRI AULIA",
+          "jk": "Laki-laki",
+          "tempatLahir": "",
+          "tglLahir": "",
+          "agama": "Islam",
+          "alamat": "",
+          "namaAyah": "TAUFIK HIDAYAT",
+          "namaIbu": "",
+          "pekerjaanOrtu": "",
+          "sakit": 1,
+          "izin": 0,
+          "alpa": 0,
+          "ekskul1Nama": "Pendidikan Kepramukaan (Pramuka)",
+          "ekskul1Ket": "",
+          "ekskul2Nama": "",
+          "ekskul2Ket": "",
+          "kokurikuler": "Pada semester ini, ananda menunjukkan capaian yang baik dalam penguatan profil pelajar Pancasila melalui kegiatan Projek Gaya Hidup Berkelanjutan dan Senam Anak Indonesia Hebat.\nPada dimensi Bergotong Royong, ananda cakap dalam bekerja sama dan berbagi peran bersama teman kelompok.\nPada dimensi Kreatif dan Mandiri, ananda mampu menghasilkan karya sederhana serta menunjukkan tanggung jawab yang baik selama kegiatan berlangsung.",
+          "catatanWali": "Pencapaian yang sangat membanggakan di peringkat ketiga! Terus pertahankan konsistensi belajarmu untuk meraih prestasi yang lebih tinggi lagi.",
+          "statusKenaikan": "Naik ke kelas VI"
+        },
+        {
+          "id": "std-1797329534213-3-mdg",
+          "nis": "3158",
+          "nisn": "3188930172",
+          "nama": "ALIFA ZHAVIRA",
+          "jk": "Laki-laki",
+          "tempatLahir": "",
+          "tglLahir": "",
+          "agama": "Islam",
+          "alamat": "",
+          "namaAyah": "AGUS RANGGA IRAWAN",
+          "namaIbu": "",
+          "pekerjaanOrtu": "",
+          "sakit": 1,
+          "izin": 0,
+          "alpa": 0,
+          "ekskul1Nama": "Pendidikan Kepramukaan (Pramuka)",
+          "ekskul1Ket": "",
+          "ekskul2Nama": "",
+          "ekskul2Ket": "",
+          "kokurikuler": "Pada semester ini, ananda menunjukkan capaian yang baik dalam penguatan profil pelajar Pancasila melalui kegiatan Projek Gaya Hidup Berkelanjutan dan Senam Anak Indonesia Hebat.\nPada dimensi Bergotong Royong, ananda cakap dalam bekerja sama dan berbagi peran bersama teman kelompok.\nPada dimensi Kreatif dan Mandiri, ananda mampu menghasilkan karya sederhana serta menunjukkan tanggung jawab yang baik selama kegiatan berlangsung.",
+          "catatanWali": "Prestasi yang sangat baik di peringkat keenam. Kamu memiliki potensi besar untuk menembus lima besar di semester depan, terus semangat!",
+          "statusKenaikan": "Naik ke kelas VI"
+        },
+        {
+          "id": "std-1797329534213-4-05o",
+          "nis": "3160",
+          "nisn": "3186019187",
+          "nama": "ARGA MAHARDIKA",
+          "jk": "Laki-laki",
+          "tempatLahir": "",
+          "tglLahir": "",
+          "agama": "Islam",
+          "alamat": "",
+          "namaAyah": "YONO SUWITO",
+          "namaIbu": "",
+          "pekerjaanOrtu": "",
+          "sakit": 2,
+          "izin": 0,
+          "alpa": 2,
+          "ekskul1Nama": "Pendidikan Kepramukaan (Pramuka)",
+          "ekskul1Ket": "",
+          "ekskul2Nama": "",
+          "ekskul2Ket": "",
+          "kokurikuler": "Pada semester ini, ananda menunjukkan capaian yang baik dalam penguatan profil pelajar Pancasila melalui kegiatan Projek Gaya Hidup Berkelanjutan dan Senam Anak Indonesia Hebat.\nPada dimensi Bergotong Royong, ananda cakap dalam bekerja sama dan berbagi peran bersama teman kelompok.\nPada dimensi Kreatif dan Mandiri, ananda mampu menghasilkan karya sederhana serta menunjukkan tanggung jawab yang baik selama kegiatan berlangsung.",
+          "catatanWali": "Peringkat kedua puluh enam adalah awal yang baik untuk berbenah. Perbanyak membaca dan berdiskusi dengan teman agar pemahamanmu bertambah.",
+          "statusKenaikan": "Naik ke kelas VI"
+        },
+        {
+          "id": "std-1797329534213-5-fhv",
+          "nis": "3162",
+          "nisn": "3189326889",
+          "nama": "ARQIA FATINA",
+          "jk": "Laki-laki",
+          "tempatLahir": "",
+          "tglLahir": "",
+          "agama": "Islam",
+          "alamat": "",
+          "namaAyah": "AGUS MULYANTO",
+          "namaIbu": "",
+          "pekerjaanOrtu": "",
+          "sakit": 1,
+          "izin": 0,
+          "alpa": 0,
+          "ekskul1Nama": "Pendidikan Kepramukaan (Pramuka)",
+          "ekskul1Ket": "",
+          "ekskul2Nama": "",
+          "ekskul2Ket": "",
+          "kokurikuler": "Pada semester ini, ananda menunjukkan capaian yang baik dalam penguatan profil pelajar Pancasila melalui kegiatan Projek Gaya Hidup Berkelanjutan dan Senam Anak Indonesia Hebat.\nPada dimensi Bergotong Royong, ananda cakap dalam bekerja sama dan berbagi peran bersama teman kelompok.\nPada dimensi Kreatif dan Mandiri, ananda mampu menghasilkan karya sederhana serta menunjukkan tanggung jawab yang baik selama kegiatan berlangsung.",
+          "catatanWali": "Selamat berhasil masuk dalam jajaran lima besar di peringkat keempat. Sedikit lagi menuju posisi teratas, terus tingkatkan fokus dan semangat belajarmu.",
+          "statusKenaikan": "Naik ke kelas VI"
+        },
+        {
+          "id": "std-1797329534213-6-298",
+          "nis": "3163",
+          "nisn": "3171470143",
+          "nama": "BILQIS RAHMASARI",
+          "jk": "Laki-laki",
+          "tempatLahir": "",
+          "tglLahir": "",
+          "agama": "Islam",
+          "alamat": "",
+          "namaAyah": "SUGIARTO",
+          "namaIbu": "",
+          "pekerjaanOrtu": "",
+          "sakit": 2,
+          "izin": 0,
+          "alpa": 2,
+          "ekskul1Nama": "Pendidikan Kepramukaan (Pramuka)",
+          "ekskul1Ket": "",
+          "ekskul2Nama": "",
+          "ekskul2Ket": "",
+          "kokurikuler": "Pada semester ini, ananda menunjukkan capaian yang baik dalam penguatan profil pelajar Pancasila melalui kegiatan Projek Gaya Hidup Berkelanjutan dan Senam Anak Indonesia Hebat.\nPada dimensi Bergotong Royong, ananda cakap dalam bekerja sama dan berbagi peran bersama teman kelompok.\nPada dimensi Kreatif dan Mandiri, ananda mampu menghasilkan karya sederhana serta menunjukkan tanggung jawab yang baik selama kegiatan berlangsung.",
+          "catatanWali": "Pencapaian di peringkat kedelapan belas sudah cukup baik. Mari jadikan hasil ini sebagai batu loncatan untuk prestasi yang lebih gemilang.",
+          "statusKenaikan": "Naik ke kelas VI"
+        },
+        {
+          "id": "std-1797329534213-7-55t",
+          "nis": "3164",
+          "nisn": "3189058402",
+          "nama": "CINDY SAFIRA",
+          "jk": "Laki-laki",
+          "tempatLahir": "",
+          "tglLahir": "",
+          "agama": "Islam",
+          "alamat": "",
+          "namaAyah": "SUGENG PURNOMO",
+          "namaIbu": "",
+          "pekerjaanOrtu": "",
+          "sakit": 0,
+          "izin": 0,
+          "alpa": 0,
+          "ekskul1Nama": "Pendidikan Kepramukaan (Pramuka)",
+          "ekskul1Ket": "",
+          "ekskul2Nama": "",
+          "ekskul2Ket": "",
+          "kokurikuler": "Pada semester ini, ananda menunjukkan capaian yang baik dalam penguatan profil pelajar Pancasila melalui kegiatan Projek Gaya Hidup Berkelanjutan dan Senam Anak Indonesia Hebat.\nPada dimensi Bergotong Royong, ananda cakap dalam bekerja sama dan berbagi peran bersama teman kelompok.\nPada dimensi Kreatif dan Mandiri, ananda mampu menghasilkan karya sederhana serta menunjukkan tanggung jawab yang baik selama kegiatan berlangsung.",
+          "catatanWali": "Pencapaian yang solid di peringkat kedelapan. Jaga terus ritme belajarmu agar prestasimu semakin meningkat di waktu mendatang.",
+          "statusKenaikan": "Naik ke kelas VI"
+        },
+        {
+          "id": "std-1797329534213-8-91x",
+          "nis": "3165",
+          "nisn": "3170111434",
+          "nama": "DINO SETIYAWAN",
+          "jk": "Laki-laki",
+          "tempatLahir": "",
+          "tglLahir": "",
+          "agama": "Islam",
+          "alamat": "",
+          "namaAyah": "DEDY",
+          "namaIbu": "",
+          "pekerjaanOrtu": "",
+          "sakit": 2,
+          "izin": 0,
+          "alpa": 0,
+          "ekskul1Nama": "Pendidikan Kepramukaan (Pramuka)",
+          "ekskul1Ket": "",
+          "ekskul2Nama": "",
+          "ekskul2Ket": "",
+          "kokurikuler": "Pada semester ini, ananda menunjukkan capaian yang baik dalam penguatan profil pelajar Pancasila melalui kegiatan Projek Gaya Hidup Berkelanjutan dan Senam Anak Indonesia Hebat.\nPada dimensi Bergotong Royong, ananda cakap dalam bekerja sama dan berbagi peran bersama teman kelompok.\nPada dimensi Kreatif dan Mandiri, ananda mampu menghasilkan karya sederhana serta menunjukkan tanggung jawab yang baik selama kegiatan berlangsung.",
+          "catatanWali": "Jangan berkecil hati dengan peringkat kedua puluh empat. Setiap anak punya waktunya masing-masing untuk bersinar, teruslah berusaha!",
+          "statusKenaikan": "Naik ke kelas VI"
+        },
+        {
+          "id": "std-1797329534213-9-4rj",
+          "nis": "3166",
+          "nisn": "3180734652",
+          "nama": "FAUZI EL PASHA",
+          "jk": "Laki-laki",
+          "tempatLahir": "",
+          "tglLahir": "",
+          "agama": "Islam",
+          "alamat": "",
+          "namaAyah": "EGAN ALI PASHA",
+          "namaIbu": "",
+          "pekerjaanOrtu": "",
+          "sakit": 2,
+          "izin": 0,
+          "alpa": 0,
+          "ekskul1Nama": "Pendidikan Kepramukaan (Pramuka)",
+          "ekskul1Ket": "",
+          "ekskul2Nama": "",
+          "ekskul2Ket": "",
+          "kokurikuler": "Pada semester ini, ananda menunjukkan capaian yang baik dalam penguatan profil pelajar Pancasila melalui kegiatan Projek Gaya Hidup Berkelanjutan dan Senam Anak Indonesia Hebat.\nPada dimensi Bergotong Royong, ananda cakap dalam bekerja sama dan berbagi peran bersama teman kelompok.\nPada dimensi Kreatif dan Mandiri, ananda mampu menghasilkan karya sederhana serta menunjukkan tanggung jawab yang baik selama kegiatan berlangsung.",
+          "catatanWali": "Peringkat keenam belas adalah langkah yang baik. Bapak/Ibu yakin kamu mampu mencapai peringkat yang lebih tinggi jika lebih fokus saat belajar.",
+          "statusKenaikan": "Naik ke kelas VI"
+        },
+        {
+          "id": "std-1797329534214-10-eci",
+          "nis": "3175",
+          "nisn": "3179496788",
+          "nama": "M. FAUZAN AGUSTIAN",
+          "jk": "Laki-laki",
+          "tempatLahir": "",
+          "tglLahir": "",
+          "agama": "Islam",
+          "alamat": "",
+          "namaAyah": "SAIMIN",
+          "namaIbu": "",
+          "pekerjaanOrtu": "",
+          "sakit": 0,
+          "izin": 0,
+          "alpa": 3,
+          "ekskul1Nama": "Pendidikan Kepramukaan (Pramuka)",
+          "ekskul1Ket": "",
+          "ekskul2Nama": "",
+          "ekskul2Ket": "",
+          "kokurikuler": "Pada semester ini, ananda menunjukkan capaian yang baik dalam penguatan profil pelajar Pancasila melalui kegiatan Projek Gaya Hidup Berkelanjutan dan Senam Anak Indonesia Hebat.\nPada dimensi Bergotong Royong, ananda cakap dalam bekerja sama dan berbagi peran bersama teman kelompok.\nPada dimensi Kreatif dan Mandiri, ananda mampu menghasilkan karya sederhana serta menunjukkan tanggung jawab yang baik selama kegiatan berlangsung.",
+          "catatanWali": "Pencapaian di peringkat kedua puluh delapan patut disyukuri, namun jangan berhenti di sini. Tingkatkan semangat belajarmu di semester depan.",
+          "statusKenaikan": "Naik ke kelas VI"
+        },
+        {
+          "id": "std-1797329534214-11-bhh",
+          "nis": "3167",
+          "nisn": "3176175912",
+          "nama": "MAULIDA ANGGRAINI",
+          "jk": "Laki-laki",
+          "tempatLahir": "",
+          "tglLahir": "",
+          "agama": "Islam",
+          "alamat": "",
+          "namaAyah": "AMRAN",
+          "namaIbu": "",
+          "pekerjaanOrtu": "",
+          "sakit": 2,
+          "izin": 0,
+          "alpa": 0,
+          "ekskul1Nama": "Pendidikan Kepramukaan (Pramuka)",
+          "ekskul1Ket": "",
+          "ekskul2Nama": "",
+          "ekskul2Ket": "",
+          "kokurikuler": "Pada semester ini, ananda menunjukkan capaian yang baik dalam penguatan profil pelajar Pancasila melalui kegiatan Projek Gaya Hidup Berkelanjutan dan Senam Anak Indonesia Hebat.\nPada dimensi Bergotong Royong, ananda cakap dalam bekerja sama dan berbagi peran bersama teman kelompok.\nPada dimensi Kreatif dan Mandiri, ananda mampu menghasilkan karya sederhana serta menunjukkan tanggung jawab yang baik selama kegiatan berlangsung.",
+          "catatanWali": "Tetap semangat dengan pencapaian peringkat kedua puluh dua. Kamu punya potensi terpendam yang bisa dimaksimalkan dengan belajar lebih tekun.",
+          "statusKenaikan": "Naik ke kelas VI"
+        },
+        {
+          "id": "std-1797329534214-12-dnk",
+          "nis": "3168",
+          "nisn": "3184123108",
+          "nama": "MAULIZA JUANA",
+          "jk": "Laki-laki",
+          "tempatLahir": "",
+          "tglLahir": "",
+          "agama": "Islam",
+          "alamat": "",
+          "namaAyah": "SUDIANTORO",
+          "namaIbu": "",
+          "pekerjaanOrtu": "",
+          "sakit": 1,
+          "izin": 0,
+          "alpa": 0,
+          "ekskul1Nama": "Pendidikan Kepramukaan (Pramuka)",
+          "ekskul1Ket": "",
+          "ekskul2Nama": "",
+          "ekskul2Ket": "",
+          "kokurikuler": "Pada semester ini, ananda menunjukkan capaian yang baik dalam penguatan profil pelajar Pancasila melalui kegiatan Projek Gaya Hidup Berkelanjutan dan Senam Anak Indonesia Hebat.\nPada dimensi Bergotong Royong, ananda cakap dalam bekerja sama dan berbagi peran bersama teman kelompok.\nPada dimensi Kreatif dan Mandiri, ananda mampu menghasilkan karya sederhana serta menunjukkan tanggung jawab yang baik selama kegiatan berlangsung.",
+          "catatanWali": "Terima kasih sudah berjuang hingga meraih peringkat kedua puluh lima. Tingkatkan lagi fokusmu saat guru menjelaskan materi di depan kelas.",
+          "statusKenaikan": "Naik ke kelas VI"
+        },
+        {
+          "id": "std-1797329534214-13-mpf",
+          "nis": "3169",
+          "nisn": "3187607119",
+          "nama": "MHD REVAN SATRIA",
+          "jk": "Laki-laki",
+          "tempatLahir": "",
+          "tglLahir": "",
+          "agama": "Islam",
+          "alamat": "",
+          "namaAyah": "RUDIAWAN",
+          "namaIbu": "",
+          "pekerjaanOrtu": "",
+          "sakit": 5,
+          "izin": 0,
+          "alpa": 0,
+          "ekskul1Nama": "Pendidikan Kepramukaan (Pramuka)",
+          "ekskul1Ket": "",
+          "ekskul2Nama": "",
+          "ekskul2Ket": "",
+          "kokurikuler": "Pada semester ini, ananda menunjukkan capaian yang baik dalam penguatan profil pelajar Pancasila melalui kegiatan Projek Gaya Hidup Berkelanjutan dan Senam Anak Indonesia Hebat.\nPada dimensi Bergotong Royong, ananda cakap dalam bekerja sama dan berbagi peran bersama teman kelompok.\nPada dimensi Kreatif dan Mandiri, ananda mampu menghasilkan karya sederhana serta menunjukkan tanggung jawab yang baik selama kegiatan berlangsung.",
+          "catatanWali": "Jangan pernah menyerah dengan hasil di peringkat ketiga puluh empat. Perubahan kecil yang dilakukan secara rutin akan membawa dampak besar bagi nilaimu.",
+          "statusKenaikan": "Naik ke kelas VI"
+        },
+        {
+          "id": "std-1797329534214-14-9xx",
+          "nis": "3170",
+          "nisn": "3182842562",
+          "nama": "MHD RIZKY IRAWAN",
+          "jk": "Laki-laki",
+          "tempatLahir": "",
+          "tglLahir": "",
+          "agama": "Islam",
+          "alamat": "",
+          "namaAyah": "AMRUL KHAIRI",
+          "namaIbu": "",
+          "pekerjaanOrtu": "",
+          "sakit": 2,
+          "izin": 0,
+          "alpa": 0,
+          "ekskul1Nama": "Pendidikan Kepramukaan (Pramuka)",
+          "ekskul1Ket": "",
+          "ekskul2Nama": "",
+          "ekskul2Ket": "",
+          "kokurikuler": "Pada semester ini, ananda menunjukkan capaian yang baik dalam penguatan profil pelajar Pancasila melalui kegiatan Projek Gaya Hidup Berkelanjutan dan Senam Anak Indonesia Hebat.\nPada dimensi Bergotong Royong, ananda cakap dalam bekerja sama dan berbagi peran bersama teman kelompok.\nPada dimensi Kreatif dan Mandiri, ananda mampu menghasilkan karya sederhana serta menunjukkan tanggung jawab yang baik selama kegiatan berlangsung.",
+          "catatanWali": "Tetap optimis dengan hasil di peringkat kedua puluh tujuh. Bapak/Ibu percaya kamu bisa meraih peringkat lebih baik jika lebih disiplin mengatur waktu.",
+          "statusKenaikan": "Naik ke kelas VI"
+        },
+        {
+          "id": "std-1797329534214-15-nuj",
+          "nis": "3171",
+          "nisn": "3187166722",
+          "nama": "MHD. RIDHO RAFFASYA",
+          "jk": "Laki-laki",
+          "tempatLahir": "",
+          "tglLahir": "",
+          "agama": "Islam",
+          "alamat": "",
+          "namaAyah": "SISWONO",
+          "namaIbu": "",
+          "pekerjaanOrtu": "",
+          "sakit": 2,
+          "izin": 0,
+          "alpa": 0,
+          "ekskul1Nama": "Pendidikan Kepramukaan (Pramuka)",
+          "ekskul1Ket": "",
+          "ekskul2Nama": "",
+          "ekskul2Ket": "",
+          "kokurikuler": "Pada semester ini, ananda menunjukkan capaian yang baik dalam penguatan profil pelajar Pancasila melalui kegiatan Projek Gaya Hidup Berkelanjutan dan Senam Anak Indonesia Hebat.\nPada dimensi Bergotong Royong, ananda cakap dalam bekerja sama dan berbagi peran bersama teman kelompok.\nPada dimensi Kreatif dan Mandiri, ananda mampu menghasilkan karya sederhana serta menunjukkan tanggung jawab yang baik selama kegiatan berlangsung.",
+          "catatanWali": "Selamat atas pencapaian peringkat ketujuh. Ketekunanmu membuahkan hasil yang positif, terus asah kemampuanmu di setiap mata pelajaran.",
+          "statusKenaikan": "Naik ke kelas VI"
+        },
+        {
+          "id": "std-1797329534214-16-sdq",
+          "nis": "3172",
+          "nisn": "3182633584",
+          "nama": "MUHAMMAD AL FAHRI",
+          "jk": "Laki-laki",
+          "tempatLahir": "",
+          "tglLahir": "",
+          "agama": "Islam",
+          "alamat": "",
+          "namaAyah": "PURNOMO",
+          "namaIbu": "",
+          "pekerjaanOrtu": "",
+          "sakit": 0,
+          "izin": 0,
+          "alpa": 2,
+          "ekskul1Nama": "Pendidikan Kepramukaan (Pramuka)",
+          "ekskul1Ket": "",
+          "ekskul2Nama": "",
+          "ekskul2Ket": "",
+          "kokurikuler": "Pada semester ini, ananda menunjukkan capaian yang baik dalam penguatan profil pelajar Pancasila melalui kegiatan Projek Gaya Hidup Berkelanjutan dan Senam Anak Indonesia Hebat.\nPada dimensi Bergotong Royong, ananda cakap dalam bekerja sama dan berbagi peran bersama teman kelompok.\nPada dimensi Kreatif dan Mandiri, ananda mampu menghasilkan karya sederhana serta menunjukkan tanggung jawab yang baik selama kegiatan berlangsung.",
+          "catatanWali": "Peringkat ketiga puluh lima hanyalah angka sementara, bukan penentu masa depanmu. Tetap semangat, tingkatkan kehadiran serta fokus belajarmu di semester berikutnya!",
+          "statusKenaikan": "Naik ke kelas VI"
+        },
+        {
+          "id": "std-1797329534214-17-27o",
+          "nis": "3173",
+          "nisn": "3189771343",
+          "nama": "MUHAMMAD ALWI",
+          "jk": "Laki-laki",
+          "tempatLahir": "",
+          "tglLahir": "",
+          "agama": "Islam",
+          "alamat": "",
+          "namaAyah": "BURHANUDDIN",
+          "namaIbu": "",
+          "pekerjaanOrtu": "",
+          "sakit": 0,
+          "izin": 0,
+          "alpa": 2,
+          "ekskul1Nama": "Pendidikan Kepramukaan (Pramuka)",
+          "ekskul1Ket": "",
+          "ekskul2Nama": "",
+          "ekskul2Ket": "",
+          "kokurikuler": "Pada semester ini, ananda menunjukkan capaian yang baik dalam penguatan profil pelajar Pancasila melalui kegiatan Projek Gaya Hidup Berkelanjutan dan Senam Anak Indonesia Hebat.\nPada dimensi Bergotong Royong, ananda cakap dalam bekerja sama dan berbagi peran bersama teman kelompok.\nPada dimensi Kreatif dan Mandiri, ananda mampu menghasilkan karya sederhana serta menunjukkan tanggung jawab yang baik selama kegiatan berlangsung.",
+          "catatanWali": "Peringkat ketiga puluh satu bukanlah akhir, melainkan titik awal untuk melompat lebih tinggi. Tingkatkan keseriusanmu dalam menghadapi setiap tugas.",
+          "statusKenaikan": "Naik ke kelas VI"
+        },
+        {
+          "id": "std-1797329534214-18-8q6",
+          "nis": "3174",
+          "nisn": "3182209422",
+          "nama": "MUHAMMAD BAGUS LUTFI RAHMAN",
+          "jk": "Laki-laki",
+          "tempatLahir": "",
+          "tglLahir": "",
+          "agama": "Islam",
+          "alamat": "",
+          "namaAyah": "SATIMAN",
+          "namaIbu": "",
+          "pekerjaanOrtu": "",
+          "sakit": 1,
+          "izin": 1,
+          "alpa": 0,
+          "ekskul1Nama": "Pendidikan Kepramukaan (Pramuka)",
+          "ekskul1Ket": "",
+          "ekskul2Nama": "",
+          "ekskul2Ket": "",
+          "kokurikuler": "Pada semester ini, ananda menunjukkan capaian yang baik dalam penguatan profil pelajar Pancasila melalui kegiatan Projek Gaya Hidup Berkelanjutan dan Senam Anak Indonesia Hebat.\nPada dimensi Bergotong Royong, ananda cakap dalam bekerja sama dan berbagi peran bersama teman kelompok.\nPada dimensi Kreatif dan Mandiri, ananda mampu menghasilkan karya sederhana serta menunjukkan tanggung jawab yang baik selama kegiatan berlangsung.",
+          "catatanWali": "Jadikan peringkat kedua puluh sembilan sebagai motivasi untuk bangkit. Mulailah membiasakan diri mengulang pelajaran setiap malam.",
+          "statusKenaikan": "Naik ke kelas VI"
+        },
+        {
+          "id": "std-1797329534214-19-2wf",
+          "nis": "3176",
+          "nisn": "3185039664",
+          "nama": "MUHAMMAD HIZLAN HARIS",
+          "jk": "Laki-laki",
+          "tempatLahir": "",
+          "tglLahir": "",
+          "agama": "Islam",
+          "alamat": "",
+          "namaAyah": "ARIS NOVRIYANTO",
+          "namaIbu": "",
+          "pekerjaanOrtu": "",
+          "sakit": 3,
+          "izin": 2,
+          "alpa": 0,
+          "ekskul1Nama": "Pendidikan Kepramukaan (Pramuka)",
+          "ekskul1Ket": "",
+          "ekskul2Nama": "",
+          "ekskul2Ket": "",
+          "kokurikuler": "Pada semester ini, ananda menunjukkan capaian yang baik dalam penguatan profil pelajar Pancasila melalui kegiatan Projek Gaya Hidup Berkelanjutan dan Senam Anak Indonesia Hebat.\nPada dimensi Bergotong Royong, ananda cakap dalam bekerja sama dan berbagi peran bersama teman kelompok.\nPada dimensi Kreatif dan Mandiri, ananda mampu menghasilkan karya sederhana serta menunjukkan tanggung jawab yang baik selama kegiatan berlangsung.",
+          "catatanWali": "Tetaplah percaya pada kemampuan dirimu meski berada di peringkat ketiga puluh dua. Kurangi bermain dan perbanyak waktu untuk berlatih soal.",
+          "statusKenaikan": "Naik ke kelas VI"
+        },
+        {
+          "id": "std-1797329534214-20-3tp",
+          "nis": "3177",
+          "nisn": "3189170626",
+          "nama": "MUHAMMAD NATHAN AL HAFIZ",
+          "jk": "Laki-laki",
+          "tempatLahir": "",
+          "tglLahir": "",
+          "agama": "Islam",
+          "alamat": "",
+          "namaAyah": "MUHAMMAD ILHAM EFENDI",
+          "namaIbu": "",
+          "pekerjaanOrtu": "",
+          "sakit": 1,
+          "izin": 2,
+          "alpa": 0,
+          "ekskul1Nama": "Pendidikan Kepramukaan (Pramuka)",
+          "ekskul1Ket": "",
+          "ekskul2Nama": "",
+          "ekskul2Ket": "",
+          "kokurikuler": "Pada semester ini, ananda menunjukkan capaian yang baik dalam penguatan profil pelajar Pancasila melalui kegiatan Projek Gaya Hidup Berkelanjutan dan Senam Anak Indonesia Hebat.\nPada dimensi Bergotong Royong, ananda cakap dalam bekerja sama dan berbagi peran bersama teman kelompok.\nPada dimensi Kreatif dan Mandiri, ananda mampu menghasilkan karya sederhana serta menunjukkan tanggung jawab yang baik selama kegiatan berlangsung.",
+          "catatanWali": "Hasil belajarmu cukup stabil di peringkat keempat belas. Cobalah untuk lebih percaya diri dan jangan ragu bertanya jika ada materi yang sulit.",
+          "statusKenaikan": "Naik ke kelas VI"
+        },
+        {
+          "id": "std-1797329534214-21-1fh",
+          "nis": "3178",
+          "nisn": "3188224225",
+          "nama": "MUHAMMAD RAKHA ALFATIH",
+          "jk": "Laki-laki",
+          "tempatLahir": "",
+          "tglLahir": "",
+          "agama": "Islam",
+          "alamat": "",
+          "namaAyah": "SUPRIANTO",
+          "namaIbu": "",
+          "pekerjaanOrtu": "",
+          "sakit": 2,
+          "izin": 0,
+          "alpa": 0,
+          "ekskul1Nama": "Pendidikan Kepramukaan (Pramuka)",
+          "ekskul1Ket": "",
+          "ekskul2Nama": "",
+          "ekskul2Ket": "",
+          "kokurikuler": "Pada semester ini, ananda menunjukkan capaian yang baik dalam penguatan profil pelajar Pancasila melalui kegiatan Projek Gaya Hidup Berkelanjutan dan Senam Anak Indonesia Hebat.\nPada dimensi Bergotong Royong, ananda cakap dalam bekerja sama dan berbagi peran bersama teman kelompok.\nPada dimensi Kreatif dan Mandiri, ananda mampu menghasilkan karya sederhana serta menunjukkan tanggung jawab yang baik selama kegiatan berlangsung.",
+          "catatanWali": "Selamat menutup jajaran sepuluh besar di peringkat kesepuluh. Ini adalah modal yang sangat bagus untuk melangkah ke peringkat yang lebih tinggi.",
+          "statusKenaikan": "Naik ke kelas VI"
+        },
+        {
+          "id": "std-1797329534214-22-oyo",
+          "nis": "3179",
+          "nisn": "",
+          "nama": "MUHAMMAD SYAHREZA",
+          "jk": "Laki-laki",
+          "tempatLahir": "",
+          "tglLahir": "",
+          "agama": "Islam",
+          "alamat": "",
+          "namaAyah": "SYAHRIN RAMADHAN",
+          "namaIbu": "",
+          "pekerjaanOrtu": "",
+          "sakit": 0,
+          "izin": 0,
+          "alpa": 0,
+          "ekskul1Nama": "Pendidikan Kepramukaan (Pramuka)",
+          "ekskul1Ket": "",
+          "ekskul2Nama": "",
+          "ekskul2Ket": "",
+          "kokurikuler": "Pada semester ini, ananda menunjukkan capaian yang baik dalam penguatan profil pelajar Pancasila melalui kegiatan Projek Gaya Hidup Berkelanjutan dan Senam Anak Indonesia Hebat.\nPada dimensi Bergotong Royong, ananda cakap dalam bekerja sama dan berbagi peran bersama teman kelompok.\nPada dimensi Kreatif dan Mandiri, ananda mampu menghasilkan karya sederhana serta menunjukkan tanggung jawab yang baik selama kegiatan berlangsung.",
+          "catatanWali": "Selamat atas pencapaian peringkat ketiga belas. Kamu memiliki kemampuan yang baik, teruslah berlatih secara rutin untuk mendongkrak nilaimu.",
+          "statusKenaikan": "Naik ke kelas VI"
+        },
+        {
+          "id": "std-1797329534214-23-9m6",
+          "nis": "3180",
+          "nisn": "3183358127",
+          "nama": "MUTIARA SYAKILLA",
+          "jk": "Laki-laki",
+          "tempatLahir": "",
+          "tglLahir": "",
+          "agama": "Islam",
+          "alamat": "",
+          "namaAyah": "FRASTIAWAN",
+          "namaIbu": "",
+          "pekerjaanOrtu": "",
+          "sakit": 0,
+          "izin": 0,
+          "alpa": 0,
+          "ekskul1Nama": "Pendidikan Kepramukaan (Pramuka)",
+          "ekskul1Ket": "",
+          "ekskul2Nama": "",
+          "ekskul2Ket": "",
+          "kokurikuler": "Pada semester ini, ananda menunjukkan capaian yang baik dalam penguatan profil pelajar Pancasila melalui kegiatan Projek Gaya Hidup Berkelanjutan dan Senam Anak Indonesia Hebat.\nPada dimensi Bergotong Royong, ananda cakap dalam bekerja sama dan berbagi peran bersama teman kelompok.\nPada dimensi Kreatif dan Mandiri, ananda mampu menghasilkan karya sederhana serta menunjukkan tanggung jawab yang baik selama kegiatan berlangsung.",
+          "catatanWali": "Selamat atas pencapaian luar biasa meraih peringkat pertama! Pertahankan semangat belajarmu dan tetaplah menjadi pribadi yang rendah hati.",
+          "statusKenaikan": "Naik ke kelas VI"
+        },
+        {
+          "id": "std-1797329534214-24-swn",
+          "nis": "3181",
+          "nisn": "3172571124",
+          "nama": "NADIA ANANDA",
+          "jk": "Laki-laki",
+          "tempatLahir": "",
+          "tglLahir": "",
+          "agama": "Islam",
+          "alamat": "",
+          "namaAyah": "SUHARDI",
+          "namaIbu": "",
+          "pekerjaanOrtu": "",
+          "sakit": 0,
+          "izin": 0,
+          "alpa": 3,
+          "ekskul1Nama": "Pendidikan Kepramukaan (Pramuka)",
+          "ekskul1Ket": "",
+          "ekskul2Nama": "",
+          "ekskul2Ket": "",
+          "kokurikuler": "Pada semester ini, ananda menunjukkan capaian yang baik dalam penguatan profil pelajar Pancasila melalui kegiatan Projek Gaya Hidup Berkelanjutan dan Senam Anak Indonesia Hebat.\nPada dimensi Bergotong Royong, ananda cakap dalam bekerja sama dan berbagi peran bersama teman kelompok.\nPada dimensi Kreatif dan Mandiri, ananda mampu menghasilkan karya sederhana serta menunjukkan tanggung jawab yang baik selama kegiatan berlangsung.",
+          "catatanWali": "Peringkat kedua puluh satu menjadi cerminan usahamu semester ini. Kurangi hal-hal yang mengganggu konsentrasi agar nilaimu bisa melonjak naik.",
+          "statusKenaikan": "Naik ke kelas VI"
+        },
+        {
+          "id": "std-1797329534214-25-6j7",
+          "nis": "3190",
+          "nisn": "3182287941",
+          "nama": "QHIARA NASYA NAZIRA",
+          "jk": "Laki-laki",
+          "tempatLahir": "",
+          "tglLahir": "",
+          "agama": "Islam",
+          "alamat": "",
+          "namaAyah": "M YUSRIL ADHA",
+          "namaIbu": "",
+          "pekerjaanOrtu": "",
+          "sakit": 0,
+          "izin": 0,
+          "alpa": 2,
+          "ekskul1Nama": "Pendidikan Kepramukaan (Pramuka)",
+          "ekskul1Ket": "",
+          "ekskul2Nama": "",
+          "ekskul2Ket": "",
+          "kokurikuler": "Pada semester ini, ananda menunjukkan capaian yang baik dalam penguatan profil pelajar Pancasila melalui kegiatan Projek Gaya Hidup Berkelanjutan dan Senam Anak Indonesia Hebat.\nPada dimensi Bergotong Royong, ananda cakap dalam bekerja sama dan berbagi peran bersama teman kelompok.\nPada dimensi Kreatif dan Mandiri, ananda mampu menghasilkan karya sederhana serta menunjukkan tanggung jawab yang baik selama kegiatan berlangsung.",
+          "catatanWali": "Hasil di peringkat kedua puluh tiga ini bisa menjadi bahan evaluasi untuk menemukan cara belajar yang paling nyaman dan efektif bagimu.",
+          "statusKenaikan": "Naik ke kelas VI"
+        },
+        {
+          "id": "std-1797329534214-26-dwr",
+          "nis": "3182",
+          "nisn": "3180716140",
+          "nama": "RADIKA KURNIAWAN",
+          "jk": "Laki-laki",
+          "tempatLahir": "",
+          "tglLahir": "",
+          "agama": "Islam",
+          "alamat": "",
+          "namaAyah": "ADI KURNIAWAN",
+          "namaIbu": "",
+          "pekerjaanOrtu": "",
+          "sakit": 2,
+          "izin": 0,
+          "alpa": 0,
+          "ekskul1Nama": "Pendidikan Kepramukaan (Pramuka)",
+          "ekskul1Ket": "",
+          "ekskul2Nama": "",
+          "ekskul2Ket": "",
+          "kokurikuler": "Pada semester ini, ananda menunjukkan capaian yang baik dalam penguatan profil pelajar Pancasila melalui kegiatan Projek Gaya Hidup Berkelanjutan dan Senam Anak Indonesia Hebat.\nPada dimensi Bergotong Royong, ananda cakap dalam bekerja sama dan berbagi peran bersama teman kelompok.\nPada dimensi Kreatif dan Mandiri, ananda mampu menghasilkan karya sederhana serta menunjukkan tanggung jawab yang baik selama kegiatan berlangsung.",
+          "catatanWali": "Peringkat kesebelas adalah hasil yang baik, hanya selangkah lagi menuju sepuluh besar. Tingkatkan ketelitianmu agar hasilnya semakin maksimal.",
+          "statusKenaikan": "Naik ke kelas VI"
+        },
+        {
+          "id": "std-1797329534214-27-oj9",
+          "nis": "3184",
+          "nisn": "3198839428",
+          "nama": "RAMSANJANI",
+          "jk": "Laki-laki",
+          "tempatLahir": "",
+          "tglLahir": "",
+          "agama": "Islam",
+          "alamat": "",
+          "namaAyah": "M YUSRI",
+          "namaIbu": "",
+          "pekerjaanOrtu": "",
+          "sakit": 0,
+          "izin": 0,
+          "alpa": 2,
+          "ekskul1Nama": "Pendidikan Kepramukaan (Pramuka)",
+          "ekskul1Ket": "",
+          "ekskul2Nama": "",
+          "ekskul2Ket": "",
+          "kokurikuler": "Pada semester ini, ananda menunjukkan capaian yang baik dalam penguatan profil pelajar Pancasila melalui kegiatan Projek Gaya Hidup Berkelanjutan dan Senam Anak Indonesia Hebat.\nPada dimensi Bergotong Royong, ananda cakap dalam bekerja sama dan berbagi peran bersama teman kelompok.\nPada dimensi Kreatif dan Mandiri, ananda mampu menghasilkan karya sederhana serta menunjukkan tanggung jawab yang baik selama kegiatan berlangsung.",
+          "catatanWali": "Ibu mengapresiasi usahamu menyelesaikan semester ini di peringkat ketiga puluh tiga. Mari bersama-sama memperbaiki kebiasaan belajarmu ke depannya.",
+          "statusKenaikan": "Naik ke kelas VI"
+        },
+        {
+          "id": "std-1797329534214-28-2la",
+          "nis": "3191",
+          "nisn": "3180416874",
+          "nama": "RASYA ALFAQRI ARAFIQ",
+          "jk": "Laki-laki",
+          "tempatLahir": "",
+          "tglLahir": "",
+          "agama": "Islam",
+          "alamat": "",
+          "namaAyah": "NGADI",
+          "namaIbu": "",
+          "pekerjaanOrtu": "",
+          "sakit": 1,
+          "izin": 0,
+          "alpa": 2,
+          "ekskul1Nama": "Pendidikan Kepramukaan (Pramuka)",
+          "ekskul1Ket": "",
+          "ekskul2Nama": "",
+          "ekskul2Ket": "",
+          "kokurikuler": "Pada semester ini, ananda menunjukkan capaian yang baik dalam penguatan profil pelajar Pancasila melalui kegiatan Projek Gaya Hidup Berkelanjutan dan Senam Anak Indonesia Hebat.\nPada dimensi Bergotong Royong, ananda cakap dalam bekerja sama dan berbagi peran bersama teman kelompok.\nPada dimensi Kreatif dan Mandiri, ananda mampu menghasilkan karya sederhana serta menunjukkan tanggung jawab yang baik selama kegiatan berlangsung.",
+          "catatanWali": "Pencapaian yang cukup membanggakan di peringkat kedua belas. Terus tingkatkan keaktifan di kelas agar pemahaman materimu semakin kuat.",
+          "statusKenaikan": "Naik ke kelas VI"
+        },
+        {
+          "id": "std-1797329534214-29-dsy",
+          "nis": "3185",
+          "nisn": "3175886473",
+          "nama": "RATU RIZKIA",
+          "jk": "Laki-laki",
+          "tempatLahir": "",
+          "tglLahir": "",
+          "agama": "Islam",
+          "alamat": "",
+          "namaAyah": "HAMDANI",
+          "namaIbu": "",
+          "pekerjaanOrtu": "",
+          "sakit": 2,
+          "izin": 0,
+          "alpa": 0,
+          "ekskul1Nama": "Pendidikan Kepramukaan (Pramuka)",
+          "ekskul1Ket": "",
+          "ekskul2Nama": "",
+          "ekskul2Ket": "",
+          "kokurikuler": "Pada semester ini, ananda menunjukkan capaian yang baik dalam penguatan profil pelajar Pancasila melalui kegiatan Projek Gaya Hidup Berkelanjutan dan Senam Anak Indonesia Hebat.\nPada dimensi Bergotong Royong, ananda cakap dalam bekerja sama dan berbagi peran bersama teman kelompok.\nPada dimensi Kreatif dan Mandiri, ananda mampu menghasilkan karya sederhana serta menunjukkan tanggung jawab yang baik selama kegiatan berlangsung.",
+          "catatanWali": "Berada di peringkat kelima belas menunjukkan usahamu yang patut diapresiasi. Tingkatkan lagi manajemen waktu belajarmu di rumah.",
+          "statusKenaikan": "Naik ke kelas VI"
+        },
+        {
+          "id": "std-1797329534214-30-9i8",
+          "nis": "3186",
+          "nisn": "3180408871",
+          "nama": "RIZKI ADE NURHANNA",
+          "jk": "Laki-laki",
+          "tempatLahir": "",
+          "tglLahir": "",
+          "agama": "Islam",
+          "alamat": "",
+          "namaAyah": "ARIADI",
+          "namaIbu": "",
+          "pekerjaanOrtu": "",
+          "sakit": 1,
+          "izin": 0,
+          "alpa": 0,
+          "ekskul1Nama": "Pendidikan Kepramukaan (Pramuka)",
+          "ekskul1Ket": "",
+          "ekskul2Nama": "",
+          "ekskul2Ket": "",
+          "kokurikuler": "Pada semester ini, ananda menunjukkan capaian yang baik dalam penguatan profil pelajar Pancasila melalui kegiatan Projek Gaya Hidup Berkelanjutan dan Senam Anak Indonesia Hebat.\nPada dimensi Bergotong Royong, ananda cakap dalam bekerja sama dan berbagi peran bersama teman kelompok.\nPada dimensi Kreatif dan Mandiri, ananda mampu menghasilkan karya sederhana serta menunjukkan tanggung jawab yang baik selama kegiatan berlangsung.",
+          "catatanWali": "Hasil yang sangat memuaskan di peringkat kelima! Pertahankan etos belajar yang sudah baik ini di semester berikutnya",
+          "statusKenaikan": "Naik ke kelas VI"
+        },
+        {
+          "id": "std-1797329534214-31-do7",
+          "nis": "3187",
+          "nisn": "3172352996",
+          "nama": "RIZKI ILHAM",
+          "jk": "Laki-laki",
+          "tempatLahir": "",
+          "tglLahir": "",
+          "agama": "Islam",
+          "alamat": "",
+          "namaAyah": "YURIS PRASETYA",
+          "namaIbu": "",
+          "pekerjaanOrtu": "",
+          "sakit": 1,
+          "izin": 0,
+          "alpa": 0,
+          "ekskul1Nama": "Pendidikan Kepramukaan (Pramuka)",
+          "ekskul1Ket": "",
+          "ekskul2Nama": "",
+          "ekskul2Ket": "",
+          "kokurikuler": "Pada semester ini, ananda menunjukkan capaian yang baik dalam penguatan profil pelajar Pancasila melalui kegiatan Projek Gaya Hidup Berkelanjutan dan Senam Anak Indonesia Hebat.\nPada dimensi Bergotong Royong, ananda cakap dalam bekerja sama dan berbagi peran bersama teman kelompok.\nPada dimensi Kreatif dan Mandiri, ananda mampu menghasilkan karya sederhana serta menunjukkan tanggung jawab yang baik selama kegiatan berlangsung.",
+          "catatanWali": "Selamat berhasil masuk sepuluh besar dengan meraih peringkat kesembilan! Jangan cepat berpuas diri dan teruslah menggali potensimu.",
+          "statusKenaikan": "Naik ke kelas VI"
+        },
+        {
+          "id": "std-1797329534214-32-2tt",
+          "nis": "3188",
+          "nisn": "3176665387",
+          "nama": "SURYA AJI KUSUMA",
+          "jk": "Laki-laki",
+          "tempatLahir": "",
+          "tglLahir": "",
+          "agama": "Islam",
+          "alamat": "",
+          "namaAyah": "JAYA KUSUMA",
+          "namaIbu": "",
+          "pekerjaanOrtu": "",
+          "sakit": 2,
+          "izin": 0,
+          "alpa": 0,
+          "ekskul1Nama": "Pendidikan Kepramukaan (Pramuka)",
+          "ekskul1Ket": "",
+          "ekskul2Nama": "",
+          "ekskul2Ket": "",
+          "kokurikuler": "Pada semester ini, ananda menunjukkan capaian yang baik dalam penguatan profil pelajar Pancasila melalui kegiatan Projek Gaya Hidup Berkelanjutan dan Senam Anak Indonesia Hebat.\nPada dimensi Bergotong Royong, ananda cakap dalam bekerja sama dan berbagi peran bersama teman kelompok.\nPada dimensi Kreatif dan Mandiri, ananda mampu menghasilkan karya sederhana serta menunjukkan tanggung jawab yang baik selama kegiatan berlangsung.",
+          "catatanWali": "Selamat atas hasil di peringkat ketujuh belas. Terus pertahankan sikap positifmu dan tingkatkan semangat mengerjakan latihan soal.",
+          "statusKenaikan": "Naik ke kelas VI"
+        },
+        {
+          "id": "std-1797329534214-33-mtl",
+          "nis": "3189",
+          "nisn": "3188001029",
+          "nama": "ZAFIRA HUSNA",
+          "jk": "Laki-laki",
+          "tempatLahir": "",
+          "tglLahir": "",
+          "agama": "Islam",
+          "alamat": "",
+          "namaAyah": "WAHYUDI",
+          "namaIbu": "",
+          "pekerjaanOrtu": "",
+          "sakit": 0,
+          "izin": 2,
+          "alpa": 0,
+          "ekskul1Nama": "Pendidikan Kepramukaan (Pramuka)",
+          "ekskul1Ket": "",
+          "ekskul2Nama": "",
+          "ekskul2Ket": "",
+          "kokurikuler": "Pada semester ini, ananda menunjukkan capaian yang baik dalam penguatan profil pelajar Pancasila melalui kegiatan Projek Gaya Hidup Berkelanjutan dan Senam Anak Indonesia Hebat.\nPada dimensi Bergotong Royong, ananda cakap dalam bekerja sama dan berbagi peran bersama teman kelompok.\nPada dimensi Kreatif dan Mandiri, ananda mampu menghasilkan karya sederhana serta menunjukkan tanggung jawab yang baik selama kegiatan berlangsung.",
+          "catatanWali": "Selamat meraih peringkat kedua, hasil dari kerja keras dan ketekunanmu selama ini. Teruslah melangkah maju, pencapaianmu sangat membanggakan",
+          "statusKenaikan": "Naik ke kelas VI"
+        },
+        {
+          "id": "std-1797329534214-34-dfx",
+          "nis": "",
+          "nisn": "3175900632",
+          "nama": "ZIO ARKA ERIADI",
+          "jk": "Laki-laki",
+          "tempatLahir": "",
+          "tglLahir": "",
+          "agama": "Islam",
+          "alamat": "",
+          "namaAyah": "SULIADI",
+          "namaIbu": "",
+          "pekerjaanOrtu": "",
+          "sakit": 1,
+          "izin": 0,
+          "alpa": 1,
+          "ekskul1Nama": "Pendidikan Kepramukaan (Pramuka)",
+          "ekskul1Ket": "",
+          "ekskul2Nama": "",
+          "ekskul2Ket": "",
+          "kokurikuler": "Pada semester ini, ananda menunjukkan capaian yang baik dalam penguatan profil pelajar Pancasila melalui kegiatan Projek Gaya Hidup Berkelanjutan dan Senam Anak Indonesia Hebat.\nPada dimensi Bergotong Royong, ananda cakap dalam bekerja sama dan berbagi peran bersama teman kelompok.\nPada dimensi Kreatif dan Mandiri, ananda mampu menghasilkan karya sederhana serta menunjukkan tanggung jawab yang baik selama kegiatan berlangsung.",
+          "catatanWali": "Tetap semangat dengan hasil di peringkat ketiga puluh. Jangan ragu meminta bantuan guru atau teman apabila menemui kesulitan dalam belajar.",
+          "statusKenaikan": "Naik ke kelas VI"
+        }
+      ],
+      "tpList": {
+        "pai": [
+          "Menerapkan makna Asmaul Husna dalam kehidupan sehari-hari",
+          "Membaca dan menghafal surah-surah pendek dengan tartil"
+        ],
+        "pancasila": [
+          "Mengidentifikasi keberagaman suku, budaya, dan bahasa di Indonesia",
+          "Menerapkan sikap karakter para perumus Pancasila"
+        ],
+        "bindo": [
+          "Menggunakan tanda baca dan kalimat efektif dalam menulis teks",
+          "Memahami tujuan dan pesan yang disampaikan penulis"
+        ],
+        "bing": [
+          "Menyusun kalimat dasar menggunakan kosa kata sehari-hari"
+        ],
+        "mtk": [
+          "Mendeskripsikan bangun datar dan menyajikan data dalam diagram",
+          "Mengukur luas dan volume dengan satuan baku"
+        ],
+        "ipas": [
+          "Mengidentifikasi kekayaan alam, keragaman budaya, dan kegiatan ekonomi"
+        ],
+        "pjok": [
+          "Menerapkan strategi gerak untuk meningkatkan kinerja aktivitas fisik"
+        ],
+        "seni": [
+          "Mengidentifikasi dan mempraktikkan gerak tari serta seni rupa dasar"
+        ],
+        "seni_daerah": [
+          "Menjelaskan macam-macam budaya melayu pesisir dan jenis tarian daerah"
+        ]
+      },
+      "grades": {
+        "std-1797329534213-0-vdl": {
+          "pai": {
+            "nilai": 74,
+            "deskripsi": ""
+          },
+          "pancasila": {
+            "nilai": 80,
+            "deskripsi": ""
+          },
+          "bindo": {
+            "nilai": 80,
+            "deskripsi": ""
+          },
+          "mtk": {
+            "nilai": 80,
+            "deskripsi": ""
+          },
+          "ipas": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "seni": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "bing": {
+            "nilai": 85,
+            "deskripsi": ""
+          },
+          "pjok": {
+            "nilai": 80,
+            "deskripsi": ""
+          },
+          "seni_daerah": {
+            "nilai": 81,
+            "deskripsi": ""
+          }
+        },
+        "std-1797329534213-1-8wy": {
+          "pai": {
+            "nilai": 74,
+            "deskripsi": ""
+          },
+          "pancasila": {
+            "nilai": 80,
+            "deskripsi": ""
+          },
+          "bindo": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "mtk": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "ipas": {
+            "nilai": 80,
+            "deskripsi": ""
+          },
+          "seni": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "bing": {
+            "nilai": 86,
+            "deskripsi": ""
+          },
+          "pjok": {
+            "nilai": 80,
+            "deskripsi": ""
+          },
+          "seni_daerah": {
+            "nilai": 80,
+            "deskripsi": ""
+          }
+        },
+        "std-1797329534213-2-nsy": {
+          "pai": {
+            "nilai": 84,
+            "deskripsi": ""
+          },
+          "pancasila": {
+            "nilai": 85,
+            "deskripsi": ""
+          },
+          "bindo": {
+            "nilai": 85,
+            "deskripsi": ""
+          },
+          "mtk": {
+            "nilai": 84,
+            "deskripsi": ""
+          },
+          "ipas": {
+            "nilai": 85,
+            "deskripsi": ""
+          },
+          "seni": {
+            "nilai": 84,
+            "deskripsi": ""
+          },
+          "bing": {
+            "nilai": 85,
+            "deskripsi": ""
+          },
+          "pjok": {
+            "nilai": 84,
+            "deskripsi": ""
+          },
+          "seni_daerah": {
+            "nilai": 84,
+            "deskripsi": ""
+          }
+        },
+        "std-1797329534213-3-mdg": {
+          "pai": {
+            "nilai": 85,
+            "deskripsi": ""
+          },
+          "pancasila": {
+            "nilai": 84,
+            "deskripsi": ""
+          },
+          "bindo": {
+            "nilai": 85,
+            "deskripsi": ""
+          },
+          "mtk": {
+            "nilai": 83,
+            "deskripsi": ""
+          },
+          "ipas": {
+            "nilai": 85,
+            "deskripsi": ""
+          },
+          "seni": {
+            "nilai": 87,
+            "deskripsi": ""
+          },
+          "bing": {
+            "nilai": 86,
+            "deskripsi": ""
+          },
+          "pjok": {
+            "nilai": 86,
+            "deskripsi": ""
+          },
+          "seni_daerah": {
+            "nilai": 86,
+            "deskripsi": ""
+          }
+        },
+        "std-1797329534213-4-05o": {
+          "pai": {
+            "nilai": 73,
+            "deskripsi": ""
+          },
+          "pancasila": {
+            "nilai": 78,
+            "deskripsi": ""
+          },
+          "bindo": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "mtk": {
+            "nilai": 76,
+            "deskripsi": ""
+          },
+          "ipas": {
+            "nilai": 77,
+            "deskripsi": ""
+          },
+          "seni": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "bing": {
+            "nilai": 86,
+            "deskripsi": ""
+          },
+          "pjok": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "seni_daerah": {
+            "nilai": 79,
+            "deskripsi": ""
+          }
+        },
+        "std-1797329534213-5-fhv": {
+          "pai": {
+            "nilai": 83,
+            "deskripsi": ""
+          },
+          "pancasila": {
+            "nilai": 84,
+            "deskripsi": ""
+          },
+          "bindo": {
+            "nilai": 83,
+            "deskripsi": ""
+          },
+          "mtk": {
+            "nilai": 84,
+            "deskripsi": ""
+          },
+          "ipas": {
+            "nilai": 86,
+            "deskripsi": ""
+          },
+          "seni": {
+            "nilai": 85,
+            "deskripsi": ""
+          },
+          "bing": {
+            "nilai": 85,
+            "deskripsi": ""
+          },
+          "pjok": {
+            "nilai": 85,
+            "deskripsi": ""
+          },
+          "seni_daerah": {
+            "nilai": 84,
+            "deskripsi": ""
+          }
+        },
+        "std-1797329534213-6-298": {
+          "pai": {
+            "nilai": 78,
+            "deskripsi": ""
+          },
+          "pancasila": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "bindo": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "mtk": {
+            "nilai": 80,
+            "deskripsi": ""
+          },
+          "ipas": {
+            "nilai": 80,
+            "deskripsi": ""
+          },
+          "seni": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "bing": {
+            "nilai": 87,
+            "deskripsi": ""
+          },
+          "pjok": {
+            "nilai": 80,
+            "deskripsi": ""
+          },
+          "seni_daerah": {
+            "nilai": 80,
+            "deskripsi": ""
+          }
+        },
+        "std-1797329534213-7-55t": {
+          "pai": {
+            "nilai": 87,
+            "deskripsi": ""
+          },
+          "pancasila": {
+            "nilai": 80,
+            "deskripsi": ""
+          },
+          "bindo": {
+            "nilai": 80,
+            "deskripsi": ""
+          },
+          "mtk": {
+            "nilai": 85,
+            "deskripsi": ""
+          },
+          "ipas": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "seni": {
+            "nilai": 81,
+            "deskripsi": ""
+          },
+          "bing": {
+            "nilai": 88,
+            "deskripsi": ""
+          },
+          "pjok": {
+            "nilai": 81,
+            "deskripsi": ""
+          },
+          "seni_daerah": {
+            "nilai": 80,
+            "deskripsi": ""
+          }
+        },
+        "std-1797329534213-8-91x": {
+          "pai": {
+            "nilai": 73,
+            "deskripsi": ""
+          },
+          "pancasila": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "bindo": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "mtk": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "ipas": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "seni": {
+            "nilai": 80,
+            "deskripsi": ""
+          },
+          "bing": {
+            "nilai": 83,
+            "deskripsi": ""
+          },
+          "pjok": {
+            "nilai": 80,
+            "deskripsi": ""
+          },
+          "seni_daerah": {
+            "nilai": 80,
+            "deskripsi": ""
+          }
+        },
+        "std-1797329534213-9-4rj": {
+          "pai": {
+            "nilai": 87,
+            "deskripsi": ""
+          },
+          "pancasila": {
+            "nilai": 78,
+            "deskripsi": ""
+          },
+          "bindo": {
+            "nilai": 78,
+            "deskripsi": ""
+          },
+          "mtk": {
+            "nilai": 80,
+            "deskripsi": ""
+          },
+          "ipas": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "seni": {
+            "nilai": 80,
+            "deskripsi": ""
+          },
+          "bing": {
+            "nilai": 84,
+            "deskripsi": ""
+          },
+          "pjok": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "seni_daerah": {
+            "nilai": 79,
+            "deskripsi": ""
+          }
+        },
+        "std-1797329534214-10-eci": {
+          "pai": {
+            "nilai": 73,
+            "deskripsi": ""
+          },
+          "pancasila": {
+            "nilai": 78,
+            "deskripsi": ""
+          },
+          "bindo": {
+            "nilai": 78,
+            "deskripsi": ""
+          },
+          "mtk": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "ipas": {
+            "nilai": 78,
+            "deskripsi": ""
+          },
+          "seni": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "bing": {
+            "nilai": 80,
+            "deskripsi": ""
+          },
+          "pjok": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "seni_daerah": {
+            "nilai": 78,
+            "deskripsi": ""
+          }
+        },
+        "std-1797329534214-11-bhh": {
+          "pai": {
+            "nilai": 74,
+            "deskripsi": ""
+          },
+          "pancasila": {
+            "nilai": 80,
+            "deskripsi": ""
+          },
+          "bindo": {
+            "nilai": 80,
+            "deskripsi": ""
+          },
+          "mtk": {
+            "nilai": 78,
+            "deskripsi": ""
+          },
+          "ipas": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "seni": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "bing": {
+            "nilai": 86,
+            "deskripsi": ""
+          },
+          "pjok": {
+            "nilai": 80,
+            "deskripsi": ""
+          },
+          "seni_daerah": {
+            "nilai": 79,
+            "deskripsi": ""
+          }
+        },
+        "std-1797329534214-12-dnk": {
+          "pai": {
+            "nilai": 73,
+            "deskripsi": ""
+          },
+          "pancasila": {
+            "nilai": 78,
+            "deskripsi": ""
+          },
+          "bindo": {
+            "nilai": 78,
+            "deskripsi": ""
+          },
+          "mtk": {
+            "nilai": 80,
+            "deskripsi": ""
+          },
+          "ipas": {
+            "nilai": 78,
+            "deskripsi": ""
+          },
+          "seni": {
+            "nilai": 78,
+            "deskripsi": ""
+          },
+          "bing": {
+            "nilai": 87,
+            "deskripsi": ""
+          },
+          "pjok": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "seni_daerah": {
+            "nilai": 79,
+            "deskripsi": ""
+          }
+        },
+        "std-1797329534214-13-mpf": {
+          "pai": {
+            "nilai": 73,
+            "deskripsi": ""
+          },
+          "pancasila": {
+            "nilai": 77,
+            "deskripsi": ""
+          },
+          "bindo": {
+            "nilai": 76,
+            "deskripsi": ""
+          },
+          "mtk": {
+            "nilai": 78,
+            "deskripsi": ""
+          },
+          "ipas": {
+            "nilai": 76,
+            "deskripsi": ""
+          },
+          "seni": {
+            "nilai": 76,
+            "deskripsi": ""
+          },
+          "bing": {
+            "nilai": 80,
+            "deskripsi": ""
+          },
+          "pjok": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "seni_daerah": {
+            "nilai": 78,
+            "deskripsi": ""
+          }
+        },
+        "std-1797329534214-14-9xx": {
+          "pai": {
+            "nilai": 73,
+            "deskripsi": ""
+          },
+          "pancasila": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "bindo": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "mtk": {
+            "nilai": 76,
+            "deskripsi": ""
+          },
+          "ipas": {
+            "nilai": 78,
+            "deskripsi": ""
+          },
+          "seni": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "bing": {
+            "nilai": 81,
+            "deskripsi": ""
+          },
+          "pjok": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "seni_daerah": {
+            "nilai": 79,
+            "deskripsi": ""
+          }
+        },
+        "std-1797329534214-15-nuj": {
+          "pai": {
+            "nilai": 88,
+            "deskripsi": ""
+          },
+          "pancasila": {
+            "nilai": 80,
+            "deskripsi": ""
+          },
+          "bindo": {
+            "nilai": 80,
+            "deskripsi": ""
+          },
+          "mtk": {
+            "nilai": 85,
+            "deskripsi": ""
+          },
+          "ipas": {
+            "nilai": 82,
+            "deskripsi": ""
+          },
+          "seni": {
+            "nilai": 89,
+            "deskripsi": ""
+          },
+          "bing": {
+            "nilai": 88,
+            "deskripsi": ""
+          },
+          "pjok": {
+            "nilai": 83,
+            "deskripsi": ""
+          },
+          "seni_daerah": {
+            "nilai": 83,
+            "deskripsi": ""
+          }
+        },
+        "std-1797329534214-16-sdq": {
+          "pai": {
+            "nilai": 73,
+            "deskripsi": ""
+          },
+          "pancasila": {
+            "nilai": 76,
+            "deskripsi": ""
+          },
+          "bindo": {
+            "nilai": 76,
+            "deskripsi": ""
+          },
+          "mtk": {
+            "nilai": 78,
+            "deskripsi": ""
+          },
+          "ipas": {
+            "nilai": 77,
+            "deskripsi": ""
+          },
+          "seni": {
+            "nilai": 77,
+            "deskripsi": ""
+          },
+          "bing": {
+            "nilai": 80,
+            "deskripsi": ""
+          },
+          "pjok": {
+            "nilai": 78,
+            "deskripsi": ""
+          },
+          "seni_daerah": {
+            "nilai": 77,
+            "deskripsi": ""
+          }
+        },
+        "std-1797329534214-17-27o": {
+          "pai": {
+            "nilai": 73,
+            "deskripsi": ""
+          },
+          "pancasila": {
+            "nilai": 78,
+            "deskripsi": ""
+          },
+          "bindo": {
+            "nilai": 78,
+            "deskripsi": ""
+          },
+          "mtk": {
+            "nilai": 76,
+            "deskripsi": ""
+          },
+          "ipas": {
+            "nilai": 78,
+            "deskripsi": ""
+          },
+          "seni": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "bing": {
+            "nilai": 80,
+            "deskripsi": ""
+          },
+          "pjok": {
+            "nilai": 78,
+            "deskripsi": ""
+          },
+          "seni_daerah": {
+            "nilai": 77,
+            "deskripsi": ""
+          }
+        },
+        "std-1797329534214-18-8q6": {
+          "pai": {
+            "nilai": 73,
+            "deskripsi": ""
+          },
+          "pancasila": {
+            "nilai": 77,
+            "deskripsi": ""
+          },
+          "bindo": {
+            "nilai": 78,
+            "deskripsi": ""
+          },
+          "mtk": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "ipas": {
+            "nilai": 78,
+            "deskripsi": ""
+          },
+          "seni": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "bing": {
+            "nilai": 80,
+            "deskripsi": ""
+          },
+          "pjok": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "seni_daerah": {
+            "nilai": 78,
+            "deskripsi": ""
+          }
+        },
+        "std-1797329534214-19-2wf": {
+          "pai": {
+            "nilai": 73,
+            "deskripsi": ""
+          },
+          "pancasila": {
+            "nilai": 78,
+            "deskripsi": ""
+          },
+          "bindo": {
+            "nilai": 78,
+            "deskripsi": ""
+          },
+          "mtk": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "ipas": {
+            "nilai": 75,
+            "deskripsi": ""
+          },
+          "seni": {
+            "nilai": 78,
+            "deskripsi": ""
+          },
+          "bing": {
+            "nilai": 81,
+            "deskripsi": ""
+          },
+          "pjok": {
+            "nilai": 76,
+            "deskripsi": ""
+          },
+          "seni_daerah": {
+            "nilai": 77,
+            "deskripsi": ""
+          }
+        },
+        "std-1797329534214-20-3tp": {
+          "pai": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "pancasila": {
+            "nilai": 81,
+            "deskripsi": ""
+          },
+          "bindo": {
+            "nilai": 81,
+            "deskripsi": ""
+          },
+          "mtk": {
+            "nilai": 82,
+            "deskripsi": ""
+          },
+          "ipas": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "seni": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "bing": {
+            "nilai": 87,
+            "deskripsi": ""
+          },
+          "pjok": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "seni_daerah": {
+            "nilai": 79,
+            "deskripsi": ""
+          }
+        },
+        "std-1797329534214-21-1fh": {
+          "pai": {
+            "nilai": 78,
+            "deskripsi": ""
+          },
+          "pancasila": {
+            "nilai": 81,
+            "deskripsi": ""
+          },
+          "bindo": {
+            "nilai": 81,
+            "deskripsi": ""
+          },
+          "mtk": {
+            "nilai": 82,
+            "deskripsi": ""
+          },
+          "ipas": {
+            "nilai": 81,
+            "deskripsi": ""
+          },
+          "seni": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "bing": {
+            "nilai": 86,
+            "deskripsi": ""
+          },
+          "pjok": {
+            "nilai": 81,
+            "deskripsi": ""
+          },
+          "seni_daerah": {
+            "nilai": 81,
+            "deskripsi": ""
+          }
+        },
+        "std-1797329534214-22-oyo": {
+          "pai": {
+            "nilai": 82,
+            "deskripsi": ""
+          },
+          "pancasila": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "bindo": {
+            "nilai": 81,
+            "deskripsi": ""
+          },
+          "mtk": {
+            "nilai": 80,
+            "deskripsi": ""
+          },
+          "ipas": {
+            "nilai": 80,
+            "deskripsi": ""
+          },
+          "seni": {
+            "nilai": 80,
+            "deskripsi": ""
+          },
+          "bing": {
+            "nilai": 83,
+            "deskripsi": ""
+          },
+          "pjok": {
+            "nilai": 81,
+            "deskripsi": ""
+          },
+          "seni_daerah": {
+            "nilai": 81,
+            "deskripsi": ""
+          }
+        },
+        "std-1797329534214-23-9m6": {
+          "pai": {
+            "nilai": 86,
+            "deskripsi": ""
+          },
+          "pancasila": {
+            "nilai": 85,
+            "deskripsi": ""
+          },
+          "bindo": {
+            "nilai": 86,
+            "deskripsi": ""
+          },
+          "mtk": {
+            "nilai": 86,
+            "deskripsi": ""
+          },
+          "ipas": {
+            "nilai": 86,
+            "deskripsi": ""
+          },
+          "seni": {
+            "nilai": 85,
+            "deskripsi": ""
+          },
+          "bing": {
+            "nilai": 86,
+            "deskripsi": ""
+          },
+          "pjok": {
+            "nilai": 85,
+            "deskripsi": ""
+          },
+          "seni_daerah": {
+            "nilai": 86,
+            "deskripsi": ""
+          }
+        },
+        "std-1797329534214-24-swn": {
+          "pai": {
+            "nilai": 74,
+            "deskripsi": ""
+          },
+          "pancasila": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "bindo": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "mtk": {
+            "nilai": 80,
+            "deskripsi": ""
+          },
+          "ipas": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "seni": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "bing": {
+            "nilai": 86,
+            "deskripsi": ""
+          },
+          "pjok": {
+            "nilai": 80,
+            "deskripsi": ""
+          },
+          "seni_daerah": {
+            "nilai": 80,
+            "deskripsi": ""
+          }
+        },
+        "std-1797329534214-25-6j7": {
+          "pai": {
+            "nilai": 75,
+            "deskripsi": ""
+          },
+          "pancasila": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "bindo": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "mtk": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "ipas": {
+            "nilai": 78,
+            "deskripsi": ""
+          },
+          "seni": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "bing": {
+            "nilai": 86,
+            "deskripsi": ""
+          },
+          "pjok": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "seni_daerah": {
+            "nilai": 79,
+            "deskripsi": ""
+          }
+        },
+        "std-1797329534214-26-dwr": {
+          "pai": {
+            "nilai": 78,
+            "deskripsi": ""
+          },
+          "pancasila": {
+            "nilai": 81,
+            "deskripsi": ""
+          },
+          "bindo": {
+            "nilai": 81,
+            "deskripsi": ""
+          },
+          "mtk": {
+            "nilai": 82,
+            "deskripsi": ""
+          },
+          "ipas": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "seni": {
+            "nilai": 81,
+            "deskripsi": ""
+          },
+          "bing": {
+            "nilai": 86,
+            "deskripsi": ""
+          },
+          "pjok": {
+            "nilai": 81,
+            "deskripsi": ""
+          },
+          "seni_daerah": {
+            "nilai": 80,
+            "deskripsi": ""
+          }
+        },
+        "std-1797329534214-27-oj9": {
+          "pai": {
+            "nilai": 73,
+            "deskripsi": ""
+          },
+          "pancasila": {
+            "nilai": 78,
+            "deskripsi": ""
+          },
+          "bindo": {
+            "nilai": 78,
+            "deskripsi": ""
+          },
+          "mtk": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "ipas": {
+            "nilai": 78,
+            "deskripsi": ""
+          },
+          "seni": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "bing": {
+            "nilai": 76,
+            "deskripsi": ""
+          },
+          "pjok": {
+            "nilai": 75,
+            "deskripsi": ""
+          },
+          "seni_daerah": {
+            "nilai": 78,
+            "deskripsi": ""
+          }
+        },
+        "std-1797329534214-28-2la": {
+          "pai": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "pancasila": {
+            "nilai": 78,
+            "deskripsi": ""
+          },
+          "bindo": {
+            "nilai": 81,
+            "deskripsi": ""
+          },
+          "mtk": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "ipas": {
+            "nilai": 81,
+            "deskripsi": ""
+          },
+          "seni": {
+            "nilai": 81,
+            "deskripsi": ""
+          },
+          "bing": {
+            "nilai": 88,
+            "deskripsi": ""
+          },
+          "pjok": {
+            "nilai": 80,
+            "deskripsi": ""
+          },
+          "seni_daerah": {
+            "nilai": 81,
+            "deskripsi": ""
+          }
+        },
+        "std-1797329534214-29-dsy": {
+          "pai": {
+            "nilai": 77,
+            "deskripsi": ""
+          },
+          "pancasila": {
+            "nilai": 82,
+            "deskripsi": ""
+          },
+          "bindo": {
+            "nilai": 81,
+            "deskripsi": ""
+          },
+          "mtk": {
+            "nilai": 82,
+            "deskripsi": ""
+          },
+          "ipas": {
+            "nilai": 80,
+            "deskripsi": ""
+          },
+          "seni": {
+            "nilai": 80,
+            "deskripsi": ""
+          },
+          "bing": {
+            "nilai": 81,
+            "deskripsi": ""
+          },
+          "pjok": {
+            "nilai": 81,
+            "deskripsi": ""
+          },
+          "seni_daerah": {
+            "nilai": 81,
+            "deskripsi": ""
+          }
+        },
+        "std-1797329534214-30-9i8": {
+          "pai": {
+            "nilai": 83,
+            "deskripsi": ""
+          },
+          "pancasila": {
+            "nilai": 87,
+            "deskripsi": ""
+          },
+          "bindo": {
+            "nilai": 83,
+            "deskripsi": ""
+          },
+          "mtk": {
+            "nilai": 84,
+            "deskripsi": ""
+          },
+          "ipas": {
+            "nilai": 83,
+            "deskripsi": ""
+          },
+          "seni": {
+            "nilai": 85,
+            "deskripsi": ""
+          },
+          "bing": {
+            "nilai": 84,
+            "deskripsi": ""
+          },
+          "pjok": {
+            "nilai": 84,
+            "deskripsi": ""
+          },
+          "seni_daerah": {
+            "nilai": 85,
+            "deskripsi": ""
+          }
+        },
+        "std-1797329534214-31-do7": {
+          "pai": {
+            "nilai": 75,
+            "deskripsi": ""
+          },
+          "pancasila": {
+            "nilai": 80,
+            "deskripsi": ""
+          },
+          "bindo": {
+            "nilai": 78,
+            "deskripsi": ""
+          },
+          "mtk": {
+            "nilai": 80,
+            "deskripsi": ""
+          },
+          "ipas": {
+            "nilai": 81,
+            "deskripsi": ""
+          },
+          "seni": {
+            "nilai": 88,
+            "deskripsi": ""
+          },
+          "bing": {
+            "nilai": 87,
+            "deskripsi": ""
+          },
+          "pjok": {
+            "nilai": 80,
+            "deskripsi": ""
+          },
+          "seni_daerah": {
+            "nilai": 82,
+            "deskripsi": ""
+          }
+        },
+        "std-1797329534214-32-2tt": {
+          "pai": {
+            "nilai": 78,
+            "deskripsi": ""
+          },
+          "pancasila": {
+            "nilai": 80,
+            "deskripsi": ""
+          },
+          "bindo": {
+            "nilai": 81,
+            "deskripsi": ""
+          },
+          "mtk": {
+            "nilai": 80,
+            "deskripsi": ""
+          },
+          "ipas": {
+            "nilai": 80,
+            "deskripsi": ""
+          },
+          "seni": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "bing": {
+            "nilai": 86,
+            "deskripsi": ""
+          },
+          "pjok": {
+            "nilai": 80,
+            "deskripsi": ""
+          },
+          "seni_daerah": {
+            "nilai": 79,
+            "deskripsi": ""
+          }
+        },
+        "std-1797329534214-33-mtl": {
+          "pai": {
+            "nilai": 86,
+            "deskripsi": ""
+          },
+          "pancasila": {
+            "nilai": 85,
+            "deskripsi": ""
+          },
+          "bindo": {
+            "nilai": 84,
+            "deskripsi": ""
+          },
+          "mtk": {
+            "nilai": 84,
+            "deskripsi": ""
+          },
+          "ipas": {
+            "nilai": 85,
+            "deskripsi": ""
+          },
+          "seni": {
+            "nilai": 85,
+            "deskripsi": ""
+          },
+          "bing": {
+            "nilai": 86,
+            "deskripsi": ""
+          },
+          "pjok": {
+            "nilai": 86,
+            "deskripsi": ""
+          },
+          "seni_daerah": {
+            "nilai": 86,
+            "deskripsi": ""
+          }
+        },
+        "std-1797329534214-34-dfx": {
+          "pai": {
+            "nilai": 73,
+            "deskripsi": ""
+          },
+          "pancasila": {
+            "nilai": 78,
+            "deskripsi": ""
+          },
+          "bindo": {
+            "nilai": 76,
+            "deskripsi": ""
+          },
+          "mtk": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "ipas": {
+            "nilai": 78,
+            "deskripsi": ""
+          },
+          "seni": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "bing": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "pjok": {
+            "nilai": 79,
+            "deskripsi": ""
+          },
+          "seni_daerah": {
+            "nilai": 78,
+            "deskripsi": ""
+          }
+        }
+      }
+    }
+  }
+}
